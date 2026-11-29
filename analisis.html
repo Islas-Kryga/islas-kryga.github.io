@@ -692,17 +692,26 @@ html[data-theme="dark"] .formula-box .f-ex .f-views{color:#cbd5e1}
 .radar-ico svg{display:block;width:15px;height:15px}
 .radar-ico-lg svg{width:30px;height:30px}
 .radar-ico-xl svg{width:64px;height:64px}
+.radar-ico-h1 svg{width:28px;height:28px}
+.radar-ico-h1{vertical-align:-5px}
 .radar-ico-xl{border-radius:50%;background:radial-gradient(circle,rgba(220,38,38,.10),transparent 70%)}
 .radar-ico-xl.is-up{filter:drop-shadow(0 0 6px rgba(220,38,38,.28))}
 .radar-ico .radar-ico-sweep{transform-box:view-box;transform-origin:center}
 .radar-ico.is-up .radar-ico-sweep{animation:radarIcoSpin 4s linear infinite}
 .radar-ico.is-idle{color:#15803d}
 @keyframes radarIcoSpin{to{transform:rotate(360deg)}}
+/* ---- v33 (29 nov 2026, 17:36): el simbolito SIEMPRE se mueve. Al
+   subir, el barrido gira Y el icono entero pulsa (escala + brillo); en
+   reposo respira despacio en verde — nunca queda muerto ni estático. ---- */
+@keyframes radarIcoPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.09);opacity:.82}}
+@keyframes radarIcoIdle{0%,100%{opacity:.72}50%{opacity:1}}
+.radar-ico.is-up{animation:radarIcoPulse 1.6s ease-in-out infinite}
+.radar-ico.is-idle{animation:radarIcoIdle 2.8s ease-in-out infinite}
 .pagenav a .radar-ico{vertical-align:-2px}
 .bigcard h2 .radar-ico{vertical-align:-4px}
 .pagenav a.on .radar-ico{color:#fca5a5}
 .pagenav a.on .radar-ico.is-idle{color:#86efac}
-@media (prefers-reduced-motion:reduce){.radar-ico .radar-ico-sweep,.radar-ico.is-up .radar-ico-sweep{animation:none}}
+@media (prefers-reduced-motion:reduce){.radar-ico .radar-ico-sweep,.radar-ico.is-up .radar-ico-sweep,.radar-ico.is-up,.radar-ico.is-idle{animation:none}}
 html[data-theme="dark"] .radar-ico{color:#f87171}
 html[data-theme="dark"] .radar-ico.is-idle{color:#4ade80}
 html[data-theme="dark"] .radar-ico-xl{background:radial-gradient(circle,rgba(248,113,113,.12),transparent 70%)}
@@ -712,7 +721,7 @@ html[data-theme="dark"] .pagenav a.on .radar-ico{color:#b91c1c}
 html[data-theme="dark"] .pagenav a.on .radar-ico.is-idle{color:#15803d}
 .radar-sec{border-top:1px solid #eef2f6;margin-top:12px;padding-top:10px}
 .radar-sec h3{margin:0 0 8px}
-.radar-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:8px;animation:radarIn .45s ease both}
+.radar-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:8px;animation:radarIn .45s ease both;animation-delay:var(--rd,0ms)}
 @keyframes radarIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .radar-row .r-time{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .radar-row .r-chan{font-weight:700;white-space:nowrap}
@@ -769,14 +778,18 @@ html[data-theme="dark"] .pagenav a.on .radar-ico.is-idle{color:#15803d}
 .radar-air-vid{font-weight:700;font-size:17px;line-height:1.35;margin:4px 0 6px;overflow-wrap:break-word}
 .radar-pct{margin:12px 0 4px}
 .radar-pct-track{position:relative;height:12px;border-radius:7px;background:#e2e8f0}
-.radar-pct-fill{height:100%;border-radius:7px;background:linear-gradient(90deg,#dc2626,#f87171);box-shadow:0 0 10px rgba(220,38,38,.55)}
-.radar-plane{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:19px;line-height:1;filter:drop-shadow(0 0 6px rgba(220,38,38,.65));pointer-events:none}
+.radar-pct-fill{height:100%;border-radius:7px;background:linear-gradient(90deg,#dc2626,#f87171,#dc2626);background-size:200% 100%;box-shadow:0 0 10px rgba(220,38,38,.55);animation:radarFillFlow 1.8s linear infinite,radarFillGlow 1.8s ease-in-out infinite}
+@keyframes radarFillFlow{from{background-position:0% 0}to{background-position:-200% 0}}
+@keyframes radarFillGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.32)}}
+.radar-plane{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:19px;line-height:1;filter:drop-shadow(0 0 6px rgba(220,38,38,.65));pointer-events:none;animation:radarPlaneBob 1.2s ease-in-out infinite}
+@keyframes radarPlaneBob{0%,100%{transform:translate(-50%,-50%) rotate(-5deg)}50%{transform:translate(-50%,calc(-50% - 3px)) rotate(5deg)}}
 .radar-pct-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:7px;font-size:13px;font-weight:700}
 .radar-pct-num{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;font-weight:800}
 .radar-mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
 .radar-elapsed{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
-.radar-thumb{flex:none;width:64px;aspect-ratio:9/16;object-fit:cover;object-position:top center;border-radius:8px;border:1px solid rgba(148,163,184,.4);background:#0f172a}
-.radar-thumb-fb{flex:none;width:64px;aspect-ratio:9/16;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(160deg,var(--c,#64748b),#0f172a 80%);border:1px solid rgba(148,163,184,.4)}
+.radar-thumb{flex:none;width:64px;aspect-ratio:9/16;object-fit:cover;object-position:top center;border-radius:8px;border:1px solid rgba(148,163,184,.4);background:#0f172a;box-shadow:0 2px 8px rgba(15,23,42,.28);animation:radarThumbIn .45s ease both;animation-delay:var(--rd,0ms)}
+.radar-thumb-fb{flex:none;width:64px;aspect-ratio:9/16;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(160deg,var(--c,#64748b),#0f172a 80%);border:1px solid rgba(148,163,184,.4);box-shadow:0 2px 8px rgba(15,23,42,.28);animation:radarThumbIn .45s ease both;animation-delay:var(--rd,0ms)}
+@keyframes radarThumbIn{from{transform:scale(.82);opacity:.3}to{transform:scale(1);opacity:1}}
 .radar-landed-row{align-items:center}
 .radar-landed-body{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
 @media(max-width:640px){.radar-air{flex-direction:column}.radar-cover,.radar-cover-fb{width:160px}}
@@ -785,15 +798,28 @@ html[data-theme="dark"] .pagenav a.on .radar-ico.is-idle{color:#15803d}
 .radar-links a:hover{border-color:#101828}
 .radar-empty{color:#3d4a5c;font-size:13.5px;margin:4px 0}
 .radar-qty{font-variant-numeric:tabular-nums;font-weight:800}
-.r-next{flex:1 1 100%;font-size:13px;color:#3d4a5c;overflow-wrap:break-word}
-@media (prefers-reduced-motion:reduce){.radar-net.up,.radar-row,.radar-progress-bar,.radar-step.up .r-step-ico,.radar-step.up .r-ring,.radar-step.up .r-logo,.radar-track-mark.up{animation:none}}
+/* ---- En espera v33 (29 nov 2026, 17:36): ETIQUETAS (chips) en vez
+   de lista larga — un chip por canal con la miniatura del próximo video,
+   compactos en rejilla, sin scroll. El thumb viene en queue[].thumb
+   (live_sync.py); sin portada, caja con el emoji del canal. ---- */
+.radar-chips{display:flex;flex-wrap:wrap;gap:8px}
+.radar-chip{flex:1 1 230px;max-width:340px;display:flex;gap:10px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px 10px;animation:radarIn .45s ease both;animation-delay:var(--rd,0ms)}
+.radar-chip-thumb{flex:none;width:30px;aspect-ratio:9/16;object-fit:cover;object-position:top center;border-radius:6px;border:1px solid rgba(148,163,184,.4);background:#0f172a;box-shadow:0 2px 6px rgba(15,23,42,.22)}
+.radar-chip-thumb-fb{flex:none;width:30px;aspect-ratio:9/16;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;background:linear-gradient(160deg,var(--c,#64748b),#0f172a 80%);border:1px solid rgba(148,163,184,.4);box-shadow:0 2px 6px rgba(15,23,42,.22)}
+.r-chip-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.r-chip-chan{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-chip-vid{font-size:13px;font-weight:700;line-height:1.3;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.r-chip-count{flex:none;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;background:#dc2626;border-radius:11px;padding:2px 8px;white-space:nowrap}
+@media(max-width:640px){.radar-chip{flex:1 1 100%;max-width:none}}
+@media (prefers-reduced-motion:reduce){.radar-net.up,.radar-row,.radar-progress-bar,.radar-step.up .r-step-ico,.radar-step.up .r-ring,.radar-step.up .r-logo,.radar-track-mark.up,.radar-pct-fill,.radar-plane,.radar-chip,.radar-thumb,.radar-thumb-fb{animation:none}}
 html[data-theme="dark"] .radar-card{border-top-color:#f87171;background:rgba(30,41,59,.72);border-color:rgba(51,65,85,.8);box-shadow:0 12px 36px rgba(0,0,0,.55),0 0 28px rgba(248,113,113,.14)}
 html[data-theme="dark"] .radar-pct-track{background:#334155}
 html[data-theme="dark"] .radar-pct-fill{box-shadow:0 0 12px rgba(248,113,113,.6)}
 html[data-theme="dark"] .radar-sub,html[data-theme="dark"] .radar-empty{color:#cbd5e1}
 html[data-theme="dark"] .radar-sec{border-color:#334155}
 html[data-theme="dark"] .radar-row{background:#0f172a;border-color:#334155}
-html[data-theme="dark"] .r-next{color:#cbd5e1}
+html[data-theme="dark"] .radar-chip{background:#0f172a;border-color:#334155}
+html[data-theme="dark"] .r-chip-count{background:#f87171;color:#1e293b}
 html[data-theme="dark"] .radar-net{background:#334155;color:#cbd5e1}
 html[data-theme="dark"] .radar-net.done{background:#14532d;color:#bbf7d0}
 html[data-theme="dark"] .radar-net.up{background:#451a03;color:#fde68a}
@@ -974,7 +1000,11 @@ function proxNav(d){var cur=window._proxCur;if(!cur)return;var ids=Object.keys(w
    current/landed/queue. Si el fetch falla, queda el último estado (o el
    estático): nada inventado. liveNormNet/livePctInfo/liveElapsedTxt/
    liveEffNets delegan en radarNormNet/radarPctInfo/radarElapsedTxt/
-   radarEffNets cuando existen (envivo.html) y si no usan la misma lógica. ---- */
+   radarEffNets cuando existen (envivo.html) y si no usan la misma lógica.
+   v33: liveQueueTotal suma también los .count de la forma nueva de cola
+   {canal: {count, next, thumb}} (antes solo sumaba números: la bigcard
+   decía "0 en cola" con 28 en espera); liveUpdate también sincroniza el
+   icono radar de la bigcard (antes solo el de la píldora). ---- */
 var LIVE_URL='https://drive.sirioglobal.com/live?lite=1';
 var LIVE_CH_NETS={'Garra Empresarial':['facebook','instagram','youtube'],'Instinto de Tigre':['facebook','instagram','youtube'],'Gta6mx':['facebook','youtube','threads']};
 var LIVE_STEP_ORDER=['facebook','instagram','youtube','threads'];
@@ -988,9 +1018,9 @@ function livePctInfo(cur){if(typeof radarPctInfo==='function')return radarPctInf
 function liveElapsedTxt(iso){if(typeof radarElapsedTxt==='function')return radarElapsedTxt(iso);if(!iso)return '';var t=new Date(iso).getTime();if(isNaN(t))return '';var m=Math.max(0,Math.floor((Date.now()-t)/60000));if(m<1)return 'empezó hace menos de 1 min';if(m<60)return 'empezó hace '+m+' min';var h=Math.floor(m/60);return 'empezó hace '+h+' h'+((m%60)?' '+(m%60)+' min':'');}
 function liveToday(){if(typeof radarToday==='function')return radarToday();try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}catch(e){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}}
 function liveHumanTitle(v){if(!v)return '';return String(v).replace(/\.mp4$/i,'').replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim();}
-function liveQueueTotal(q){if(!q)return 0;if(Array.isArray(q))return q.length;var n=0;Object.keys(q).forEach(function(k){var v=q[k];if(typeof v==='number')n+=v;});return n;}
+function liveQueueTotal(q){if(!q)return 0;if(Array.isArray(q))return q.length;var n=0;Object.keys(q).forEach(function(k){var v=q[k];if(typeof v==='number')n+=v;else if(v&&typeof v.count==='number')n+=v.count;});return n;}
 function liveRenderBigcard(d){var el=document.getElementById('live-bigcard');if(!el)return;var cur=d&&d.current;if(cur&&cur.video){var info=livePctInfo(cur);var chan=liveEsc(cur.channel||'');var title=liveEsc(liveHumanTitle(cur.video));var h=chan+' — '+title;if(info)h+=' · <span class="live-pct">'+info.pct+'%</span>';else h+=' · Subiendo…';var e=liveElapsedTxt(cur.startedAt);if(e)h+=' · '+liveEsc(e);el.innerHTML=h;}else{var landed=(d&&d.landed&&d.landed.length)||0;var q=liveQueueTotal(d&&d.queue);el.textContent='Nada subiendo ahora mismo · '+landed+' aterrizados hoy · '+q+' en cola';}}
-function liveUpdate(d){LIVE_LAST_DATA=d||{current:null,landed:[],queue:{}};var cur=d&&d.current;var uploading=!!(cur&&cur.video);var pill=document.getElementById('live-nav-pill');if(pill){if(uploading)pill.classList.add('live-on');else pill.classList.remove('live-on');var ico=pill.querySelector('.radar-ico');if(ico){ico.classList.toggle('is-up',uploading);ico.classList.toggle('is-idle',!uploading);}}liveRenderBigcard(d);}
+function liveUpdate(d){LIVE_LAST_DATA=d||{current:null,landed:[],queue:{}};var cur=d&&d.current;var uploading=!!(cur&&cur.video);var pill=document.getElementById('live-nav-pill');if(pill){if(uploading)pill.classList.add('live-on');else pill.classList.remove('live-on');var ico=pill.querySelector('.radar-ico');if(ico){ico.classList.toggle('is-up',uploading);ico.classList.toggle('is-idle',!uploading);}}var bc=document.querySelector('.bigcard.live .radar-ico');if(bc){bc.classList.toggle('is-up',uploading);bc.classList.toggle('is-idle',!uploading);}liveRenderBigcard(d);}
 function liveElapsedTick(){if(LIVE_LAST_DATA&&LIVE_LAST_DATA.current)liveRenderBigcard(LIVE_LAST_DATA);}
 function liveTick(){fetch(LIVE_URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){if(!d||d.date!==liveToday()){LIVE_LAST='';liveUpdate({current:null,landed:[],queue:{}});return;}var raw=JSON.stringify(d);if(raw===LIVE_LAST){liveElapsedTick();return;}LIVE_LAST=raw;liveUpdate(d);}).catch(function(){});}
 function liveStart(){if(LIVE_TIMER)return;LIVE_TIMER=setInterval(liveTick,60000);liveTick();}
