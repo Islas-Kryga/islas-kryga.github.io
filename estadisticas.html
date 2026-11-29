@@ -666,7 +666,7 @@ body.stats .tabs{grid-template-columns:repeat(9,1fr)}
 .tab .tav-live{width:56px;height:56px;border-radius:50%;background:#101828;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0;border:2px solid #e2e8f0}
 .tab.on .tav-live{border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.22)}
 @media(max-width:640px){.tab .tav-live{width:22px;height:22px;font-size:12px}}
-.radar-card{border-top:3px solid #dc2626}
+.radar-card{border-top:3px solid #dc2626;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 2px 6px rgba(15,23,42,.07),0 18px 44px rgba(15,23,42,.13),0 0 28px rgba(220,38,38,.10)}
 .radar-head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
 .radar-head h2{margin:0}
 .radar-sub{font-size:13px;color:#3d4a5c;margin-top:2px}
@@ -701,8 +701,28 @@ body.stats .tabs{grid-template-columns:repeat(9,1fr)}
 .radar-step.up .r-step-ico{background:#f59e0b;color:#fff;animation:radarBlink 1.2s ease-in-out infinite}
 .radar-step.pend{color:#3d4a5c;background:#f8fafc}
 .radar-step.pend .r-step-ico{background:#e2e8f0;color:#64748b}
-.radar-step .r-step-lbl{margin-left:auto;font-weight:700;font-size:12.5px;white-space:nowrap}
+.radar-step .r-step-lbl{margin-left:auto;font-weight:700;font-size:12.5px;white-space:nowrap;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
 .radar-step .r-step-note{font-weight:600;font-size:12px;color:#64748b}
+/* ---- En el aire v28 (29 nov 2026): portada AL LADO + % con avión ---- */
+.radar-air{display:flex;gap:18px;align-items:flex-start}
+.radar-cover{flex:none;width:200px;aspect-ratio:9/16;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid rgba(148,163,184,.45);box-shadow:0 8px 24px rgba(15,23,42,.28),0 0 28px rgba(220,38,38,.18);background:#0f172a}
+.radar-cover-fb{flex:none;width:200px;aspect-ratio:9/16;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(160deg,var(--c,#64748b),#0f172a 78%);border:1px solid rgba(148,163,184,.45);box-shadow:0 8px 24px rgba(15,23,42,.28),0 0 28px rgba(220,38,38,.14)}
+.radar-air-body{flex:1;min-width:0}
+.radar-air-chan{font-weight:800;font-size:15px}
+.radar-air-vid{font-weight:700;font-size:17px;line-height:1.35;margin:4px 0 6px;overflow-wrap:break-word}
+.radar-pct{margin:12px 0 4px}
+.radar-pct-track{position:relative;height:12px;border-radius:7px;background:#e2e8f0}
+.radar-pct-fill{height:100%;border-radius:7px;background:linear-gradient(90deg,#dc2626,#f87171);box-shadow:0 0 10px rgba(220,38,38,.55)}
+.radar-plane{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:19px;line-height:1;filter:drop-shadow(0 0 6px rgba(220,38,38,.65));pointer-events:none}
+.radar-pct-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:7px;font-size:13px;font-weight:700}
+.radar-pct-num{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;font-weight:800}
+.radar-mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+.radar-elapsed{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+.radar-thumb{flex:none;width:64px;aspect-ratio:9/16;object-fit:cover;object-position:top center;border-radius:8px;border:1px solid rgba(148,163,184,.4);background:#0f172a}
+.radar-thumb-fb{flex:none;width:64px;aspect-ratio:9/16;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(160deg,var(--c,#64748b),#0f172a 80%);border:1px solid rgba(148,163,184,.4)}
+.radar-landed-row{align-items:center}
+.radar-landed-body{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+@media(max-width:640px){.radar-air{flex-direction:column}.radar-cover,.radar-cover-fb{width:160px}}
 .radar-links{display:flex;flex-wrap:wrap;gap:6px}
 .radar-links a{font-size:12.5px;font-weight:700;text-decoration:none;border:1px solid #cdd5df;border-radius:14px;padding:3px 10px;color:#1c2430;background:#fff}
 .radar-links a:hover{border-color:#101828}
@@ -711,7 +731,9 @@ body.stats .tabs{grid-template-columns:repeat(9,1fr)}
 @media (prefers-reduced-motion:reduce){.radar-sweep,.radar-dot,.radar-net.up,.radar-row,.radar-progress-bar,.radar-step.up .r-step-ico{animation:none}}
 html[data-theme="dark"] .tab .tav-live{border-color:#334155}
 html[data-theme="dark"] .tab.on .tav-live{border-color:#f87171;box-shadow:0 0 0 3px rgba(248,113,113,.25)}
-html[data-theme="dark"] .radar-card{border-top-color:#f87171}
+html[data-theme="dark"] .radar-card{border-top-color:#f87171;background:rgba(30,41,59,.72);border-color:rgba(51,65,85,.8);box-shadow:0 12px 36px rgba(0,0,0,.55),0 0 28px rgba(248,113,113,.14)}
+html[data-theme="dark"] .radar-pct-track{background:#334155}
+html[data-theme="dark"] .radar-pct-fill{box-shadow:0 0 12px rgba(248,113,113,.6)}
 html[data-theme="dark"] .radar-sub,html[data-theme="dark"] .radar-empty{color:#cbd5e1}
 html[data-theme="dark"] .radar-sec{border-color:#334155}
 html[data-theme="dark"] .radar-row{background:#0f172a;border-color:#334155}
@@ -897,11 +919,13 @@ function drawEvo(ch,net){var d=window.EVO&&window.EVO[ch];if(!d)return;var cv=do
 function setEvoNet(ch,net,btn){var p=document.getElementById('panel-'+ch);p.querySelectorAll('.evo-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');drawEvo(ch,net);}
 document.addEventListener('DOMContentLoaded',function(){window.__buildChart('cuerpo');});
 
-/* ---- Radar en vivo (29 nov 2026): GET /live cada 30 s, solo con la pestaña activa ---- */
+/* ---- Radar en vivo v28 (29 nov 2026): GET /live cada 30 s, solo con la pestaña activa.
+   v28: portada al lado de "En el aire" (200 px), % real con avión, mini-portadas en aterrizados. ---- */
 var RADAR_URL='https://drive.sirioglobal.com/live';
 var RADAR_NETS={instagram:{e:'📸',n:'Instagram'},facebook:{e:'👍',n:'Facebook'},youtube:{e:'▶️',n:'YouTube'},threads:{e:'🧵',n:'Threads'}};
 var RADAR_ORDER=['instagram','facebook','youtube','threads'];
 var RADAR_CH_EMOJI={'Garra Empresarial':'💼','El Cuerpo Habla':'🫁','Instinto de Tigre':'🐯','El Rugido de la Fe':'🙏','Garra Estadística':'📊','Sirio Code':'💻','Stickman Consciente':'🧍','Gta6mx':'🎮'};
+var RADAR_CH_COLOR={'Garra Empresarial':'#D4A017','El Cuerpo Habla':'#0E7C7B','Instinto de Tigre':'#C0392B','El Rugido de la Fe':'#2E5FA3','Garra Estadística':'#2E86C1','Sirio Code':'#0B5345','Stickman Consciente':'#1A1A1A','Gta6mx':'#7D3C98'};
 /* Redes que aplican por canal (v27): Garra/Instinto sin Threads; Gta6mx sin Instagram; resto, las 4. Orden de publicación: Facebook primero (crosspost a Instagram), YouTube, Threads. */
 var RADAR_CH_NETS={'Garra Empresarial':['facebook','instagram','youtube'],'Instinto de Tigre':['facebook','instagram','youtube'],'Gta6mx':['facebook','youtube','threads']};
 var RADAR_STEP_ORDER=['facebook','instagram','youtube','threads'];
@@ -916,8 +940,22 @@ function radarActive(){var p=document.getElementById('panel-live');return !!(p&&
 /* Estados de red: "done" | "in_progress" | "pending" (el Worker también puede mandar "uploading" como alias de en curso). Sin networks ({} o ausente) TODAS las redes del canal se muestran "en curso": la barra animada + el tiempo transcurrido son la señal honesta de actividad, nunca un % inventado. */
 function radarNormNet(st){if(st==='done')return 'done';if(st==='in_progress'||st==='uploading')return 'up';return 'pend';}
 function radarNetState(nets,net,allUp){if(!nets)return allUp?'up':'pend';var st=nets[net];if(st==null)return allUp?'up':'pend';return radarNormNet(st);}
+/* Portadas v28: el Worker solo manda el cover cuando cambia el video; un
+   cover que no sea data URI JPEG válido NUNCA se inserta (fallback al emoji
+   del canal sobre degradado, nunca una imagen rota). */
+function radarValidCover(c){return (typeof c==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c))?c:null;}
+function radarCoverHtml(cur){var cov=radarValidCover(cur.cover);var col=RADAR_CH_COLOR[cur.channel]||'#64748b';var em=radarEsc(cur.channelEmoji||RADAR_CH_EMOJI[cur.channel]||'🎬');if(cov)return '<img class="radar-cover" src="'+cov+'" alt="Portada de '+radarEsc(radarClean(cur.video))+'">';return '<div class="radar-cover-fb" style="--c:'+col+'" role="img" aria-label="Sin portada">'+em+'</div>';}
+function radarThumbHtml(v){var cov=radarValidCover(v.cover);var col=RADAR_CH_COLOR[v.channel]||'#64748b';var em=radarEsc(v.channelEmoji||RADAR_CH_EMOJI[v.channel]||'🎬');if(cov)return '<img class="radar-thumb" src="'+cov+'" alt="">';return '<div class="radar-thumb-fb" style="--c:'+col+'" aria-hidden="true">'+em+'</div>';}
+/* Facebook publica primero y su Reel hace crosspost a Instagram: si FB está
+   listo y el estado de IG no llegó, IG cuenta como listo (no como pendiente). */
+function radarEffNets(nets){if(!nets)return null;var e={};Object.keys(nets).forEach(function(k){e[k]=nets[k];});if(e.facebook==='done'&&e.instagram==null)e.instagram='done';return e;}
+/* % = redes listas / redes que aplican al canal. "Paso X de N" = el paso en
+   curso (el primer no-listo; N si ya están todos). Sin networks ({} o
+   ausente) devuelve null: barra shimmer + "Subiendo…", SIN % ni avión. */
+function radarPctInfo(cur){var nets=cur.networks;if(!nets||Object.keys(nets).length===0)return null;var eff=radarEffNets(nets);var list=(RADAR_CH_NETS[cur.channel]||RADAR_STEP_ORDER).slice();var done=0;list.forEach(function(net){if(eff&&eff[net]==='done')done++;});var total=list.length;var pct=Math.round(done/total*100);var idx=list.findIndex(function(net){return !(eff&&eff[net]==='done');});return {done:done,total:total,pct:pct,paso:idx<0?total:idx+1};}
+function radarPctHtml(cur){var info=radarPctInfo(cur);if(!info)return '<div class="radar-progress" role="progressbar" aria-label="Publicación en curso"><div class="radar-progress-bar"></div></div><div class="radar-pct-row"><span class="radar-mono">Subiendo…</span></div>';return '<div class="radar-pct" role="progressbar" aria-valuenow="'+info.pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Publicación: '+info.pct+' por ciento"><div class="radar-pct-track"><div class="radar-pct-fill" style="width:'+info.pct+'%"></div><span class="radar-plane" style="left:'+info.pct+'%" aria-hidden="true">✈️</span></div><div class="radar-pct-row"><span>Paso '+info.paso+' de '+info.total+'</span><span class="radar-pct-num">'+info.pct+'%</span></div></div>';}
 function radarElapsedTxt(iso){if(!iso)return '';var t=new Date(iso).getTime();if(isNaN(t))return '';var m=Math.max(0,Math.floor((Date.now()-t)/60000));if(m<1)return 'empezó hace menos de 1 min';if(m<60)return 'empezó hace '+m+' min';var h=Math.floor(m/60);return 'empezó hace '+h+' h '+(m%60)+' min';}
-function radarStepsHtml(cur){var nets=cur.networks;var allUp=!nets||Object.keys(nets).length===0;var list=(RADAR_CH_NETS[cur.channel]||RADAR_STEP_ORDER).slice();var h='<ol class="radar-steps">';list.forEach(function(net){var m=RADAR_NETS[net]||{e:'',n:net};var st=radarNetState(nets,net,allUp);var ico=st==='done'?'✓':(st==='up'?'●':'○');var lbl=st==='done'?'Listo':(st==='up'?'Subiendo ahora':'Pendiente');var note=net==='instagram'?' <span class="r-step-note">(crosspost de Facebook)</span>':'';h+='<li class="radar-step '+st+'"><span class="r-step-ico" aria-hidden="true">'+ico+'</span><span>'+m.e+' '+radarEsc(m.n)+note+'</span><span class="r-step-lbl">'+lbl+'</span></li>';});return h+'</ol>';}
+function radarStepsHtml(cur){var nets=radarEffNets(cur.networks);var allUp=!cur.networks||Object.keys(cur.networks).length===0;var list=(RADAR_CH_NETS[cur.channel]||RADAR_STEP_ORDER).slice();var h='<ol class="radar-steps">';list.forEach(function(net){var m=RADAR_NETS[net]||{e:'',n:net};var st=radarNetState(nets,net,allUp);var ico=st==='done'?'✓':(st==='up'?'●':'○');var lbl=st==='done'?'Listo':(st==='up'?'Subiendo ahora':'Pendiente');var note=net==='instagram'?' <span class="r-step-note">(crosspost de Facebook)</span>':'';h+='<li class="radar-step '+st+'"><span class="r-step-ico" aria-hidden="true">'+ico+'</span><span>'+m.e+' '+radarEsc(m.n)+note+'</span><span class="r-step-lbl">'+lbl+'</span></li>';});return h+'</ol>';}
 function radarElapsedTick(){var el=document.getElementById('radar-elapsed');if(el&&RADAR_CUR_STARTED)el.textContent=radarElapsedTxt(RADAR_CUR_STARTED);}
 function radarSet(id,html){var el=document.getElementById(id);if(el)el.innerHTML=html;}
 function radarUpdated(txt){var el=document.getElementById('radar-updated');if(el)el.textContent=txt;}
@@ -926,7 +964,7 @@ function radarRender(d){
  radarUpdated(upd?('Actualizado '+upd+' · solo hoy'):'Solo hoy');
  if(d.current&&d.current.video){
   RADAR_CUR_STARTED=d.current.startedAt||null;
-  radarSet('radar-current','<div class="radar-row"><span class="r-chan">'+radarEsc(d.current.channelEmoji||'')+' '+radarEsc(radarClean(d.current.channel))+'</span><span class="r-vid">'+radarEsc(radarClean(d.current.video))+'</span><span class="r-time">desde '+radarEsc(radarTime(d.current.startedAt))+'</span></div><div class="radar-progress" role="progressbar" aria-label="Publicación en curso"><div class="radar-progress-bar"></div></div><div class="radar-elapsed" id="radar-elapsed">'+radarEsc(radarElapsedTxt(d.current.startedAt))+'</div>'+radarStepsHtml(d.current));
+  radarSet('radar-current','<div class="radar-air">'+radarCoverHtml(d.current)+'<div class="radar-air-body"><div class="radar-air-chan">'+radarEsc(d.current.channelEmoji||'')+' '+radarEsc(radarClean(d.current.channel))+'</div><div class="radar-air-vid">'+radarEsc(radarClean(d.current.video))+'</div><div class="radar-elapsed"><span id="radar-elapsed">'+radarEsc(radarElapsedTxt(d.current.startedAt))+'</span> · desde '+radarEsc(radarTime(d.current.startedAt))+'</div>'+radarPctHtml(d.current)+radarStepsHtml(d.current)+'</div></div>');
  }else{
   RADAR_CUR_STARTED=null;
   radarSet('radar-current','<p class="radar-empty">Nada subiendo ahora mismo.</p>');
@@ -934,7 +972,7 @@ function radarRender(d){
  if(d.landed&&d.landed.length){
   var h='';d.landed.forEach(function(v){
    var links='';RADAR_ORDER.forEach(function(net){var u=v.links&&v.links[net];if(u&&/^https?:\/\//.test(u)){var m=RADAR_NETS[net];links+='<a href="'+radarEsc(u)+'" target="_blank" rel="noopener">'+m.e+' '+m.n+'</a>';}});
-   h+='<div class="radar-row"><span class="r-time">'+radarEsc(radarTime(v.finishedAt))+'</span><span class="r-chan">'+radarEsc(v.channelEmoji||'')+' '+radarEsc(radarClean(v.channel))+'</span><span class="r-vid">'+radarEsc(radarClean(v.video))+'</span>'+(links?'<span class="radar-links">'+links+'</span>':'')+'</div>';
+   h+='<div class="radar-row radar-landed-row">'+radarThumbHtml(v)+'<div class="radar-landed-body"><span class="r-time">'+radarEsc(radarTime(v.time||v.finishedAt))+'</span><span class="r-chan">'+radarEsc(v.channelEmoji||'')+' '+radarEsc(radarClean(v.channel))+'</span><span class="r-vid">'+radarEsc(radarClean(v.video))+'</span>'+(links?'<span class="radar-links">'+links+'</span>':'')+'</div></div>';
   });
   radarSet('radar-landed',h);
  }else{

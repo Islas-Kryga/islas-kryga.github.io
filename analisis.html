@@ -666,7 +666,7 @@ body.stats .tabs{grid-template-columns:repeat(9,1fr)}
 .tab .tav-live{width:56px;height:56px;border-radius:50%;background:#101828;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0;border:2px solid #e2e8f0}
 .tab.on .tav-live{border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.22)}
 @media(max-width:640px){.tab .tav-live{width:22px;height:22px;font-size:12px}}
-.radar-card{border-top:3px solid #dc2626}
+.radar-card{border-top:3px solid #dc2626;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 2px 6px rgba(15,23,42,.07),0 18px 44px rgba(15,23,42,.13),0 0 28px rgba(220,38,38,.10)}
 .radar-head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
 .radar-head h2{margin:0}
 .radar-sub{font-size:13px;color:#3d4a5c;margin-top:2px}
@@ -701,8 +701,28 @@ body.stats .tabs{grid-template-columns:repeat(9,1fr)}
 .radar-step.up .r-step-ico{background:#f59e0b;color:#fff;animation:radarBlink 1.2s ease-in-out infinite}
 .radar-step.pend{color:#3d4a5c;background:#f8fafc}
 .radar-step.pend .r-step-ico{background:#e2e8f0;color:#64748b}
-.radar-step .r-step-lbl{margin-left:auto;font-weight:700;font-size:12.5px;white-space:nowrap}
+.radar-step .r-step-lbl{margin-left:auto;font-weight:700;font-size:12.5px;white-space:nowrap;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
 .radar-step .r-step-note{font-weight:600;font-size:12px;color:#64748b}
+/* ---- En el aire v28 (29 nov 2026): portada AL LADO + % con avión ---- */
+.radar-air{display:flex;gap:18px;align-items:flex-start}
+.radar-cover{flex:none;width:200px;aspect-ratio:9/16;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid rgba(148,163,184,.45);box-shadow:0 8px 24px rgba(15,23,42,.28),0 0 28px rgba(220,38,38,.18);background:#0f172a}
+.radar-cover-fb{flex:none;width:200px;aspect-ratio:9/16;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(160deg,var(--c,#64748b),#0f172a 78%);border:1px solid rgba(148,163,184,.45);box-shadow:0 8px 24px rgba(15,23,42,.28),0 0 28px rgba(220,38,38,.14)}
+.radar-air-body{flex:1;min-width:0}
+.radar-air-chan{font-weight:800;font-size:15px}
+.radar-air-vid{font-weight:700;font-size:17px;line-height:1.35;margin:4px 0 6px;overflow-wrap:break-word}
+.radar-pct{margin:12px 0 4px}
+.radar-pct-track{position:relative;height:12px;border-radius:7px;background:#e2e8f0}
+.radar-pct-fill{height:100%;border-radius:7px;background:linear-gradient(90deg,#dc2626,#f87171);box-shadow:0 0 10px rgba(220,38,38,.55)}
+.radar-plane{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:19px;line-height:1;filter:drop-shadow(0 0 6px rgba(220,38,38,.65));pointer-events:none}
+.radar-pct-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:7px;font-size:13px;font-weight:700}
+.radar-pct-num{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;font-weight:800}
+.radar-mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+.radar-elapsed{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+.radar-thumb{flex:none;width:64px;aspect-ratio:9/16;object-fit:cover;object-position:top center;border-radius:8px;border:1px solid rgba(148,163,184,.4);background:#0f172a}
+.radar-thumb-fb{flex:none;width:64px;aspect-ratio:9/16;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(160deg,var(--c,#64748b),#0f172a 80%);border:1px solid rgba(148,163,184,.4)}
+.radar-landed-row{align-items:center}
+.radar-landed-body{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+@media(max-width:640px){.radar-air{flex-direction:column}.radar-cover,.radar-cover-fb{width:160px}}
 .radar-links{display:flex;flex-wrap:wrap;gap:6px}
 .radar-links a{font-size:12.5px;font-weight:700;text-decoration:none;border:1px solid #cdd5df;border-radius:14px;padding:3px 10px;color:#1c2430;background:#fff}
 .radar-links a:hover{border-color:#101828}
@@ -711,7 +731,9 @@ body.stats .tabs{grid-template-columns:repeat(9,1fr)}
 @media (prefers-reduced-motion:reduce){.radar-sweep,.radar-dot,.radar-net.up,.radar-row,.radar-progress-bar,.radar-step.up .r-step-ico{animation:none}}
 html[data-theme="dark"] .tab .tav-live{border-color:#334155}
 html[data-theme="dark"] .tab.on .tav-live{border-color:#f87171;box-shadow:0 0 0 3px rgba(248,113,113,.25)}
-html[data-theme="dark"] .radar-card{border-top-color:#f87171}
+html[data-theme="dark"] .radar-card{border-top-color:#f87171;background:rgba(30,41,59,.72);border-color:rgba(51,65,85,.8);box-shadow:0 12px 36px rgba(0,0,0,.55),0 0 28px rgba(248,113,113,.14)}
+html[data-theme="dark"] .radar-pct-track{background:#334155}
+html[data-theme="dark"] .radar-pct-fill{box-shadow:0 0 12px rgba(248,113,113,.6)}
 html[data-theme="dark"] .radar-sub,html[data-theme="dark"] .radar-empty{color:#cbd5e1}
 html[data-theme="dark"] .radar-sec{border-color:#334155}
 html[data-theme="dark"] .radar-row{background:#0f172a;border-color:#334155}
