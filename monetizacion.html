@@ -654,6 +654,49 @@ html[data-theme="dark"] .formula-box .f-ex .f-views{color:#cbd5e1}
 .ev-list{margin:4px 0;padding-left:18px}
 .ev-list li{margin:4px 0;line-height:1.45}
 .ev-list .ev-net svg{vertical-align:-2px;margin-right:3px}
+/* ---- Radar en vivo (29 nov 2026): pestaña "En vivo" en Estadísticas, solo hoy ---- */
+body.stats .tabs{grid-template-columns:repeat(9,1fr)}
+@media(max-width:760px){body.stats .tabs{grid-template-columns:repeat(3,1fr);gap:14px 8px}}
+.tab .tav-live{width:56px;height:56px;border-radius:50%;background:#101828;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0;border:2px solid #e2e8f0}
+.tab.on .tav-live{border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.22)}
+@media(max-width:640px){.tab .tav-live{width:22px;height:22px;font-size:12px}}
+.radar-card{border-top:3px solid #dc2626}
+.radar-head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.radar-head h2{margin:0}
+.radar-sub{font-size:13px;color:#3d4a5c;margin-top:2px}
+.radar-scope{position:relative;flex:none;width:64px;height:64px;border-radius:50%;background:#0f172a;border:2px solid #dc2626;overflow:hidden}
+.radar-sweep{position:absolute;inset:0;background:conic-gradient(from 0deg,rgba(74,222,128,.55),transparent 90deg);animation:radarSpin 4s linear infinite}
+.radar-dot{position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#4ade80;animation:radarBlink 1.2s ease-in-out infinite}
+@keyframes radarSpin{to{transform:rotate(360deg)}}
+@keyframes radarBlink{0%,100%{opacity:1}50%{opacity:.25}}
+.radar-sec{border-top:1px solid #eef2f6;margin-top:12px;padding-top:10px}
+.radar-sec h3{margin:0 0 8px}
+.radar-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:8px;animation:radarIn .45s ease both}
+@keyframes radarIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.radar-row .r-time{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.radar-row .r-chan{font-weight:700;white-space:nowrap}
+.radar-row .r-vid{flex:1 1 220px;min-width:0}
+.radar-nets{display:flex;flex-wrap:wrap;gap:6px}
+.radar-net{font-size:12px;font-weight:700;border-radius:12px;padding:3px 9px;background:#eef2f6;color:#3d4a5c;white-space:nowrap}
+.radar-net.done{background:#dcfce7;color:#166534}
+.radar-net.up{background:#fef3c7;color:#92400e;animation:radarBlink 1.2s ease-in-out infinite}
+.radar-net.pend{background:#eef2f6;color:#3d4a5c}
+.radar-links{display:flex;flex-wrap:wrap;gap:6px}
+.radar-links a{font-size:12.5px;font-weight:700;text-decoration:none;border:1px solid #cdd5df;border-radius:14px;padding:3px 10px;color:#1c2430;background:#fff}
+.radar-links a:hover{border-color:#101828}
+.radar-empty{color:#3d4a5c;font-size:13.5px;margin:4px 0}
+.radar-qty{font-variant-numeric:tabular-nums;font-weight:800}
+@media (prefers-reduced-motion:reduce){.radar-sweep,.radar-dot,.radar-net.up,.radar-row{animation:none}}
+html[data-theme="dark"] .tab .tav-live{border-color:#334155}
+html[data-theme="dark"] .tab.on .tav-live{border-color:#f87171;box-shadow:0 0 0 3px rgba(248,113,113,.25)}
+html[data-theme="dark"] .radar-card{border-top-color:#f87171}
+html[data-theme="dark"] .radar-sub,html[data-theme="dark"] .radar-empty{color:#cbd5e1}
+html[data-theme="dark"] .radar-sec{border-color:#334155}
+html[data-theme="dark"] .radar-row{background:#0f172a;border-color:#334155}
+html[data-theme="dark"] .radar-net{background:#334155;color:#cbd5e1}
+html[data-theme="dark"] .radar-net.done{background:#14532d;color:#bbf7d0}
+html[data-theme="dark"] .radar-net.up{background:#451a03;color:#fde68a}
+html[data-theme="dark"] .radar-links a{background:#1e293b;border-color:#475569;color:#e2e8f0}
 </style><script>try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script></head><body class="monet">
 <header><div class="wrap"><button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar entre modo claro y oscuro">🌙 Oscuro</button><h1>💰 Monetización — cuánto paga cada red y cuánto falta para cobrar</h1><p>29 nov 2026 · lectura matutina ~9:24 AM CST · <span class="net-inline" style="color:#FF0000"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM10 9.5v5l4.5-2.5z" fill="currentColor" fill-rule="evenodd"/></svg></span> YouTube leído en Studio 9:26–9:48 AM · Todo en dólares (USD). Hoy los Shorts pagan centavos: el dinero está en llegar a <span class="net-inline" style="color:#FF0000"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM10 9.5v5l4.5-2.5z" fill="currentColor" fill-rule="evenodd"/></svg></span> YPP y en los largos de 8+ minutos.</p></div></header>
 <div class="wrap"><nav class="pagenav"><a href="index.html">🏠 Portada</a><a href="estadisticas.html">📊 Estadísticas</a><a href="analisis.html">🎯 Análisis</a><a href="monetizacion.html" class="on">💰 Monetización</a></nav>
