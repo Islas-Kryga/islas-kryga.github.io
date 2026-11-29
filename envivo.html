@@ -675,12 +675,8 @@ html[data-theme="dark"] .formula-box .f-ex .f-views{color:#cbd5e1}
 /* ---- Radar en vivo (29 nov 2026, v29: página propia envivo.html, ya no pestaña) ---- */
 .radar-card{border-top:3px solid #dc2626;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 2px 6px rgba(15,23,42,.07),0 18px 44px rgba(15,23,42,.13),0 0 28px rgba(220,38,38,.10)}
 .radar-head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
-.radar-head h2{margin:0}
+.radar-card .radar-head h2{margin:0;font-style:normal;font-weight:900;font-size:28px;line-height:1.15;letter-spacing:-.01em}
 .radar-sub{font-size:13px;color:#3d4a5c;margin-top:2px}
-.radar-scope{position:relative;flex:none;width:64px;height:64px;border-radius:50%;background:#0f172a;border:2px solid #dc2626;overflow:hidden}
-.radar-sweep{position:absolute;inset:0;background:conic-gradient(from 0deg,rgba(74,222,128,.55),transparent 90deg);animation:radarSpin 4s linear infinite}
-.radar-dot{position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#4ade80;animation:radarBlink 1.2s ease-in-out infinite}
-@keyframes radarSpin{to{transform:rotate(360deg)}}
 @keyframes radarBlink{0%,100%{opacity:1}50%{opacity:.25}}
 /* ---- Icono radar v31 (29 nov 2026): SVG real de radar (anillos + barrido +
    blip) que sustituye el punto 🔴 en la nav, la bigcard de portada y la
@@ -690,11 +686,14 @@ html[data-theme="dark"] .formula-box .f-ex .f-views{color:#cbd5e1}
    (verde apagado, estático). Sin datos en la página el icono nace .is-up
    (estado por defecto = en vivo); solo envivo.html lo cambia, porque es la
    única que consulta /live (el JS del tablero lo sincroniza en cada tick).
-   Tamaños: nav 15 px, tablero 24 px (.radar-ico-md), bigcard 30 px (.radar-ico-lg). ---- */
+   Tamaños: nav 15 px, bigcard 30 px (.radar-ico-lg), cabecera 64 px
+   (.radar-ico-xl, con haz en degradado + punto brillante en la punta). ---- */
 .radar-ico{display:inline-flex;vertical-align:-3px;flex:none;color:#b91c1c}
 .radar-ico svg{display:block;width:15px;height:15px}
 .radar-ico-lg svg{width:30px;height:30px}
-.radar-ico-md svg{width:24px;height:24px}
+.radar-ico-xl svg{width:64px;height:64px}
+.radar-ico-xl{border-radius:50%;background:radial-gradient(circle,rgba(220,38,38,.10),transparent 70%)}
+.radar-ico-xl.is-up{filter:drop-shadow(0 0 6px rgba(220,38,38,.28))}
 .radar-ico .radar-ico-sweep{transform-box:view-box;transform-origin:center}
 .radar-ico.is-up .radar-ico-sweep{animation:radarIcoSpin 4s linear infinite}
 .radar-ico.is-idle{color:#15803d}
@@ -706,6 +705,9 @@ html[data-theme="dark"] .formula-box .f-ex .f-views{color:#cbd5e1}
 @media (prefers-reduced-motion:reduce){.radar-ico .radar-ico-sweep,.radar-ico.is-up .radar-ico-sweep{animation:none}}
 html[data-theme="dark"] .radar-ico{color:#f87171}
 html[data-theme="dark"] .radar-ico.is-idle{color:#4ade80}
+html[data-theme="dark"] .radar-ico-xl{background:radial-gradient(circle,rgba(248,113,113,.12),transparent 70%)}
+html[data-theme="dark"] .radar-ico-xl.is-up{filter:drop-shadow(0 0 6px rgba(248,113,113,.30))}
+@media(max-width:640px){.radar-ico-xl svg{width:52px;height:52px}.radar-card .radar-head h2{font-size:24px}}
 html[data-theme="dark"] .pagenav a.on .radar-ico{color:#b91c1c}
 html[data-theme="dark"] .pagenav a.on .radar-ico.is-idle{color:#15803d}
 .radar-sec{border-top:1px solid #eef2f6;margin-top:12px;padding-top:10px}
@@ -784,7 +786,7 @@ html[data-theme="dark"] .pagenav a.on .radar-ico.is-idle{color:#15803d}
 .radar-empty{color:#3d4a5c;font-size:13.5px;margin:4px 0}
 .radar-qty{font-variant-numeric:tabular-nums;font-weight:800}
 .r-next{flex:1 1 100%;font-size:13px;color:#3d4a5c;overflow-wrap:break-word}
-@media (prefers-reduced-motion:reduce){.radar-sweep,.radar-dot,.radar-net.up,.radar-row,.radar-progress-bar,.radar-step.up .r-step-ico,.radar-step.up .r-ring,.radar-step.up .r-logo,.radar-track-mark.up{animation:none}}
+@media (prefers-reduced-motion:reduce){.radar-net.up,.radar-row,.radar-progress-bar,.radar-step.up .r-step-ico,.radar-step.up .r-ring,.radar-step.up .r-logo,.radar-track-mark.up{animation:none}}
 html[data-theme="dark"] .radar-card{border-top-color:#f87171;background:rgba(30,41,59,.72);border-color:rgba(51,65,85,.8);box-shadow:0 12px 36px rgba(0,0,0,.55),0 0 28px rgba(248,113,113,.14)}
 html[data-theme="dark"] .radar-pct-track{background:#334155}
 html[data-theme="dark"] .radar-pct-fill{box-shadow:0 0 12px rgba(248,113,113,.6)}
@@ -812,8 +814,8 @@ html[data-theme="dark"] .radar-links a{background:#1e293b;border-color:#475569;c
 <div class="wrap"><nav class="pagenav"><a href="index.html">🏠 Portada</a><a href="estadisticas.html">📊 Estadísticas</a><a href="analisis.html">🎯 Análisis</a><a href="monetizacion.html">💰 Monetización</a><a href="envivo.html" id="live-nav-pill" class="on"><span class="live-dot"></span><span class="radar-ico is-up" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="12" cy="12" r="10.2" opacity=".85"/><circle cx="12" cy="12" r="6.4" opacity=".5"/><circle cx="12" cy="12" r="2.8" opacity=".35"/></g><g stroke="currentColor" stroke-width="1.1" opacity=".6"><line x1="12" y1="0.8" x2="12" y2="3.2"/><line x1="12" y1="20.8" x2="12" y2="23.2"/><line x1="0.8" y1="12" x2="3.2" y2="12"/><line x1="20.8" y1="12" x2="23.2" y2="12"/></g><g class="radar-ico-sweep"><path d="M12 12 L12 2.2 A9.8 9.8 0 0 1 21.8 12 Z" fill="currentColor" opacity=".22"/></g><circle cx="17.4" cy="7.6" r="1.5" fill="currentColor" opacity=".85"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span> En vivo <span class="live-now">subiendo ahora</span></a></nav>
 <div id="panel-live">
  <div class="card radar-card" style="--c:#dc2626">
-  <div class="radar-head"><div class="radar-scope" aria-hidden="true"><span class="radar-sweep"></span><span class="radar-dot"></span></div>
-  <div><h2><span class="radar-ico is-up radar-ico-md" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="12" cy="12" r="10.2" opacity=".85"/><circle cx="12" cy="12" r="6.4" opacity=".5"/><circle cx="12" cy="12" r="2.8" opacity=".35"/></g><g stroke="currentColor" stroke-width="1.1" opacity=".6"><line x1="12" y1="0.8" x2="12" y2="3.2"/><line x1="12" y1="20.8" x2="12" y2="23.2"/><line x1="0.8" y1="12" x2="3.2" y2="12"/><line x1="20.8" y1="12" x2="23.2" y2="12"/></g><g class="radar-ico-sweep"><path d="M12 12 L12 2.2 A9.8 9.8 0 0 1 21.8 12 Z" fill="currentColor" opacity=".22"/></g><circle cx="17.4" cy="7.6" r="1.5" fill="currentColor" opacity=".85"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span> Radar en vivo</h2><div class="radar-sub" id="radar-updated">Radar conectando…</div></div></div>
+  <div class="radar-head"><span class="radar-ico is-up radar-ico-xl" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="rh-grad" x1="32" y1="32" x2="60" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset=".75" stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity=".55"/></linearGradient></defs><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="32" cy="32" r="29" opacity=".8"/><circle cx="32" cy="32" r="19" opacity=".45"/><circle cx="32" cy="32" r="9" opacity=".3"/></g><g stroke="currentColor" stroke-width="1.4" opacity=".55"><line x1="32" y1="2" x2="32" y2="8"/><line x1="32" y1="56" x2="32" y2="62"/><line x1="2" y1="32" x2="8" y2="32"/><line x1="56" y1="32" x2="62" y2="32"/></g><g class="radar-ico-sweep"><path d="M32 32 L32 4 A28 28 0 0 1 60 32 Z" fill="url(#rh-grad)"/><line x1="32" y1="32" x2="60" y2="32" stroke="currentColor" stroke-width="1.6" opacity=".8"/><circle cx="52" cy="12" r="5" fill="currentColor" opacity=".18"/><circle cx="52" cy="12" r="2.6" fill="currentColor"/></g><circle cx="20" cy="44" r="2" fill="currentColor" opacity=".8"/><circle cx="32" cy="32" r="2.4" fill="currentColor"/></svg></span>
+  <div><h2>Radar en vivo</h2><div class="radar-sub" id="radar-updated">Radar conectando…</div></div></div>
   <div class="radar-sec"><h3>🛫 En el aire</h3><div id="radar-current"><p class="radar-empty">Radar conectando…</p></div></div>
   <div class="radar-sec"><h3>🛬 Aterrizados hoy</h3><div id="radar-landed"><p class="radar-empty">Radar conectando…</p></div></div>
   <div class="radar-sec"><h3>🕐 En espera</h3><div id="radar-queue"><p class="radar-empty">Radar conectando…</p></div></div>
