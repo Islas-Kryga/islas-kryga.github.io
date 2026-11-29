@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600;1,9..144,700;1,9..144,900&display=swap" rel="stylesheet">
-<title>Monetización — cuánto paga cada red · 29 nov 2026 · lectura matutina ~9:24 AM CST · YouTube leído en Studio 9:26–9:48 AM</title><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script><style>
+<title>Monetización — cuánto paga cada red · 29 nov 2026 · lectura matutina ~9:24 AM CST · YouTube leído en Studio 9:26–9:48 AM</title><script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script><style>
 *{box-sizing:border-box}body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;margin:0;background:#f4f6f8;color:#1c2430;line-height:1.45}
 header{background:#101828;color:#fff;padding:22px 18px 16px}header h1{margin:0 0 4px;font-size:30px;font-family:'Fraunces',Georgia,serif;letter-spacing:-.02em;text-shadow:0 2px 10px rgba(0,0,0,.4)}header p{margin:0;color:#c3cede;font-size:14.5px}
 .wrap{max-width:1060px;margin:0 auto;padding:0 14px 40px}
@@ -61,6 +61,8 @@ html[data-theme="light"] .fbtn.evo-btn.on svg{color:var(--nc)}
 .bigcard h2{margin:0 0 6px;font-size:24px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:700;letter-spacing:-.02em;text-shadow:0 1px 2px rgba(15,23,42,.14)}.bigcard p{margin:0;color:#3d4a5c;font-size:14px}
 .bigcard .go{margin-top:12px;font-weight:700;color:#0b5fff}
 .bigcard.live{border-top:3px solid #dc2626}.bigcard.live .go{color:#dc2626}
+.bigcard .live-pct{color:#dc2626;font-weight:700}
+html[data-theme="dark"] .bigcard .live-pct{color:#f87171}
 footer{color:#3d4a5c;font-size:12px;margin-top:22px}
 .cover-head{padding:38px 18px 30px}.cover-head h1{font-size:34px;font-family:'Fraunces',Georgia,serif;letter-spacing:-.02em;text-shadow:0 2px 10px rgba(0,0,0,.4)}.cover-head .lede{font-size:15px;max-width:760px}
 .herostats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -193,7 +195,8 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .net,html[data-theme="dark
 html[data-theme="dark"] .card{box-shadow:0 12px 36px rgba(0,0,0,.55)}
 html[data-theme="dark"] .card h2,html[data-theme="dark"] .section h2,html[data-theme="dark"] .bigcard h2,html[data-theme="dark"] .card h3,html[data-theme="dark"] .section h3,html[data-theme="dark"] .bigcard h3{text-shadow:0 1px 3px rgba(0,0,0,.55)}
 html[data-theme="dark"] .net,html[data-theme="dark"] .netcard2,html[data-theme="dark"] .v4card,html[data-theme="dark"] .daycard,html[data-theme="dark"] .sumcard,html[data-theme="dark"] .recipe-card{box-shadow:0 8px 24px rgba(0,0,0,.45)}
-html[data-theme="dark"] .tab,html[data-theme="dark"] .fbtn,html[data-theme="dark"] .stab{background:#1e293b;border-color:#475569;color:#e2e8f0}
+html[data-theme="dark"] .fbtn,html[data-theme="dark"] .stab{background:#1e293b;border-color:#475569;color:#e2e8f0}
+html[data-theme="dark"] .tab{background:none;border-color:transparent}
 html[data-theme="dark"] .tab.on{color:#fff}
 html[data-theme="dark"] .fbtn.on,html[data-theme="dark"] .stab.on{background:#e2e8f0;color:#0f172a;border-color:#e2e8f0}
 html[data-theme="dark"] .net .lab,html[data-theme="dark"] .note,html[data-theme="dark"] .card h2 small,html[data-theme="dark"] .chcard .handle,html[data-theme="dark"] .chcard .verdict,html[data-theme="dark"] .chcard .nums span,html[data-theme="dark"] .bigcard p,html[data-theme="dark"] .section .sub,html[data-theme="dark"] .chhead .hd,html[data-theme="dark"] .chhead-lg .hd,html[data-theme="dark"] footer,html[data-theme="dark"] .pill span,html[data-theme="dark"] header p,html[data-theme="dark"] .hstat span{color:#cbd5e1}
@@ -393,7 +396,7 @@ header h1{font-size:24px}.cover-head h1{font-size:28px}
 .viral-grid{grid-template-columns:repeat(2,1fr)}
 .rank-row{grid-template-columns:1fr;gap:6px;padding:12px 2px}
 .sim-chart-wrap{height:260px}.evo-wrap{height:200px}
-.tab{font-size:13px;padding:8px 12px}.tab .tav,.tab .tav-fb{width:22px;height:22px}
+.tab{font-size:13px;padding:8px 12px}.tab .tav,.tab .tav-fb{width:56px;height:56px}
 .prox .k{width:110px}.cal-row{grid-template-columns:64px 1fr 70px;font-size:13.5px}
 }
 /* ---- v4: carruseles, selector de canales, modal, tira de días ---- */
@@ -543,7 +546,6 @@ html[data-theme="dark"] .vnav-count{color:#cbd5e1}
 .modal-panel{padding:16px}
 }
 /* ---- Contraste botones de red/canal (v4): nunca negro ilegible ---- */
-.tab.on[style*="#1A1A1A"]{background:#4b5563;border-color:#4b5563}
 .tag[style*="#1A1A1A"]{background:#4b5563}
 .fbtn,.stab{font-weight:600}
 .fbtn.on,.stab.on{color:#fff;font-weight:700}
@@ -570,6 +572,16 @@ html[data-theme="dark"] .pagenav a{background:#1e293b;border-color:#475569;color
 html[data-theme="dark"] .pagenav a.on{background:#e2e8f0;color:#0f172a;border-color:#e2e8f0}
 html[data-theme="dark"] .pagenav a.live{color:#f87171;border-color:#f87171}
 html[data-theme="dark"] .pagenav a.live:hover{background:#450a0a}
+/* ---- En vivo v31: la píldora "En vivo" de la nav solo muestra el punto y el
+   texto "subiendo ahora" cuando el JS le pone la clase live-on (algo se está
+   subiendo); el punto pulsa en rojo y hereda el color del enlace. ---- */
+.pagenav a .live-dot{display:none;width:8px;height:8px;border-radius:50%;background:#dc2626;vertical-align:1px;margin-right:2px}
+.pagenav a .live-now{display:none}
+#live-nav-pill.live-on .live-dot{display:inline-block;animation:livePulse 1.6s infinite}
+#live-nav-pill.live-on .live-now{display:inline}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+@media (prefers-reduced-motion: reduce){#live-nav-pill.live-on .live-dot{animation:none}}
+html[data-theme="dark"] #live-nav-pill.live-on .live-dot{background:#f87171}
 body.monet .card{padding:22px;margin-bottom:22px}
 body.monet .card h2{font-size:24px}
 .netcard .neth{display:flex;gap:8px;align-items:center;font-weight:800;font-size:15px}
@@ -661,9 +673,6 @@ html[data-theme="dark"] .formula-box .f-ex .f-views{color:#cbd5e1}
 .ev-list li{margin:4px 0;line-height:1.45}
 .ev-list .ev-net svg{vertical-align:-2px;margin-right:3px}
 /* ---- Radar en vivo (29 nov 2026, v29: página propia envivo.html, ya no pestaña) ---- */
-.tab .tav-live{width:56px;height:56px;border-radius:50%;background:#101828;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0;border:2px solid #e2e8f0}
-.tab.on .tav-live{border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.22)}
-@media(max-width:640px){.tab .tav-live{width:22px;height:22px;font-size:12px}}
 .radar-card{border-top:3px solid #dc2626;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 2px 6px rgba(15,23,42,.07),0 18px 44px rgba(15,23,42,.13),0 0 28px rgba(220,38,38,.10)}
 .radar-head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
 .radar-head h2{margin:0}
@@ -673,6 +682,32 @@ html[data-theme="dark"] .formula-box .f-ex .f-views{color:#cbd5e1}
 .radar-dot{position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#4ade80;animation:radarBlink 1.2s ease-in-out infinite}
 @keyframes radarSpin{to{transform:rotate(360deg)}}
 @keyframes radarBlink{0%,100%{opacity:1}50%{opacity:.25}}
+/* ---- Icono radar v31 (29 nov 2026): SVG real de radar (anillos + barrido +
+   blip) que sustituye el punto 🔴 en la nav, la bigcard de portada y la
+   cabecera del tablero. Elegante y sutil: líneas finas 1px, currentColor.
+   Estado por color (coherente en los 3 sitios): .is-up = subiendo ahora
+   (rojo apagado, barrido girando 4 s por vuelta); .is-idle = nada subiendo
+   (verde apagado, estático). Sin datos en la página el icono nace .is-up
+   (estado por defecto = en vivo); solo envivo.html lo cambia, porque es la
+   única que consulta /live (el JS del tablero lo sincroniza en cada tick).
+   Tamaños: nav 15 px, tablero 24 px (.radar-ico-md), bigcard 30 px (.radar-ico-lg). ---- */
+.radar-ico{display:inline-flex;vertical-align:-3px;flex:none;color:#b91c1c}
+.radar-ico svg{display:block;width:15px;height:15px}
+.radar-ico-lg svg{width:30px;height:30px}
+.radar-ico-md svg{width:24px;height:24px}
+.radar-ico .radar-ico-sweep{transform-box:view-box;transform-origin:center}
+.radar-ico.is-up .radar-ico-sweep{animation:radarIcoSpin 4s linear infinite}
+.radar-ico.is-idle{color:#15803d}
+@keyframes radarIcoSpin{to{transform:rotate(360deg)}}
+.pagenav a .radar-ico{vertical-align:-2px}
+.bigcard h2 .radar-ico{vertical-align:-4px}
+.pagenav a.on .radar-ico{color:#fca5a5}
+.pagenav a.on .radar-ico.is-idle{color:#86efac}
+@media (prefers-reduced-motion:reduce){.radar-ico .radar-ico-sweep,.radar-ico.is-up .radar-ico-sweep{animation:none}}
+html[data-theme="dark"] .radar-ico{color:#f87171}
+html[data-theme="dark"] .radar-ico.is-idle{color:#4ade80}
+html[data-theme="dark"] .pagenav a.on .radar-ico{color:#b91c1c}
+html[data-theme="dark"] .pagenav a.on .radar-ico.is-idle{color:#15803d}
 .radar-sec{border-top:1px solid #eef2f6;margin-top:12px;padding-top:10px}
 .radar-sec h3{margin:0 0 8px}
 .radar-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:8px;animation:radarIn .45s ease both}
@@ -748,15 +783,15 @@ html[data-theme="dark"] .formula-box .f-ex .f-views{color:#cbd5e1}
 .radar-links a:hover{border-color:#101828}
 .radar-empty{color:#3d4a5c;font-size:13.5px;margin:4px 0}
 .radar-qty{font-variant-numeric:tabular-nums;font-weight:800}
+.r-next{flex:1 1 100%;font-size:13px;color:#3d4a5c;overflow-wrap:break-word}
 @media (prefers-reduced-motion:reduce){.radar-sweep,.radar-dot,.radar-net.up,.radar-row,.radar-progress-bar,.radar-step.up .r-step-ico,.radar-step.up .r-ring,.radar-step.up .r-logo,.radar-track-mark.up{animation:none}}
-html[data-theme="dark"] .tab .tav-live{border-color:#334155}
-html[data-theme="dark"] .tab.on .tav-live{border-color:#f87171;box-shadow:0 0 0 3px rgba(248,113,113,.25)}
 html[data-theme="dark"] .radar-card{border-top-color:#f87171;background:rgba(30,41,59,.72);border-color:rgba(51,65,85,.8);box-shadow:0 12px 36px rgba(0,0,0,.55),0 0 28px rgba(248,113,113,.14)}
 html[data-theme="dark"] .radar-pct-track{background:#334155}
 html[data-theme="dark"] .radar-pct-fill{box-shadow:0 0 12px rgba(248,113,113,.6)}
 html[data-theme="dark"] .radar-sub,html[data-theme="dark"] .radar-empty{color:#cbd5e1}
 html[data-theme="dark"] .radar-sec{border-color:#334155}
 html[data-theme="dark"] .radar-row{background:#0f172a;border-color:#334155}
+html[data-theme="dark"] .r-next{color:#cbd5e1}
 html[data-theme="dark"] .radar-net{background:#334155;color:#cbd5e1}
 html[data-theme="dark"] .radar-net.done{background:#14532d;color:#bbf7d0}
 html[data-theme="dark"] .radar-net.up{background:#451a03;color:#fde68a}
@@ -774,7 +809,7 @@ html[data-theme="dark"] .r-done-badge{border-color:#1e293b}
 html[data-theme="dark"] .radar-links a{background:#1e293b;border-color:#475569;color:#e2e8f0}
 </style><script>try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script></head><body class="monet">
 <header><div class="wrap"><button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar entre modo claro y oscuro">🌙 Oscuro</button><h1>💰 Monetización — cuánto paga cada red y cuánto falta para cobrar</h1><p>29 nov 2026 · lectura matutina ~9:24 AM CST · <span class="net-inline" style="color:#FF0000"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM10 9.5v5l4.5-2.5z" fill="currentColor" fill-rule="evenodd"/></svg></span> YouTube leído en Studio 9:26–9:48 AM · Todo en dólares (USD). Hoy los Shorts pagan centavos: el dinero está en llegar a <span class="net-inline" style="color:#FF0000"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM10 9.5v5l4.5-2.5z" fill="currentColor" fill-rule="evenodd"/></svg></span> YPP y en los largos de 8+ minutos.</p></div></header>
-<div class="wrap"><nav class="pagenav"><a href="index.html">🏠 Portada</a><a href="estadisticas.html">📊 Estadísticas</a><a href="analisis.html">🎯 Análisis</a><a href="monetizacion.html" class="on">💰 Monetización</a><a href="envivo.html" class="live">🔴 En vivo</a></nav>
+<div class="wrap"><nav class="pagenav"><a href="index.html">🏠 Portada</a><a href="estadisticas.html">📊 Estadísticas</a><a href="analisis.html">🎯 Análisis</a><a href="monetizacion.html" class="on">💰 Monetización</a><a href="envivo.html" id="live-nav-pill" class="live"><span class="live-dot"></span><span class="radar-ico is-up" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="12" cy="12" r="10.2" opacity=".85"/><circle cx="12" cy="12" r="6.4" opacity=".5"/><circle cx="12" cy="12" r="2.8" opacity=".35"/></g><g stroke="currentColor" stroke-width="1.1" opacity=".6"><line x1="12" y1="0.8" x2="12" y2="3.2"/><line x1="12" y1="20.8" x2="12" y2="23.2"/><line x1="0.8" y1="12" x2="3.2" y2="12"/><line x1="20.8" y1="12" x2="23.2" y2="12"/></g><g class="radar-ico-sweep"><path d="M12 12 L12 2.2 A9.8 9.8 0 0 1 21.8 12 Z" fill="currentColor" opacity=".22"/></g><circle cx="17.4" cy="7.6" r="1.5" fill="currentColor" opacity=".85"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span> En vivo <span class="live-now">subiendo ahora</span></a></nav>
 <div class="card"><h2>💵 Esta red paga por esto</h2>
 <p style="margin:4px 0 0">Lo que paga cada red por cada 1,000 vistas. <span class="net-inline" style="color:#E1306C"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></span> Instagram y <span class="net-inline" style="color:#6b7280"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 6.5A5.5 5.5 0 1 0 17.5 12 5.5 5.5 0 0 0 12 6.5zm0 9A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M17.5 12v3.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span> Threads no pagan por vistas: ahí el valor son los seguidores y las ventas.</p>
 <div class="tscroll"><table class="pay-table"><tr><th>Red</th><th>Pago</th><th>Condición</th></tr><tr style="--nc:#FF0000"><td><span class="pay-net" style="color:#FF0000"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM10 9.5v5l4.5-2.5z" fill="currentColor" fill-rule="evenodd"/></svg>YouTube largo (8+ min)</span></td><td><span class="pay">$1–$6 USD</span><br><span class="note">por 1,000 vistas</span></td><td class="cond">Anuncios intermedios (mid-roll); hay que llegar a <span class="net-inline" style="color:#FF0000"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM10 9.5v5l4.5-2.5z" fill="currentColor" fill-rule="evenodd"/></svg></span> YPP</td></tr><tr style="--nc:#FF0000"><td><span class="pay-net" style="color:#FF0000"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM10 9.5v5l4.5-2.5z" fill="currentColor" fill-rule="evenodd"/></svg>YouTube Shorts</span></td><td><span class="pay">$0.01–$0.07 USD</span><br><span class="note">por 1,000 vistas</span></td><td class="cond">Solo volumen: miles de vistas para centavos</td></tr><tr style="--nc:#1877F2"><td><span class="pay-net" style="color:#1877F2"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8v3h2.5v7h3z" fill="currentColor"/></svg>Facebook Reels</span></td><td><span class="pay">$0.02–$0.20 USD</span><br><span class="note">por 1,000 vistas</span></td><td class="cond">Paga más por vista que Shorts; Content Monetization es por invitación</td></tr><tr style="--nc:#E1306C"><td><span class="pay-net" style="color:#E1306C"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>Instagram</span></td><td><span class="pay">~$0 USD</span><br><span class="note">por 1,000 vistas</span></td><td class="cond">Sin programa de pago por vistas: vale por seguidores y ventas</td></tr><tr style="--nc:#6b7280"><td><span class="pay-net" style="color:#6b7280"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 6.5A5.5 5.5 0 1 0 17.5 12 5.5 5.5 0 0 0 12 6.5zm0 9A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M17.5 12v3.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Threads</span></td><td><span class="pay">$0 USD</span><br><span class="note">por 1,000 vistas</span></td><td class="cond">Sin monetización</td></tr></table></div></div>
@@ -899,4 +934,31 @@ function openProx(k){var p=window.DETAIL.prox[k];var d=window.DETAIL.chan[k];if(
  _mopen(h);}
 function proxNav(d){var cur=window._proxCur;if(!cur)return;var ids=Object.keys(window.DETAIL.prox);var i=ids.indexOf(cur);if(i<0||ids.length<2)return;openProx(ids[(i+d+ids.length)%ids.length]);}
 (function(){var x0=null;var p=document.getElementById('modal-panel');if(!p)return;p.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});p.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(document.querySelector('.grow-nav')){if(dx<-60)growNav(1);else if(dx>60)growNav(-1);}else if(document.querySelector('.prox-nav')){if(dx<-60)proxNav(1);else if(dx>60)proxNav(-1);}},{passive:true});document.addEventListener('keydown',function(e){if(document.querySelector('.grow-nav')){if(e.key==='ArrowRight')growNav(1);else if(e.key==='ArrowLeft')growNav(-1);}else if(document.querySelector('.prox-nav')){if(e.key==='ArrowRight')proxNav(1);else if(e.key==='ArrowLeft')proxNav(-1);}});})();
+
+/* ---- En vivo en todas partes v31 (29 nov 2026): píldora de la nav +
+   bigcard de la portada, con GET /live?lite=1 cada 60 s. Solo lee
+   current/landed/queue. Si el fetch falla, queda el último estado (o el
+   estático): nada inventado. liveNormNet/livePctInfo/liveElapsedTxt/
+   liveEffNets delegan en radarNormNet/radarPctInfo/radarElapsedTxt/
+   radarEffNets cuando existen (envivo.html) y si no usan la misma lógica. ---- */
+var LIVE_URL='https://drive.sirioglobal.com/live?lite=1';
+var LIVE_CH_NETS={'Garra Empresarial':['facebook','instagram','youtube'],'Instinto de Tigre':['facebook','instagram','youtube'],'Gta6mx':['facebook','youtube','threads']};
+var LIVE_STEP_ORDER=['facebook','instagram','youtube','threads'];
+var LIVE_LAST='';
+var LIVE_LAST_DATA=null;
+var LIVE_TIMER=null;
+function liveEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function liveNormNet(st){if(typeof radarNormNet==='function')return radarNormNet(st);if(st==null)return 'pend';var s=String(st).trim().replace(/:+$/,'').trim().toLowerCase();if(s==='done'||s==='listo'||s==='completado'||s==='completada'||s==='terminado'||s==='terminada')return 'done';if(s==='up'||s==='in_progress'||s==='uploading'||s==='subiendo'||s==='en_curso'||s==='en curso')return 'up';return 'pend';}
+function liveEffNets(nets){if(typeof radarEffNets==='function')return radarEffNets(nets);if(!nets)return null;var e={};Object.keys(nets).forEach(function(k){e[k]=liveNormNet(nets[k]);});if(e.facebook==='done'&&e.instagram==null)e.instagram='done';return e;}
+function livePctInfo(cur){if(typeof radarPctInfo==='function')return radarPctInfo(cur);var nets=cur.networks;if(!nets||Object.keys(nets).length===0)return null;var eff=liveEffNets(nets);var list=(LIVE_CH_NETS[cur.channel]||LIVE_STEP_ORDER).slice();var done=0;list.forEach(function(net){if(eff&&eff[net]==='done')done++;});var total=list.length;var pct=Math.round(done/total*100);var idx=list.findIndex(function(net){return !(eff&&eff[net]==='done');});return {done:done,total:total,pct:pct,paso:idx<0?total:idx+1};}
+function liveElapsedTxt(iso){if(typeof radarElapsedTxt==='function')return radarElapsedTxt(iso);if(!iso)return '';var t=new Date(iso).getTime();if(isNaN(t))return '';var m=Math.max(0,Math.floor((Date.now()-t)/60000));if(m<1)return 'empezó hace menos de 1 min';if(m<60)return 'empezó hace '+m+' min';var h=Math.floor(m/60);return 'empezó hace '+h+' h'+((m%60)?' '+(m%60)+' min':'');}
+function liveToday(){if(typeof radarToday==='function')return radarToday();try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}catch(e){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}}
+function liveHumanTitle(v){if(!v)return '';return String(v).replace(/\.mp4$/i,'').replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim();}
+function liveQueueTotal(q){if(!q)return 0;if(Array.isArray(q))return q.length;var n=0;Object.keys(q).forEach(function(k){var v=q[k];if(typeof v==='number')n+=v;});return n;}
+function liveRenderBigcard(d){var el=document.getElementById('live-bigcard');if(!el)return;var cur=d&&d.current;if(cur&&cur.video){var info=livePctInfo(cur);var chan=liveEsc(cur.channel||'');var title=liveEsc(liveHumanTitle(cur.video));var h=chan+' — '+title;if(info)h+=' · <span class="live-pct">'+info.pct+'%</span>';else h+=' · Subiendo…';var e=liveElapsedTxt(cur.startedAt);if(e)h+=' · '+liveEsc(e);el.innerHTML=h;}else{var landed=(d&&d.landed&&d.landed.length)||0;var q=liveQueueTotal(d&&d.queue);el.textContent='Nada subiendo ahora mismo · '+landed+' aterrizados hoy · '+q+' en cola';}}
+function liveUpdate(d){LIVE_LAST_DATA=d||{current:null,landed:[],queue:{}};var cur=d&&d.current;var uploading=!!(cur&&cur.video);var pill=document.getElementById('live-nav-pill');if(pill){if(uploading)pill.classList.add('live-on');else pill.classList.remove('live-on');var ico=pill.querySelector('.radar-ico');if(ico){ico.classList.toggle('is-up',uploading);ico.classList.toggle('is-idle',!uploading);}}liveRenderBigcard(d);}
+function liveElapsedTick(){if(LIVE_LAST_DATA&&LIVE_LAST_DATA.current)liveRenderBigcard(LIVE_LAST_DATA);}
+function liveTick(){fetch(LIVE_URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){if(!d||d.date!==liveToday()){LIVE_LAST='';liveUpdate({current:null,landed:[],queue:{}});return;}var raw=JSON.stringify(d);if(raw===LIVE_LAST){liveElapsedTick();return;}LIVE_LAST=raw;liveUpdate(d);}).catch(function(){});}
+function liveStart(){if(LIVE_TIMER)return;LIVE_TIMER=setInterval(liveTick,60000);liveTick();}
+document.addEventListener('DOMContentLoaded',function(){liveStart();});
 </script></body></html>
