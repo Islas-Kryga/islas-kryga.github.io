@@ -687,12 +687,28 @@ body.stats .tabs{grid-template-columns:repeat(9,1fr)}
 .radar-net.done{background:#dcfce7;color:#166534}
 .radar-net.up{background:#fef3c7;color:#92400e;animation:radarBlink 1.2s ease-in-out infinite}
 .radar-net.pend{background:#eef2f6;color:#3d4a5c}
+/* ---- En el aire: barra de progreso (actividad, no % falso) + pasos por red (v27) ---- */
+.radar-progress{height:10px;border-radius:6px;background:#e2e8f0;overflow:hidden;margin:10px 0 4px}
+.radar-progress-bar{height:100%;width:40%;border-radius:6px;background:linear-gradient(90deg,#dc2626,#f87171,#dc2626);background-size:200% 100%;animation:radarShimmer 1.6s linear infinite}
+@keyframes radarShimmer{from{background-position:0% 0}to{background-position:-200% 0}}
+.radar-elapsed{font-size:13px;color:#3d4a5c;font-variant-numeric:tabular-nums}
+.radar-steps{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.radar-step{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;border:1px solid #e2e8f0;border-radius:10px;padding:8px 12px;background:#fff}
+.radar-step .r-step-ico{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px}
+.radar-step.done{border-color:#bbf7d0;background:#f0fdf4;color:#166534}
+.radar-step.done .r-step-ico{background:#16a34a;color:#fff}
+.radar-step.up{border-color:#fde68a;background:#fffbeb;color:#92400e}
+.radar-step.up .r-step-ico{background:#f59e0b;color:#fff;animation:radarBlink 1.2s ease-in-out infinite}
+.radar-step.pend{color:#3d4a5c;background:#f8fafc}
+.radar-step.pend .r-step-ico{background:#e2e8f0;color:#64748b}
+.radar-step .r-step-lbl{margin-left:auto;font-weight:700;font-size:12.5px;white-space:nowrap}
+.radar-step .r-step-note{font-weight:600;font-size:12px;color:#64748b}
 .radar-links{display:flex;flex-wrap:wrap;gap:6px}
 .radar-links a{font-size:12.5px;font-weight:700;text-decoration:none;border:1px solid #cdd5df;border-radius:14px;padding:3px 10px;color:#1c2430;background:#fff}
 .radar-links a:hover{border-color:#101828}
 .radar-empty{color:#3d4a5c;font-size:13.5px;margin:4px 0}
 .radar-qty{font-variant-numeric:tabular-nums;font-weight:800}
-@media (prefers-reduced-motion:reduce){.radar-sweep,.radar-dot,.radar-net.up,.radar-row{animation:none}}
+@media (prefers-reduced-motion:reduce){.radar-sweep,.radar-dot,.radar-net.up,.radar-row,.radar-progress-bar,.radar-step.up .r-step-ico{animation:none}}
 html[data-theme="dark"] .tab .tav-live{border-color:#334155}
 html[data-theme="dark"] .tab.on .tav-live{border-color:#f87171;box-shadow:0 0 0 3px rgba(248,113,113,.25)}
 html[data-theme="dark"] .radar-card{border-top-color:#f87171}
@@ -702,6 +718,13 @@ html[data-theme="dark"] .radar-row{background:#0f172a;border-color:#334155}
 html[data-theme="dark"] .radar-net{background:#334155;color:#cbd5e1}
 html[data-theme="dark"] .radar-net.done{background:#14532d;color:#bbf7d0}
 html[data-theme="dark"] .radar-net.up{background:#451a03;color:#fde68a}
+html[data-theme="dark"] .radar-progress{background:#334155}
+html[data-theme="dark"] .radar-elapsed{color:#cbd5e1}
+html[data-theme="dark"] .radar-step{background:#1e293b;border-color:#334155;color:#e2e8f0}
+html[data-theme="dark"] .radar-step.done{background:#052e16;border-color:#14532d;color:#bbf7d0}
+html[data-theme="dark"] .radar-step.up{background:#451a03;border-color:#92400e;color:#fde68a}
+html[data-theme="dark"] .radar-step.pend{background:#0f172a;color:#cbd5e1}
+html[data-theme="dark"] .radar-step .r-step-note{color:#94a3b8}
 html[data-theme="dark"] .radar-links a{background:#1e293b;border-color:#475569;color:#e2e8f0}
 </style><script>try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script></head><body>
 <header class="cover-head"><div class="wrap"><button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar entre modo claro y oscuro">🌙 Oscuro</button><h1>📺 Canales — Estadísticas y Análisis</h1>

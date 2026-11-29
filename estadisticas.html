@@ -687,12 +687,28 @@ body.stats .tabs{grid-template-columns:repeat(9,1fr)}
 .radar-net.done{background:#dcfce7;color:#166534}
 .radar-net.up{background:#fef3c7;color:#92400e;animation:radarBlink 1.2s ease-in-out infinite}
 .radar-net.pend{background:#eef2f6;color:#3d4a5c}
+/* ---- En el aire: barra de progreso (actividad, no % falso) + pasos por red (v27) ---- */
+.radar-progress{height:10px;border-radius:6px;background:#e2e8f0;overflow:hidden;margin:10px 0 4px}
+.radar-progress-bar{height:100%;width:40%;border-radius:6px;background:linear-gradient(90deg,#dc2626,#f87171,#dc2626);background-size:200% 100%;animation:radarShimmer 1.6s linear infinite}
+@keyframes radarShimmer{from{background-position:0% 0}to{background-position:-200% 0}}
+.radar-elapsed{font-size:13px;color:#3d4a5c;font-variant-numeric:tabular-nums}
+.radar-steps{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.radar-step{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;border:1px solid #e2e8f0;border-radius:10px;padding:8px 12px;background:#fff}
+.radar-step .r-step-ico{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px}
+.radar-step.done{border-color:#bbf7d0;background:#f0fdf4;color:#166534}
+.radar-step.done .r-step-ico{background:#16a34a;color:#fff}
+.radar-step.up{border-color:#fde68a;background:#fffbeb;color:#92400e}
+.radar-step.up .r-step-ico{background:#f59e0b;color:#fff;animation:radarBlink 1.2s ease-in-out infinite}
+.radar-step.pend{color:#3d4a5c;background:#f8fafc}
+.radar-step.pend .r-step-ico{background:#e2e8f0;color:#64748b}
+.radar-step .r-step-lbl{margin-left:auto;font-weight:700;font-size:12.5px;white-space:nowrap}
+.radar-step .r-step-note{font-weight:600;font-size:12px;color:#64748b}
 .radar-links{display:flex;flex-wrap:wrap;gap:6px}
 .radar-links a{font-size:12.5px;font-weight:700;text-decoration:none;border:1px solid #cdd5df;border-radius:14px;padding:3px 10px;color:#1c2430;background:#fff}
 .radar-links a:hover{border-color:#101828}
 .radar-empty{color:#3d4a5c;font-size:13.5px;margin:4px 0}
 .radar-qty{font-variant-numeric:tabular-nums;font-weight:800}
-@media (prefers-reduced-motion:reduce){.radar-sweep,.radar-dot,.radar-net.up,.radar-row{animation:none}}
+@media (prefers-reduced-motion:reduce){.radar-sweep,.radar-dot,.radar-net.up,.radar-row,.radar-progress-bar,.radar-step.up .r-step-ico{animation:none}}
 html[data-theme="dark"] .tab .tav-live{border-color:#334155}
 html[data-theme="dark"] .tab.on .tav-live{border-color:#f87171;box-shadow:0 0 0 3px rgba(248,113,113,.25)}
 html[data-theme="dark"] .radar-card{border-top-color:#f87171}
@@ -702,6 +718,13 @@ html[data-theme="dark"] .radar-row{background:#0f172a;border-color:#334155}
 html[data-theme="dark"] .radar-net{background:#334155;color:#cbd5e1}
 html[data-theme="dark"] .radar-net.done{background:#14532d;color:#bbf7d0}
 html[data-theme="dark"] .radar-net.up{background:#451a03;color:#fde68a}
+html[data-theme="dark"] .radar-progress{background:#334155}
+html[data-theme="dark"] .radar-elapsed{color:#cbd5e1}
+html[data-theme="dark"] .radar-step{background:#1e293b;border-color:#334155;color:#e2e8f0}
+html[data-theme="dark"] .radar-step.done{background:#052e16;border-color:#14532d;color:#bbf7d0}
+html[data-theme="dark"] .radar-step.up{background:#451a03;border-color:#92400e;color:#fde68a}
+html[data-theme="dark"] .radar-step.pend{background:#0f172a;color:#cbd5e1}
+html[data-theme="dark"] .radar-step .r-step-note{color:#94a3b8}
 html[data-theme="dark"] .radar-links a{background:#1e293b;border-color:#475569;color:#e2e8f0}
 </style><script>try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script></head><body class="stats">
 <header><div class="wrap"><button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar entre modo claro y oscuro">🌙 Oscuro</button><h1>📊 Estadísticas por canal</h1><p>29 nov 2026 · lectura matutina ~9:24 AM CST · <span class="net-inline" style="color:#FF0000"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM10 9.5v5l4.5-2.5z" fill="currentColor" fill-rule="evenodd"/></svg></span> YouTube leído en Studio 9:26–9:48 AM</p></div></header>
@@ -879,6 +902,10 @@ var RADAR_URL='https://drive.sirioglobal.com/live';
 var RADAR_NETS={instagram:{e:'📸',n:'Instagram'},facebook:{e:'👍',n:'Facebook'},youtube:{e:'▶️',n:'YouTube'},threads:{e:'🧵',n:'Threads'}};
 var RADAR_ORDER=['instagram','facebook','youtube','threads'];
 var RADAR_CH_EMOJI={'Garra Empresarial':'💼','El Cuerpo Habla':'🫁','Instinto de Tigre':'🐯','El Rugido de la Fe':'🙏','Garra Estadística':'📊','Sirio Code':'💻','Stickman Consciente':'🧍','Gta6mx':'🎮'};
+/* Redes que aplican por canal (v27): Garra/Instinto sin Threads; Gta6mx sin Instagram; resto, las 4. Orden de publicación: Facebook primero (crosspost a Instagram), YouTube, Threads. */
+var RADAR_CH_NETS={'Garra Empresarial':['facebook','instagram','youtube'],'Instinto de Tigre':['facebook','instagram','youtube'],'Gta6mx':['facebook','youtube','threads']};
+var RADAR_STEP_ORDER=['facebook','instagram','youtube','threads'];
+var RADAR_CUR_STARTED=null;
 var RADAR_LAST='';
 var RADAR_TIMER=null;
 function radarClean(s){return String(s==null?'':s).replace(/\bd[i]os\b/gi,'').replace(/\s{2,}/g,' ').replace(/\s+([,.!?:;])/g,'$1').trim();} /* el patrón evita escribir la palabra literal: el grep de QA de la página la contaría como texto visible */
@@ -886,16 +913,22 @@ function radarEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/
 function radarTime(iso){try{var d=new Date(iso);if(isNaN(d.getTime()))return '';return new Intl.DateTimeFormat('es-MX',{timeZone:'America/Mexico_City',hour:'numeric',minute:'2-digit',hour12:true}).format(d).replace(/\ba\.\s?m\./i,'AM').replace(/\bp\.\s?m\./i,'PM');}catch(e){return '';}}
 function radarToday(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}catch(e){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}}
 function radarActive(){var p=document.getElementById('panel-live');return !!(p&&p.classList.contains('on'));}
-function radarNetChip(net,st){var m=RADAR_NETS[net]||{e:'',n:net};var cls=st==='done'?'done':(st==='uploading'?'up':'pend');var lbl=st==='done'?'listo':(st==='uploading'?'subiendo':'pendiente');return '<span class="radar-net '+cls+'">'+m.e+' '+radarEsc(m.n)+' · '+lbl+'</span>';}
+/* Estados de red: "done" | "in_progress" | "pending" (el Worker también puede mandar "uploading" como alias de en curso). Sin networks ({} o ausente) TODAS las redes del canal se muestran "en curso": la barra animada + el tiempo transcurrido son la señal honesta de actividad, nunca un % inventado. */
+function radarNormNet(st){if(st==='done')return 'done';if(st==='in_progress'||st==='uploading')return 'up';return 'pend';}
+function radarNetState(nets,net,allUp){if(!nets)return allUp?'up':'pend';var st=nets[net];if(st==null)return allUp?'up':'pend';return radarNormNet(st);}
+function radarElapsedTxt(iso){if(!iso)return '';var t=new Date(iso).getTime();if(isNaN(t))return '';var m=Math.max(0,Math.floor((Date.now()-t)/60000));if(m<1)return 'empezó hace menos de 1 min';if(m<60)return 'empezó hace '+m+' min';var h=Math.floor(m/60);return 'empezó hace '+h+' h '+(m%60)+' min';}
+function radarStepsHtml(cur){var nets=cur.networks;var allUp=!nets||Object.keys(nets).length===0;var list=(RADAR_CH_NETS[cur.channel]||RADAR_STEP_ORDER).slice();var h='<ol class="radar-steps">';list.forEach(function(net){var m=RADAR_NETS[net]||{e:'',n:net};var st=radarNetState(nets,net,allUp);var ico=st==='done'?'✓':(st==='up'?'●':'○');var lbl=st==='done'?'Listo':(st==='up'?'Subiendo ahora':'Pendiente');var note=net==='instagram'?' <span class="r-step-note">(crosspost de Facebook)</span>':'';h+='<li class="radar-step '+st+'"><span class="r-step-ico" aria-hidden="true">'+ico+'</span><span>'+m.e+' '+radarEsc(m.n)+note+'</span><span class="r-step-lbl">'+lbl+'</span></li>';});return h+'</ol>';}
+function radarElapsedTick(){var el=document.getElementById('radar-elapsed');if(el&&RADAR_CUR_STARTED)el.textContent=radarElapsedTxt(RADAR_CUR_STARTED);}
 function radarSet(id,html){var el=document.getElementById(id);if(el)el.innerHTML=html;}
 function radarUpdated(txt){var el=document.getElementById('radar-updated');if(el)el.textContent=txt;}
 function radarRender(d){
  var upd=radarTime(d.updatedAt);
  radarUpdated(upd?('Actualizado '+upd+' · solo hoy'):'Solo hoy');
  if(d.current&&d.current.video){
-  var nets='';RADAR_ORDER.forEach(function(net){var st=d.current.networks&&d.current.networks[net];if(st)nets+=radarNetChip(net,st);});
-  radarSet('radar-current','<div class="radar-row"><span class="r-chan">'+radarEsc(d.current.channelEmoji||'')+' '+radarEsc(radarClean(d.current.channel))+'</span><span class="r-vid">'+radarEsc(radarClean(d.current.video))+'</span><span class="r-time">desde '+radarEsc(radarTime(d.current.startedAt))+'</span><span class="radar-nets">'+nets+'</span></div>');
+  RADAR_CUR_STARTED=d.current.startedAt||null;
+  radarSet('radar-current','<div class="radar-row"><span class="r-chan">'+radarEsc(d.current.channelEmoji||'')+' '+radarEsc(radarClean(d.current.channel))+'</span><span class="r-vid">'+radarEsc(radarClean(d.current.video))+'</span><span class="r-time">desde '+radarEsc(radarTime(d.current.startedAt))+'</span></div><div class="radar-progress" role="progressbar" aria-label="Publicación en curso"><div class="radar-progress-bar"></div></div><div class="radar-elapsed" id="radar-elapsed">'+radarEsc(radarElapsedTxt(d.current.startedAt))+'</div>'+radarStepsHtml(d.current));
  }else{
+  RADAR_CUR_STARTED=null;
   radarSet('radar-current','<p class="radar-empty">Nada subiendo ahora mismo.</p>');
  }
  if(d.landed&&d.landed.length){
@@ -916,6 +949,7 @@ function radarRender(d){
  }
 }
 function radarEmpty(msg){
+ RADAR_CUR_STARTED=null;
  radarSet('radar-current','<p class="radar-empty">'+radarEsc(msg)+'</p>');
  radarSet('radar-landed','<p class="radar-empty">'+radarEsc(msg)+'</p>');
  radarSet('radar-queue','<p class="radar-empty">'+radarEsc(msg)+'</p>');
@@ -926,7 +960,7 @@ function radarTick(){
  fetch(RADAR_URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){
   if(!d||d.date!==radarToday()){RADAR_LAST='';radarEmpty('Sin actividad todavía hoy');return;}
   var raw=JSON.stringify(d);
-  if(raw===RADAR_LAST)return;
+  if(raw===RADAR_LAST){radarElapsedTick();return;}
   RADAR_LAST=raw;radarRender(d);
  }).catch(function(){
   if(!RADAR_LAST)radarEmpty('Radar conectando…');
