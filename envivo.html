@@ -189,6 +189,9 @@ html[data-theme="dark"] .minitable.monet .hpct b{color:#e2e8f0}
 header{position:relative}
 .theme-toggle{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:7px 13px;font-size:13px;cursor:pointer;z-index:5}
 .theme-toggle:hover{background:rgba(255,255,255,.22)}
+/* v35: en pantallas muy angostas el botón solo muestra el icono (la etiqueta
+   "Oscuro"/"Claro" se esconde) para que nunca se corte en el borde. */
+@media(max-width:480px){.theme-toggle .tt-lbl{display:none}.theme-toggle{padding:6px 9px}}
 html[data-theme="dark"] body{background:#0f172a;color:#e2e8f0}
 html[data-theme="dark"] header{background:#0b1220}
 html[data-theme="dark"] .card,html[data-theme="dark"] .net,html[data-theme="dark"] .pill,html[data-theme="dark"] .bigcard,html[data-theme="dark"] .chcard,html[data-theme="dark"] .news li{background:#1e293b;border-color:#334155;color:#e2e8f0}
@@ -760,8 +763,13 @@ html[data-theme="dark"] .radar-sec-hint,html[data-theme="dark"] .radar-sec-chev{
 .radar-net.pend{background:#eef2f6;color:#3d4a5c}
 /* ---- En el aire: barra de progreso (actividad, no % falso) + pasos por red (v27) ---- */
 .radar-progress{position:relative;height:12px;border-radius:7px;background:linear-gradient(180deg,#ffffff,#e8eef4);border:1px solid #dbe3ec;box-shadow:inset 0 1px 3px rgba(15,23,42,.12);overflow:visible;margin:10px 0 4px}
-.radar-progress-bar{height:100%;width:40%;border-radius:6px;background:linear-gradient(90deg,#b91c1c,#dc2626,#ea580c,#f59e0b,#fbbf24,#f59e0b,#ea580c,#dc2626,#b91c1c);background-size:300% 100%;animation:radarShimmer 1.6s linear infinite}
-@keyframes radarShimmer{from{background-position:0% 0}to{background-position:-300% 0}}
+/* v35 (29 nov 2026): la variante SIN datos ya NO es una barra fija al 40%
+   (parecía un progreso congelado: 4 min en ~40% en la verificación de v34).
+   Ahora es una BANDA indeterminada que VIAJA por la pista (0→65%, ping-pong)
+   con la maquinita en su borde de avance: se ve que trabaja, sin inventar
+   ningún %; el paso actual va en la fila de abajo ("Paso 1 de N"). */
+.radar-progress-band{position:absolute;top:0;bottom:0;left:0;width:35%;border-radius:6px;background:linear-gradient(90deg,#b91c1c,#dc2626,#ea580c,#f59e0b,#fbbf24);box-shadow:0 0 12px rgba(245,158,11,.55);animation:radarIndet 1.8s ease-in-out infinite alternate}
+@keyframes radarIndet{0%{left:0}100%{left:65%}}
 .radar-elapsed{font-size:13px;color:#3d4a5c;font-variant-numeric:tabular-nums}
 .radar-steps{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
 .radar-step{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;border:1px solid #e2e8f0;border-radius:10px;padding:8px 12px;background:#fff}
@@ -839,17 +847,27 @@ html[data-theme="dark"] .radar-sec-hint,html[data-theme="dark"] .radar-sec-chev{
    (live_sync.py); sin portada, caja con el emoji del canal.
    v34 (29 nov 2026, 17:54): chips MÁS GRANDES (pedido 17:54: se veían muy
    chiquitos) — miniatura 54×96, título 15 px, 2 columnas en escritorio
-   y 1 en móvil; sigue siendo rejilla, sin scroll largo. ---- */
-.radar-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.radar-chip{display:flex;gap:12px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;animation:radarIn .45s ease both;animation-delay:var(--rd,0ms)}
+   y 1 en móvil; sigue siendo rejilla, sin scroll largo.
+   v35 (29 nov 2026): la rejilla ya NO depende solo del breakpoint
+   (en la verificación de v34 los chips se quedaron en 2 columnas a ~390 px):
+   auto-fit con minmax(480px,1fr) — 2 columnas con el ancho de escritorio
+   (.wrap 1060 px) y 1 sola columna en cuanto la tarjeta se angosta, sin
+   importar el viewport; la regla @media 640px queda como respaldo. ---- */
+.radar-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:12px}
+.radar-chip{display:flex;gap:12px;align-items:center;min-width:0;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;animation:radarIn .45s ease both;animation-delay:var(--rd,0ms)}
 .radar-chip-thumb{flex:none;width:54px;aspect-ratio:9/16;object-fit:cover;object-position:top center;border-radius:8px;border:1px solid rgba(148,163,184,.4);background:#0f172a;box-shadow:0 2px 8px rgba(15,23,42,.22)}
 .radar-chip-thumb-fb{flex:none;width:54px;aspect-ratio:9/16;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;background:linear-gradient(160deg,var(--c,#64748b),#0f172a 80%);border:1px solid rgba(148,163,184,.4);box-shadow:0 2px 8px rgba(15,23,42,.22)}
 .r-chip-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .r-chip-chan{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .r-chip-vid{font-size:15px;font-weight:700;line-height:1.35;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .r-chip-count{flex:none;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;background:#dc2626;border-radius:12px;padding:3px 9px;white-space:nowrap}
+/* v35: pastilla del canal cuyo video es el actual (no tiene "próximo"
+   porque su video ya está subiendo): dice "Subiendo ahora" en vez de
+   "Sin próximo video", para que el total de la cola cuadre con los chips. */
+.r-chip-now{flex:none;font-size:12.5px;font-weight:800;color:#92400e;background:#fef3c7;border-radius:12px;padding:3px 9px;white-space:nowrap}
+html[data-theme="dark"] .r-chip-now{background:#451a03;color:#fde68a}
 @media(max-width:640px){.radar-chips{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.radar-net.up,#radar-landed.replay .radar-row,.radar-progress-bar,.radar-step.up .r-step-ico,.radar-step.up .r-ring,.radar-step.up .r-logo,.radar-track-mark.up,.radar-pct-fill,.radar-machine,.radar-machine .r-mach-dot,.radar-chip,.radar-thumb,.radar-thumb-fb{animation:none}.radar-collapse,.radar-sec-chev{transition:none}}
+@media (prefers-reduced-motion:reduce){.radar-net.up,#radar-landed.replay .radar-row,.radar-progress-band,.radar-step.up .r-step-ico,.radar-step.up .r-ring,.radar-step.up .r-logo,.radar-track-mark.up,.radar-pct-fill,.radar-machine,.radar-machine .r-mach-dot,.radar-chip,.radar-thumb,.radar-thumb-fb{animation:none}.radar-collapse,.radar-sec-chev{transition:none}}
 html[data-theme="dark"] .radar-card{border-top-color:#f87171;background:rgba(30,41,59,.72);border-color:rgba(51,65,85,.8);box-shadow:0 12px 36px rgba(0,0,0,.55),0 0 28px rgba(248,113,113,.14)}
 html[data-theme="dark"] .radar-pct-track{background:linear-gradient(180deg,#334155,#1e293b);border-color:#475569;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
 html[data-theme="dark"] .radar-pct-fill{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 3px rgba(0,0,0,.25),0 0 16px rgba(245,158,11,.5)}
@@ -874,15 +892,15 @@ html[data-theme="dark"] .radar-track-mark{background:#1e293b;border-color:#47556
 html[data-theme="dark"] .r-done-badge{border-color:#1e293b}
 html[data-theme="dark"] .radar-links a{background:#1e293b;border-color:#475569;color:#e2e8f0}
 </style><script>try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script></head><body class="envivo">
-<header><div class="wrap"><button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar entre modo claro y oscuro">🌙 Oscuro</button><h1><span class="radar-ico is-up radar-ico-h1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="12" cy="12" r="10.2" opacity=".85"/><circle cx="12" cy="12" r="6.4" opacity=".5"/><circle cx="12" cy="12" r="2.8" opacity=".35"/></g><g stroke="currentColor" stroke-width="1.1" opacity=".6"><line x1="12" y1="0.8" x2="12" y2="3.2"/><line x1="12" y1="20.8" x2="12" y2="23.2"/><line x1="0.8" y1="12" x2="3.2" y2="12"/><line x1="20.8" y1="12" x2="23.2" y2="12"/></g><g class="radar-ico-sweep"><path d="M12 12 L12 2.2 A9.8 9.8 0 0 1 21.8 12 Z" fill="currentColor" opacity=".22"/></g><circle cx="17.4" cy="7.6" r="1.5" fill="currentColor" opacity=".85"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span> En vivo</h1><p>Qué se está automatizando ahorita, qué videos se subieron hoy y qué falta en cola — solo hoy, hora de Ciudad de México.</p></div></header>
-<div class="wrap"><nav class="pagenav"><a href="index.html">🏠 Portada</a><a href="estadisticas.html">📊 Estadísticas</a><a href="analisis.html">🎯 Análisis</a><a href="monetizacion.html">💰 Monetización</a><a href="envivo.html" id="live-nav-pill" class="on"><span class="live-dot"></span><span class="radar-ico is-up" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="12" cy="12" r="10.2" opacity=".85"/><circle cx="12" cy="12" r="6.4" opacity=".5"/><circle cx="12" cy="12" r="2.8" opacity=".35"/></g><g stroke="currentColor" stroke-width="1.1" opacity=".6"><line x1="12" y1="0.8" x2="12" y2="3.2"/><line x1="12" y1="20.8" x2="12" y2="23.2"/><line x1="0.8" y1="12" x2="3.2" y2="12"/><line x1="20.8" y1="12" x2="23.2" y2="12"/></g><g class="radar-ico-sweep"><path d="M12 12 L12 2.2 A9.8 9.8 0 0 1 21.8 12 Z" fill="currentColor" opacity=".22"/></g><circle cx="17.4" cy="7.6" r="1.5" fill="currentColor" opacity=".85"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span> En vivo <span class="live-now">subiendo ahora</span></a></nav>
+<header><div class="wrap"><button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar entre modo claro y oscuro"><span class="tt-ico">🌙</span> <span class="tt-lbl">Oscuro</span></button><h1><span class="radar-ico is-up radar-ico-h1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="12" cy="12" r="10.2" opacity=".9"/><circle cx="12" cy="12" r="6.4" opacity=".65"/><circle cx="12" cy="12" r="2.8" opacity=".5"/></g><g stroke="currentColor" stroke-width="1.1" opacity=".75"><line x1="12" y1="0.8" x2="12" y2="3.2"/><line x1="12" y1="20.8" x2="12" y2="23.2"/><line x1="0.8" y1="12" x2="3.2" y2="12"/><line x1="20.8" y1="12" x2="23.2" y2="12"/></g><g class="radar-ico-sweep"><path d="M12 12 L12 2.2 A9.8 9.8 0 0 1 21.8 12 Z" fill="currentColor" opacity=".35"/></g><circle cx="17.4" cy="7.6" r="1.5" fill="currentColor" opacity=".85"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span> En vivo</h1><p>Qué se está automatizando ahorita, qué videos se subieron hoy y qué falta en cola — solo hoy, hora de Ciudad de México.</p></div></header>
+<div class="wrap"><nav class="pagenav"><a href="index.html">🏠 Portada</a><a href="estadisticas.html">📊 Estadísticas</a><a href="analisis.html">🎯 Análisis</a><a href="monetizacion.html">💰 Monetización</a><a href="envivo.html" id="live-nav-pill" class="on"><span class="live-dot"></span><span class="radar-ico is-up" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="12" cy="12" r="10.2" opacity=".9"/><circle cx="12" cy="12" r="6.4" opacity=".65"/><circle cx="12" cy="12" r="2.8" opacity=".5"/></g><g stroke="currentColor" stroke-width="1.1" opacity=".75"><line x1="12" y1="0.8" x2="12" y2="3.2"/><line x1="12" y1="20.8" x2="12" y2="23.2"/><line x1="0.8" y1="12" x2="3.2" y2="12"/><line x1="20.8" y1="12" x2="23.2" y2="12"/></g><g class="radar-ico-sweep"><path d="M12 12 L12 2.2 A9.8 9.8 0 0 1 21.8 12 Z" fill="currentColor" opacity=".35"/></g><circle cx="17.4" cy="7.6" r="1.5" fill="currentColor" opacity=".85"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span> En vivo <span class="live-now">subiendo ahora</span></a></nav>
 <div id="panel-live">
  <div class="card radar-card" style="--c:#dc2626">
-  <div class="radar-head"><span class="radar-ico is-up radar-ico-xl" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="rh-grad" x1="32" y1="32" x2="60" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset=".75" stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity=".55"/></linearGradient></defs><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="32" cy="32" r="29" opacity=".8"/><circle cx="32" cy="32" r="19" opacity=".45"/><circle cx="32" cy="32" r="9" opacity=".3"/></g><g stroke="currentColor" stroke-width="1.4" opacity=".55"><line x1="32" y1="2" x2="32" y2="8"/><line x1="32" y1="56" x2="32" y2="62"/><line x1="2" y1="32" x2="8" y2="32"/><line x1="56" y1="32" x2="62" y2="32"/></g><g class="radar-ico-sweep"><path d="M32 32 L32 4 A28 28 0 0 1 60 32 Z" fill="url(#rh-grad)"/><line x1="32" y1="32" x2="60" y2="32" stroke="currentColor" stroke-width="1.6" opacity=".8"/><circle cx="52" cy="12" r="5" fill="currentColor" opacity=".18"/><circle cx="52" cy="12" r="2.6" fill="currentColor"/></g><circle cx="20" cy="44" r="2" fill="currentColor" opacity=".8"/><circle cx="32" cy="32" r="2.4" fill="currentColor"/></svg></span>
+  <div class="radar-head"><span class="radar-ico is-up radar-ico-xl" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="rh-grad" x1="32" y1="32" x2="60" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset=".75" stop-color="currentColor" stop-opacity=".45"/><stop offset="1" stop-color="currentColor" stop-opacity=".75"/></linearGradient></defs><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="32" cy="32" r="29" opacity=".8"/><circle cx="32" cy="32" r="19" opacity=".6"/><circle cx="32" cy="32" r="9" opacity=".45"/></g><g stroke="currentColor" stroke-width="1.4" opacity=".7"><line x1="32" y1="2" x2="32" y2="8"/><line x1="32" y1="56" x2="32" y2="62"/><line x1="2" y1="32" x2="8" y2="32"/><line x1="56" y1="32" x2="62" y2="32"/></g><g class="radar-ico-sweep"><path d="M32 32 L32 4 A28 28 0 0 1 60 32 Z" fill="url(#rh-grad)"/><line x1="32" y1="32" x2="60" y2="32" stroke="currentColor" stroke-width="1.6" opacity=".8"/><circle cx="52" cy="12" r="5" fill="currentColor" opacity=".25"/><circle cx="52" cy="12" r="2.6" fill="currentColor"/></g><circle cx="20" cy="44" r="2" fill="currentColor" opacity=".8"/><circle cx="32" cy="32" r="2.4" fill="currentColor"/></svg></span>
   <div><h2>Radar en vivo</h2><div class="radar-sub" id="radar-updated">Radar conectando…</div></div></div>
   <div class="radar-sec"><h3>🤖 Automatizando</h3><div id="radar-current"><p class="radar-empty">Radar conectando…</p></div></div>
-  <div class="radar-sec radar-sec-landed" id="radar-sec-landed"><button class="radar-sec-toggle" id="radar-landed-toggle" type="button" aria-expanded="false" aria-controls="radar-landed"><span class="radar-sec-title">🛬 Videos subidos hoy <span class="radar-sec-count" id="radar-landed-count"></span></span><span class="radar-sec-hint" id="radar-landed-hint">ver</span><span class="radar-sec-chev" aria-hidden="true">›</span></button><div class="radar-collapse" id="radar-landed-wrap"><div class="radar-collapse-inner"><div id="radar-landed"><p class="radar-empty">Radar conectando…</p></div></div></div></div>
-  <div class="radar-sec"><h3>🕐 En espera</h3><div id="radar-queue"><p class="radar-empty">Radar conectando…</p></div></div>
+  <div class="radar-sec radar-sec-landed" id="radar-sec-landed"><button class="radar-sec-toggle" id="radar-landed-toggle" type="button" aria-expanded="false" aria-controls="radar-landed"><span class="radar-sec-title">✅ Videos subidos hoy <span class="radar-sec-count" id="radar-landed-count"></span></span><span class="radar-sec-hint" id="radar-landed-hint">ver</span><span class="radar-sec-chev" aria-hidden="true">›</span></button><div class="radar-collapse" id="radar-landed-wrap"><div class="radar-collapse-inner"><div id="radar-landed"><p class="radar-empty">Radar conectando…</p></div></div></div></div>
+  <div class="radar-sec"><h3>🕐 En espera <span class="radar-sec-count" id="radar-queue-count"></span></h3><div id="radar-queue"><p class="radar-empty">Radar conectando…</p></div></div>
   <p class="note">Solo hoy (hora de Ciudad de México). Al cambiar el día, el radar arranca de cero; el registro permanente queda en el historial de esta página y en el resumen diario.</p>
  </div>
 </div>
@@ -894,7 +912,7 @@ function lineGrad(cv,hex){var g=cv.getContext('2d').createLinearGradient(0,0,0,c
 var ELEGANT_TIP={backgroundColor:'rgba(15,23,42,.93)',titleColor:'#f8fafc',bodyColor:'#e2e8f0',padding:12,cornerRadius:10,boxPadding:5,displayColors:false,titleFont:{size:13,weight:'700'},bodyFont:{size:12}};
 function elegantFonts(){if(window.Chart){Chart.defaults.font.family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif";}}
 function toggleTheme(){var h=document.documentElement;var t=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',t);try{localStorage.setItem('theme',t);}catch(e){}syncThemeBtn();if(window.Chart){Chart.defaults.color=t==='dark'?'#cbd5e1':'#3d4a5c';Chart.defaults.borderColor=t==='dark'?'rgba(148,163,184,.25)':'rgba(0,0,0,.1)';elegantFonts();}if(window.__simRefresh)window.__simRefresh();var on=document.querySelector('.panel.on');if(on&&window.__buildChart){window.__buildChart(on.id.replace('panel-',''));}}
-function syncThemeBtn(){var b=document.querySelector('.theme-toggle');if(b)b.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀️ Claro':'🌙 Oscuro';}
+function syncThemeBtn(){var b=document.querySelector('.theme-toggle');if(!b)return;var dark=document.documentElement.getAttribute('data-theme')==='dark';var ico=b.querySelector('.tt-ico');var lbl=b.querySelector('.tt-lbl');if(ico)ico.textContent=dark?'☀️':'🌙';if(lbl)lbl.textContent=dark?'Claro':'Oscuro';if(!ico&&!lbl)b.textContent=dark?'☀️ Claro':'🌙 Oscuro';}
 document.addEventListener('DOMContentLoaded',function(){syncThemeBtn();elegantFonts();if(window.Chart&&document.documentElement.getAttribute('data-theme')==='dark'){Chart.defaults.color='#cbd5e1';Chart.defaults.borderColor='rgba(148,163,184,.25)';}});
 
 /* ---- Radar en vivo v31 (29 nov 2026): GET /live cada 30 s, siempre activo
@@ -1043,13 +1061,15 @@ function radarChipThumbHtml(v,channel){var cov=radarQueueThumb(v);var col=RADAR_
 function radarEffNets(nets){if(!nets)return null;var e={};Object.keys(nets).forEach(function(k){e[k]=radarNormNet(nets[k]);});if(e.facebook==='done'&&e.instagram==null)e.instagram='done';return e;}
 /* % = redes listas / redes que aplican al canal. "Paso X de N" = el paso en
    curso (el primer no-listo; N si ya están todos). Sin networks ({} o
-   ausente) devuelve null: barra shimmer + "Automatizando…", SIN % (la
-   maquinita va al 40% del shimmer, como al borde de avance). */
+   ausente) devuelve null: banda indeterminada que VIAJA por la pista +
+   "Automatizando… · Paso 1 de N" (v35: ya no una barra fija al 40% que
+   parecía un progreso congelado), SIN % inventado; la maquinita va en el
+   borde de avance de la banda. */
 function radarPctInfo(cur){var nets=cur.networks;if(!nets||Object.keys(nets).length===0)return null;var eff=radarEffNets(nets);var list=(RADAR_CH_NETS[cur.channel]||RADAR_STEP_ORDER).slice();var done=0;list.forEach(function(net){if(eff&&eff[net]==='done')done++;});var total=list.length;var pct=Math.round(done/total*100);var idx=list.findIndex(function(net){return !(eff&&eff[net]==='done');});return {done:done,total:total,pct:pct,paso:idx<0?total:idx+1};}
 /* Maquinita de subida (v34): el mismo SVG en las dos variantes de la barra
    (con % y sin %); va en el borde de avance (el % o el 40% del shimmer). */
 function radarMachineHtml(left){return '<span class="radar-machine" style="left:'+left+'%" aria-hidden="true"><svg viewBox="0 0 28 29" aria-hidden="true"><rect x="5" y="9" width="18" height="13" rx="4" fill="#dc2626"/><rect x="5" y="9" width="18" height="6" rx="3" fill="#f87171" opacity=".6"/><path d="M14 12.5v5M11.5 15l2.5-2.5L16.5 15" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="14" y1="9" x2="14" y2="5.5" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/><circle cx="14" cy="4" r="1.7" fill="#f59e0b"/><g fill="#f59e0b"><circle class="r-mach-dot" cx="8" cy="26.5" r="1.7"/><circle class="r-mach-dot" cx="14" cy="26.5" r="1.7" style="animation-delay:.25s"/><circle class="r-mach-dot" cx="20" cy="26.5" r="1.7" style="animation-delay:.5s"/></g></svg></span>';}
-function radarPctHtml(cur){var info=radarPctInfo(cur);if(!info)return '<div class="radar-progress" role="progressbar" aria-label="Publicación en curso"><div class="radar-progress-bar"></div>'+radarMachineHtml(40)+'</div><div class="radar-pct-row"><span class="radar-mono">Automatizando…</span></div>';var eff=radarEffNets(cur.networks);var list=(RADAR_CH_NETS[cur.channel]||RADAR_STEP_ORDER).slice();var marks='';var allUp=!cur.networks||Object.keys(cur.networks).length===0;list.forEach(function(net,i){var mst=radarNetState(eff,net,allUp);var col=RADAR_NETC[net]||'#64748b';marks+='<span class="radar-track-mark '+mst+'" style="left:'+Math.round((i+1)/list.length*100)+'%;--nc:'+col+'" title="'+radarEsc((RADAR_NETS[net]||{n:net}).n)+'">'+(RADAR_SVG[net]||'')+'</span>';});return '<div class="radar-pct" role="progressbar" aria-valuenow="'+info.pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Publicación: '+info.pct+' por ciento"><div class="radar-pct-track"><div class="radar-pct-fill" style="width:'+info.pct+'%"></div>'+marks+radarMachineHtml(info.pct)+'</div><div class="radar-pct-row"><span>Paso '+info.paso+' de '+info.total+'</span><span class="radar-pct-num">'+info.pct+'%</span></div></div>';}
+function radarPctHtml(cur){var info=radarPctInfo(cur);if(!info){var list0=(RADAR_CH_NETS[cur.channel]||RADAR_STEP_ORDER).slice();return '<div class="radar-progress" role="progressbar" aria-label="Publicación en curso"><div class="radar-progress-band">'+radarMachineHtml(100)+'</div></div><div class="radar-pct-row"><span class="radar-mono">Automatizando… · Paso 1 de '+list0.length+'</span></div>';}var eff=radarEffNets(cur.networks);var list=(RADAR_CH_NETS[cur.channel]||RADAR_STEP_ORDER).slice();var marks='';var allUp=!cur.networks||Object.keys(cur.networks).length===0;list.forEach(function(net,i){var mst=radarNetState(eff,net,allUp);var col=RADAR_NETC[net]||'#64748b';marks+='<span class="radar-track-mark '+mst+'" style="left:'+Math.round((i+1)/list.length*100)+'%;--nc:'+col+'" title="'+radarEsc((RADAR_NETS[net]||{n:net}).n)+'">'+(RADAR_SVG[net]||'')+'</span>';});return '<div class="radar-pct" role="progressbar" aria-valuenow="'+info.pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Publicación: '+info.pct+' por ciento"><div class="radar-pct-track"><div class="radar-pct-fill" style="width:'+info.pct+'%"></div>'+marks+radarMachineHtml(info.pct)+'</div><div class="radar-pct-row"><span>Paso '+info.paso+' de '+info.total+'</span><span class="radar-pct-num">'+info.pct+'%</span></div></div>';}
 function radarElapsedTxt(iso){if(!iso)return '';var t=new Date(iso).getTime();if(isNaN(t))return '';var m=Math.max(0,Math.floor((Date.now()-t)/60000));if(m<1)return 'empezó hace menos de 1 min';if(m<60)return 'empezó hace '+m+' min';var h=Math.floor(m/60);return 'empezó hace '+h+' h'+((m%60)?' '+(m%60)+' min':'');}
 function radarStepsHtml(cur){var nets=radarEffNets(cur.networks);var allUp=!cur.networks||Object.keys(cur.networks).length===0;var list=(RADAR_CH_NETS[cur.channel]||RADAR_STEP_ORDER).slice();var h='<ol class="radar-steps">';list.forEach(function(net,i){var m=RADAR_NETS[net]||{e:'',n:net};var st=radarNetState(nets,net,allUp);var lbl=st==='done'?'Listo':(st==='up'?'Subiendo ahora':'Pendiente');var note=net==='instagram'?' <span class="r-step-note">(crosspost de Facebook)</span>':'';var col=RADAR_NETC[net]||'#64748b';var ringCol=st==='done'?'#16a34a':(st==='up'?col:'#e2e8f0');var badge=st==='done'?'<span class="r-done-badge" aria-hidden="true">✓</span>':'';h+='<li class="radar-step '+st+'"><span class="r-step-num" aria-hidden="true">'+(i+1)+'</span><span class="r-logo-wrap" style="--nc:'+col+'"><svg class="r-ring" viewBox="0 0 38 38" aria-hidden="true"><circle class="r-ring-bg" cx="19" cy="19" r="16.5"/><circle class="r-ring-fg" cx="19" cy="19" r="16.5" stroke="'+ringCol+'"/></svg><span class="r-logo">'+(RADAR_SVG[net]||'')+'</span>'+badge+'</span><span>'+radarEsc(m.n)+note+'</span><span class="r-step-lbl">'+lbl+'</span></li>';});return h+'</ol>';}
 function radarElapsedTick(){var el=document.getElementById('radar-elapsed');if(el&&RADAR_CUR_STARTED)el.textContent=radarElapsedTxt(RADAR_CUR_STARTED);}
@@ -1061,9 +1081,18 @@ function radarSet(id,html){var el=document.getElementById(id);if(el)el.innerHTML
    Se renderiza como ETIQUETAS (chips) con la miniatura, no como lista.
    El nombre se humaniza (gancho de LABELS o des-slugueo) y se sanitiza
    con radarClean / radarEsc como el resto de títulos. Sin next, solo el
-   conteo (chip sin video). */
+   conteo (chip sin video).
+   v35: el encabezado muestra el TOTAL "(N en espera)" — el video en curso
+   cuenta — y el canal cuyo video es el actual (count>0 sin next) ya no dice
+   "Sin próximo video": su chip muestra el video en curso con la pastilla
+   "Subiendo ahora" (así los chips cuadran con el total: 7 próximos + 25
+   detrás + 1 subiendo = 32). */
 function radarQueueCount(v){if(typeof v==='number')return v;if(v&&typeof v==='object'&&typeof v.count==='number')return v.count;return 0;}
 function radarQueueNext(v){if(v&&typeof v==='object'&&typeof v.next==='string'&&v.next)return v.next;return '';}
+/* v35: total de la cola (suma de los .count, igual que liveQueueTotal) para
+   el encabezado de "En espera"; el video en curso CUENTA en el total. */
+function radarQueueTotal(q){if(!q)return 0;var n=0;Object.keys(q).forEach(function(k){n+=radarQueueCount(q[k]);});return n;}
+function radarQueueCountEl(n){var el=document.getElementById('radar-queue-count');if(el)el.textContent='('+n+')';}
 function radarUpdated(txt){var el=document.getElementById('radar-updated');if(el)el.textContent=txt;}
 /* v31: sincroniza el icono radar (.radar-ico) con el estado real del tablero:
    up=true (hay video en el aire) -> rojo + barrido girando; up=false (nada
@@ -1093,8 +1122,9 @@ function radarRender(d){
   radarLandedCount(0);
  }
  var q=d.queue||{};var keys=Object.keys(q).filter(function(k){return radarQueueCount(q[k])>0;});
+ radarQueueCountEl(radarQueueTotal(q));
  if(keys.length){
-  var qh='<div class="radar-chips">';keys.forEach(function(k,i){var v=q[k];var nxt=radarQueueNext(v);var cnt=radarQueueCount(v);qh+='<div class="radar-chip" style="--rd:'+(i*60)+'ms">'+radarChipThumbHtml(v,k)+'<span class="r-chip-body"><span class="r-chip-chan">'+radarEsc(RADAR_CH_EMOJI[k]||'')+' '+radarEsc(radarClean(k))+'</span>'+(nxt?'<span class="r-chip-vid">'+radarEsc(radarClean(radarHumanTitle(nxt,k)))+'</span>':'<span class="r-chip-vid">Sin próximo video</span>')+'</span>'+(cnt>1?'<span class="r-chip-count">+'+(cnt-1)+' más</span>':'')+'</div>';});qh+='</div>';
+  var qh='<div class="radar-chips">';keys.forEach(function(k,i){var v=q[k];var nxt=radarQueueNext(v);var cnt=radarQueueCount(v);var isCur=d.current&&d.current.video&&d.current.channel===k&&!nxt;var thumb=isCur?radarChipThumbHtml({thumb:d.current.cover},k):radarChipThumbHtml(v,k);var vid=isCur?'<span class="r-chip-vid">'+radarEsc(radarClean(radarHumanTitle(d.current.video,k)))+'</span>':(nxt?'<span class="r-chip-vid">'+radarEsc(radarClean(radarHumanTitle(nxt,k)))+'</span>':'<span class="r-chip-vid">Sin próximo video</span>');qh+='<div class="radar-chip" style="--rd:'+(i*60)+'ms">'+thumb+'<span class="r-chip-body"><span class="r-chip-chan">'+radarEsc(RADAR_CH_EMOJI[k]||'')+' '+radarEsc(radarClean(k))+'</span>'+vid+'</span>'+(isCur?'<span class="r-chip-now">Subiendo ahora</span>':'')+(cnt>1?'<span class="r-chip-count">+'+(cnt-1)+' más</span>':'')+'</div>';});qh+='</div>';
   radarSet('radar-queue',qh);
  }else{
   radarSet('radar-queue','<p class="radar-empty">Cola vacía por hoy.</p>');
@@ -1108,6 +1138,7 @@ function radarEmpty(msg){
  radarSet('radar-landed','<p class="radar-empty">'+radarEsc(msg)+'</p>');
  radarSet('radar-queue','<p class="radar-empty">'+radarEsc(msg)+'</p>');
  radarLandedCount(0);
+ radarQueueCountEl(0);
  radarUpdated(msg);
 }
 /* ---- Videos subidos hoy v34: logo del canal en cada fila (la foto de

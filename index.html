@@ -189,6 +189,9 @@ html[data-theme="dark"] .minitable.monet .hpct b{color:#e2e8f0}
 header{position:relative}
 .theme-toggle{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:7px 13px;font-size:13px;cursor:pointer;z-index:5}
 .theme-toggle:hover{background:rgba(255,255,255,.22)}
+/* v35: en pantallas muy angostas el botón solo muestra el icono (la etiqueta
+   "Oscuro"/"Claro" se esconde) para que nunca se corte en el borde. */
+@media(max-width:480px){.theme-toggle .tt-lbl{display:none}.theme-toggle{padding:6px 9px}}
 html[data-theme="dark"] body{background:#0f172a;color:#e2e8f0}
 html[data-theme="dark"] header{background:#0b1220}
 html[data-theme="dark"] .card,html[data-theme="dark"] .net,html[data-theme="dark"] .pill,html[data-theme="dark"] .bigcard,html[data-theme="dark"] .chcard,html[data-theme="dark"] .news li{background:#1e293b;border-color:#334155;color:#e2e8f0}
@@ -760,8 +763,13 @@ html[data-theme="dark"] .radar-sec-hint,html[data-theme="dark"] .radar-sec-chev{
 .radar-net.pend{background:#eef2f6;color:#3d4a5c}
 /* ---- En el aire: barra de progreso (actividad, no % falso) + pasos por red (v27) ---- */
 .radar-progress{position:relative;height:12px;border-radius:7px;background:linear-gradient(180deg,#ffffff,#e8eef4);border:1px solid #dbe3ec;box-shadow:inset 0 1px 3px rgba(15,23,42,.12);overflow:visible;margin:10px 0 4px}
-.radar-progress-bar{height:100%;width:40%;border-radius:6px;background:linear-gradient(90deg,#b91c1c,#dc2626,#ea580c,#f59e0b,#fbbf24,#f59e0b,#ea580c,#dc2626,#b91c1c);background-size:300% 100%;animation:radarShimmer 1.6s linear infinite}
-@keyframes radarShimmer{from{background-position:0% 0}to{background-position:-300% 0}}
+/* v35 (29 nov 2026): la variante SIN datos ya NO es una barra fija al 40%
+   (parecía un progreso congelado: 4 min en ~40% en la verificación de v34).
+   Ahora es una BANDA indeterminada que VIAJA por la pista (0→65%, ping-pong)
+   con la maquinita en su borde de avance: se ve que trabaja, sin inventar
+   ningún %; el paso actual va en la fila de abajo ("Paso 1 de N"). */
+.radar-progress-band{position:absolute;top:0;bottom:0;left:0;width:35%;border-radius:6px;background:linear-gradient(90deg,#b91c1c,#dc2626,#ea580c,#f59e0b,#fbbf24);box-shadow:0 0 12px rgba(245,158,11,.55);animation:radarIndet 1.8s ease-in-out infinite alternate}
+@keyframes radarIndet{0%{left:0}100%{left:65%}}
 .radar-elapsed{font-size:13px;color:#3d4a5c;font-variant-numeric:tabular-nums}
 .radar-steps{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
 .radar-step{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;border:1px solid #e2e8f0;border-radius:10px;padding:8px 12px;background:#fff}
@@ -839,17 +847,27 @@ html[data-theme="dark"] .radar-sec-hint,html[data-theme="dark"] .radar-sec-chev{
    (live_sync.py); sin portada, caja con el emoji del canal.
    v34 (29 nov 2026, 17:54): chips MÁS GRANDES (pedido 17:54: se veían muy
    chiquitos) — miniatura 54×96, título 15 px, 2 columnas en escritorio
-   y 1 en móvil; sigue siendo rejilla, sin scroll largo. ---- */
-.radar-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.radar-chip{display:flex;gap:12px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;animation:radarIn .45s ease both;animation-delay:var(--rd,0ms)}
+   y 1 en móvil; sigue siendo rejilla, sin scroll largo.
+   v35 (29 nov 2026): la rejilla ya NO depende solo del breakpoint
+   (en la verificación de v34 los chips se quedaron en 2 columnas a ~390 px):
+   auto-fit con minmax(480px,1fr) — 2 columnas con el ancho de escritorio
+   (.wrap 1060 px) y 1 sola columna en cuanto la tarjeta se angosta, sin
+   importar el viewport; la regla @media 640px queda como respaldo. ---- */
+.radar-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:12px}
+.radar-chip{display:flex;gap:12px;align-items:center;min-width:0;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;animation:radarIn .45s ease both;animation-delay:var(--rd,0ms)}
 .radar-chip-thumb{flex:none;width:54px;aspect-ratio:9/16;object-fit:cover;object-position:top center;border-radius:8px;border:1px solid rgba(148,163,184,.4);background:#0f172a;box-shadow:0 2px 8px rgba(15,23,42,.22)}
 .radar-chip-thumb-fb{flex:none;width:54px;aspect-ratio:9/16;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;background:linear-gradient(160deg,var(--c,#64748b),#0f172a 80%);border:1px solid rgba(148,163,184,.4);box-shadow:0 2px 8px rgba(15,23,42,.22)}
 .r-chip-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .r-chip-chan{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .r-chip-vid{font-size:15px;font-weight:700;line-height:1.35;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .r-chip-count{flex:none;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;background:#dc2626;border-radius:12px;padding:3px 9px;white-space:nowrap}
+/* v35: pastilla del canal cuyo video es el actual (no tiene "próximo"
+   porque su video ya está subiendo): dice "Subiendo ahora" en vez de
+   "Sin próximo video", para que el total de la cola cuadre con los chips. */
+.r-chip-now{flex:none;font-size:12.5px;font-weight:800;color:#92400e;background:#fef3c7;border-radius:12px;padding:3px 9px;white-space:nowrap}
+html[data-theme="dark"] .r-chip-now{background:#451a03;color:#fde68a}
 @media(max-width:640px){.radar-chips{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.radar-net.up,#radar-landed.replay .radar-row,.radar-progress-bar,.radar-step.up .r-step-ico,.radar-step.up .r-ring,.radar-step.up .r-logo,.radar-track-mark.up,.radar-pct-fill,.radar-machine,.radar-machine .r-mach-dot,.radar-chip,.radar-thumb,.radar-thumb-fb{animation:none}.radar-collapse,.radar-sec-chev{transition:none}}
+@media (prefers-reduced-motion:reduce){.radar-net.up,#radar-landed.replay .radar-row,.radar-progress-band,.radar-step.up .r-step-ico,.radar-step.up .r-ring,.radar-step.up .r-logo,.radar-track-mark.up,.radar-pct-fill,.radar-machine,.radar-machine .r-mach-dot,.radar-chip,.radar-thumb,.radar-thumb-fb{animation:none}.radar-collapse,.radar-sec-chev{transition:none}}
 html[data-theme="dark"] .radar-card{border-top-color:#f87171;background:rgba(30,41,59,.72);border-color:rgba(51,65,85,.8);box-shadow:0 12px 36px rgba(0,0,0,.55),0 0 28px rgba(248,113,113,.14)}
 html[data-theme="dark"] .radar-pct-track{background:linear-gradient(180deg,#334155,#1e293b);border-color:#475569;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
 html[data-theme="dark"] .radar-pct-fill{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 3px rgba(0,0,0,.25),0 0 16px rgba(245,158,11,.5)}
@@ -874,13 +892,13 @@ html[data-theme="dark"] .radar-track-mark{background:#1e293b;border-color:#47556
 html[data-theme="dark"] .r-done-badge{border-color:#1e293b}
 html[data-theme="dark"] .radar-links a{background:#1e293b;border-color:#475569;color:#e2e8f0}
 </style><script>try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script></head><body>
-<header class="cover-head"><div class="wrap"><button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar entre modo claro y oscuro">🌙 Oscuro</button><h1>📺 Canales — Estadísticas y Análisis</h1>
+<header class="cover-head"><div class="wrap"><button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar entre modo claro y oscuro"><span class="tt-ico">🌙</span> <span class="tt-lbl">Oscuro</span></button><h1>📺 Canales — Estadísticas y Análisis</h1>
 <p class="lede">El panel de los 8 canales en <span class="net-inline" style="color:#E1306C"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></span> Instagram, <span class="net-inline" style="color:#1877F2"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8v3h2.5v7h3z" fill="currentColor"/></svg></span> Facebook, <span class="net-inline" style="color:#FF0000"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM10 9.5v5l4.5-2.5z" fill="currentColor" fill-rule="evenodd"/></svg></span> YouTube y <span class="net-inline" style="color:#6b7280"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 6.5A5.5 5.5 0 1 0 17.5 12 5.5 5.5 0 0 0 12 6.5zm0 9A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M17.5 12v3.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span> Threads: qué está pasando con cada video, cuál pegó, cuál no, qué se puede mejorar y cuánto paga cada red. Se actualiza dos veces al día, en la mañana y en la noche.</p>
 <div class="herostats">
 <div class="hstat"><b>📺 8</b><span>canales</span></div>
 <div class="hstat"><span class="hlogos"><span style="color:#E1306C"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></span><span style="color:#1877F2"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8v3h2.5v7h3z" fill="currentColor"/></svg></span><span style="color:#FF0000"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM10 9.5v5l4.5-2.5z" fill="currentColor" fill-rule="evenodd"/></svg></span><span style="color:#6b7280"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 6.5A5.5 5.5 0 1 0 17.5 12 5.5 5.5 0 0 0 12 6.5zm0 9A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M17.5 12v3.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></span><span>redes</span></div>
 <div class="hstat"><b>🎬 170</b><span>videos</span></div>
-<div class="hstat"><b>📅 28 nov</b><span>mañana · 9:24 AM</span></div>
+<div class="hstat"><b>📅 29 nov</b><span>mañana · 9:24 AM</span></div>
 </div></div></header>
 <div class="wrap">
 
@@ -894,7 +912,7 @@ html[data-theme="dark"] .radar-links a{background:#1e293b;border-color:#475569;c
 <a class="bigcard" href="estadisticas.html"><h2>📊 Estadísticas</h2><p>Por canal y por red: seguidores, vistas totales, video más viral, tendencia, gráficas de evolución y qué está creciendo ahorita.</p><div class="go">Ver estadísticas →</div></a>
 <a class="bigcard" href="analisis.html"><h2>🎯 Análisis de canales</h2><p>Por canal y por red: el video que más pegó, por qué funcionó y cómo repetirlo; y el que menos, qué le faltó. Recetas por red.</p><div class="go">Ver análisis →</div></a>
 <a class="bigcard" href="monetizacion.html"><h2>💰 Monetización</h2><p>Cuánto paga cada red por 1,000 vistas, cuánto ganarían los videos de hoy y qué falta para cobrar. Simulador en dólares.</p><div class="go">Ver monetización →</div></a>
-<a class="bigcard live" href="envivo.html"><h2><span class="radar-ico is-up radar-ico-lg" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="12" cy="12" r="10.2" opacity=".85"/><circle cx="12" cy="12" r="6.4" opacity=".5"/><circle cx="12" cy="12" r="2.8" opacity=".35"/></g><g stroke="currentColor" stroke-width="1.1" opacity=".6"><line x1="12" y1="0.8" x2="12" y2="3.2"/><line x1="12" y1="20.8" x2="12" y2="23.2"/><line x1="0.8" y1="12" x2="3.2" y2="12"/><line x1="20.8" y1="12" x2="23.2" y2="12"/></g><g class="radar-ico-sweep"><path d="M12 12 L12 2.2 A9.8 9.8 0 0 1 21.8 12 Z" fill="currentColor" opacity=".22"/></g><circle cx="17.4" cy="7.6" r="1.5" fill="currentColor" opacity=".85"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span> En vivo</h2><p id="live-bigcard">Qué se está automatizando ahorita, qué videos se subieron hoy y cuántos faltan por canal. El radar en vivo.</p><div class="go">Ver en vivo →</div></a>
+<a class="bigcard live" href="envivo.html"><h2><span class="radar-ico is-up radar-ico-lg" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="12" cy="12" r="10.2" opacity=".9"/><circle cx="12" cy="12" r="6.4" opacity=".65"/><circle cx="12" cy="12" r="2.8" opacity=".5"/></g><g stroke="currentColor" stroke-width="1.1" opacity=".75"><line x1="12" y1="0.8" x2="12" y2="3.2"/><line x1="12" y1="20.8" x2="12" y2="23.2"/><line x1="0.8" y1="12" x2="3.2" y2="12"/><line x1="20.8" y1="12" x2="23.2" y2="12"/></g><g class="radar-ico-sweep"><path d="M12 12 L12 2.2 A9.8 9.8 0 0 1 21.8 12 Z" fill="currentColor" opacity=".35"/></g><circle cx="17.4" cy="7.6" r="1.5" fill="currentColor" opacity=".85"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span> En vivo</h2><p id="live-bigcard">Qué se está automatizando ahorita, qué videos se subieron hoy y cuántos faltan por canal. El radar en vivo.</p><div class="go">Ver en vivo →</div></a>
 </div></div>
 
 <div class="section"><h2>📰 Novedades — la mañana del 29 nov</h2>
@@ -909,7 +927,7 @@ function lineGrad(cv,hex){var g=cv.getContext('2d').createLinearGradient(0,0,0,c
 var ELEGANT_TIP={backgroundColor:'rgba(15,23,42,.93)',titleColor:'#f8fafc',bodyColor:'#e2e8f0',padding:12,cornerRadius:10,boxPadding:5,displayColors:false,titleFont:{size:13,weight:'700'},bodyFont:{size:12}};
 function elegantFonts(){if(window.Chart){Chart.defaults.font.family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif";}}
 function toggleTheme(){var h=document.documentElement;var t=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',t);try{localStorage.setItem('theme',t);}catch(e){}syncThemeBtn();if(window.Chart){Chart.defaults.color=t==='dark'?'#cbd5e1':'#3d4a5c';Chart.defaults.borderColor=t==='dark'?'rgba(148,163,184,.25)':'rgba(0,0,0,.1)';elegantFonts();}if(window.__simRefresh)window.__simRefresh();var on=document.querySelector('.panel.on');if(on&&window.__buildChart){window.__buildChart(on.id.replace('panel-',''));}}
-function syncThemeBtn(){var b=document.querySelector('.theme-toggle');if(b)b.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀️ Claro':'🌙 Oscuro';}
+function syncThemeBtn(){var b=document.querySelector('.theme-toggle');if(!b)return;var dark=document.documentElement.getAttribute('data-theme')==='dark';var ico=b.querySelector('.tt-ico');var lbl=b.querySelector('.tt-lbl');if(ico)ico.textContent=dark?'☀️':'🌙';if(lbl)lbl.textContent=dark?'Claro':'Oscuro';if(!ico&&!lbl)b.textContent=dark?'☀️ Claro':'🌙 Oscuro';}
 document.addEventListener('DOMContentLoaded',function(){syncThemeBtn();elegantFonts();if(window.Chart&&document.documentElement.getAttribute('data-theme')==='dark'){Chart.defaults.color='#cbd5e1';Chart.defaults.borderColor='rgba(148,163,184,.25)';}});
 
 /* ---- En vivo en todas partes v31 (29 nov 2026): píldora de la nav +
