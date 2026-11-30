@@ -1054,6 +1054,9 @@ var RADAR_SINCE=0; /* v41: versión del estado que ya tiene el tablero; el long-
 var RADAR_PUSH_FAILS=0; /* v41: fallos seguidos del empuje; a los 3, respaldo por sondeo. */
 var RADAR_FALLBACK=false; /* v41: true = el empuje falló; se sondea cada 60 s hasta que vuelva. */
 var RADAR_INFLIGHT=false; /* v41: hay un long-poll en curso; no se abre otro encima. */
+var RADAR_WS=null; /* v42: WebSocket de empuje (Durable Object LivePush). */
+var RADAR_WS_FAILS=0; /* v42: intentos fallidos de WebSocket; el reintento espera más cada vez. */
+var RADAR_PUSH=false; /* v42: true = WebSocket abierto; el estado llega por empuje, no por poll. */
 var RADAR_WAKE_BOUND=false;
 function radarClean(s){return String(s==null?'':s).replace(/\bd[i]os\b/gi,'').replace(/\s{2,}/g,' ').replace(/\s+([,.!?:;])/g,'$1').trim();} /* el patrón evita escribir la palabra literal: el grep de QA de la página la contaría como texto visible */
 function radarEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -1271,18 +1274,27 @@ function radarQueueInit(){var open=false;try{open=localStorage.getItem('radarQue
 /* ---- Cambio de idioma v37: traduce los textos estáticos (data-i18n) y
    vuelve a pintar el tablero con los últimos datos guardados. ---- */
 function radarApplyLang(){document.querySelectorAll('[data-i18n]').forEach(function(el){if(el.id==='live-bigcard')return;el.textContent=radarT(el.getAttribute('data-i18n'));});if(RADAR_LAST_DATA)radarCurrentTitle(!RADAR_LAST_DATA.current);var sec=document.getElementById('radar-sec-landed');var hl=document.getElementById('radar-landed-hint');if(hl)hl.textContent=(sec&&sec.classList.contains('open'))?radarT('hint_hide'):radarT('hint_show');var secq=document.getElementById('radar-sec-queue');var hq=document.getElementById('radar-queue-hint');if(hq)hq.textContent=(secq&&secq.classList.contains('open'))?radarT('hint_hide'):radarT('hint_show');if(RADAR_LAST_DATA)radarRender(RADAR_LAST_DATA);}
-/* ---- Empuje en vivo v41 (30 nov 2026, orden de Julio): el tablero ya NO
-   sondea cada 10 s — le pide al Worker que le AVISE (long-poll
-   GET /live?since=<versión>&wait=25: el Worker responde en cuanto un
-   /notify cambia la versión, ~1-2 s). radarTick devuelve la promesa del
-   fetch; radarLoop encadena el siguiente tick al terminar el anterior:
-   al instante si hay versión (empuje), a los 30 s si el día no tiene
-   actividad (versión 0), a los 60 s en modo respaldo. Si el empuje falla
-   3 veces seguidas, se sondea cada 60 s (sin since/wait) y cada sondeo
-   que sale bien vuelve a probar el empuje. Al volver la pestaña a primer
-   plano se pide el estado de inmediato (si no hay un long-poll en curso).
-   Antes (v38/v40): re-poll al volver a primer plano + sondeo adaptativo
-   10 s en curso / 30 s en reposo. ---- */
+/* ---- Empuje real v42 (30 nov 2026, orden de Julio): el tablero abre un
+   WebSocket a wss://drive.sirioglobal.com/live-ws y el Durable Object
+   LivePush le manda el estado en cuanto llega un /notify (~1 s). El
+   long-poll de v41 queda como respaldo mientras el WebSocket está caído
+   (radarTick) y el sondeo de 60 s cubre el peor caso. radarApply(d) es la
+   lógica común (la usan el WebSocket y el long-poll): actualiza la
+   versión, ignora otro día y solo re-renderiza si el contenido cambió.
+   Si el WebSocket se cierra, se reintenta con espera creciente (5 s,
+   15 s, 30 s) y el poll sigue actualizando el tablero mientras tanto.
+   Al volver la pestaña a primer plano se reconecta el WebSocket y se
+   pide el estado de inmediato. Antes (v41): solo long-poll; medido en
+   vivo, KV lo despertaba a los ~16 s (una vez ni en 25 s) — por eso el
+   Durable Object. ---- */
+function radarApply(d){
+ if(d&&typeof d.version==='number')RADAR_SINCE=d.version;
+ if(!d||d.date!==radarToday()){RADAR_LAST='';RADAR_SINCE=0;radarEmpty(radarT('no_activity'));return;}
+ var sigD={date:d.date,current:d.current,landed:d.landed,queue:d.queue};
+ var raw=JSON.stringify(sigD);
+ if(raw===RADAR_LAST){radarElapsedTick();return;}
+ RADAR_LAST=raw;RADAR_LAST_DATA=d;radarRender(d);
+}
 function radarTick(){
  if(!radarActive())return Promise.resolve();
  if(RADAR_INFLIGHT)return Promise.resolve();
@@ -1291,12 +1303,7 @@ function radarTick(){
  return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){
   RADAR_INFLIGHT=false;
   RADAR_PUSH_FAILS=0;RADAR_FALLBACK=false;
-  if(d&&typeof d.version==='number')RADAR_SINCE=d.version;
-  if(!d||d.date!==radarToday()){RADAR_LAST='';RADAR_SINCE=0;radarEmpty(radarT('no_activity'));return;}
-  var sigD={date:d.date,current:d.current,landed:d.landed,queue:d.queue};
-  var raw=JSON.stringify(sigD);
-  if(raw===RADAR_LAST){radarElapsedTick();return;}
-  RADAR_LAST=raw;RADAR_LAST_DATA=d;radarRender(d);
+  radarApply(d);
  }).catch(function(){
   RADAR_INFLIGHT=false;
   RADAR_PUSH_FAILS++;
@@ -1305,8 +1312,34 @@ function radarTick(){
   else radarUpdated(radarT('offline_retry'));
  });
 }
-function radarLoop(){radarTick().then(function(){var delay=RADAR_FALLBACK?60000:(RADAR_SINCE>0?0:30000);RADAR_TIMER=setTimeout(radarLoop,delay);});}
-function radarStart(){if(RADAR_TIMER)return;radarLoop();if(!RADAR_WAKE_BOUND){RADAR_WAKE_BOUND=true;document.addEventListener('visibilitychange',function(){if(!document.hidden)radarTick();});window.addEventListener('pageshow',function(){radarTick();});window.addEventListener('focus',function(){radarTick();});}}
+function radarWsConnect(){
+ if(RADAR_WS&&(RADAR_WS.readyState===0||RADAR_WS.readyState===1))return;
+ var ws=null;
+ try{ ws=new WebSocket('wss://drive.sirioglobal.com/live-ws'); }catch(e){ radarWsBackoff(); return; }
+ RADAR_WS=ws;
+ ws.onopen=function(){ RADAR_PUSH=true; RADAR_WS_FAILS=0; RADAR_FALLBACK=false; };
+ ws.onmessage=function(ev){
+  var d=null; try{ d=JSON.parse(ev.data); }catch(e){ return; }
+  radarApply(d);
+ };
+ ws.onclose=function(){ RADAR_PUSH=false; if(RADAR_WS===ws)RADAR_WS=null; radarWsBackoff(); };
+ ws.onerror=function(){ /* onclose sigue; no duplicar el reintento */ };
+}
+function radarWsBackoff(){
+ RADAR_WS_FAILS++;
+ var delay=RADAR_WS_FAILS===1?5000:(RADAR_WS_FAILS===2?15000:30000);
+ setTimeout(function(){ radarWsConnect(); },delay);
+}
+function radarLoop(){
+ if(RADAR_WS&&RADAR_WS.readyState===1){ RADAR_PUSH=true; RADAR_TIMER=setTimeout(radarLoop,30000); return; }
+ RADAR_PUSH=false;
+ radarTick().then(function(){
+  radarWsConnect();
+  var delay=RADAR_FALLBACK?60000:(RADAR_SINCE>0?0:30000);
+  RADAR_TIMER=setTimeout(radarLoop,delay);
+ });
+}
+function radarStart(){if(RADAR_TIMER)return;radarWsConnect();radarLoop();if(!RADAR_WAKE_BOUND){RADAR_WAKE_BOUND=true;document.addEventListener('visibilitychange',function(){if(!document.hidden){radarWsConnect();radarTick();}});window.addEventListener('pageshow',function(){radarWsConnect();radarTick();});window.addEventListener('focus',function(){radarWsConnect();radarTick();});}}
 document.addEventListener('DOMContentLoaded',function(){
  radarApplyLang();
  radarLandedInit();
@@ -1348,6 +1381,9 @@ var LIVE_SINCE=0; /* v41: versión del estado que ya tiene la página; el long-p
 var LIVE_PUSH_FAILS=0; /* v41: fallos seguidos del empuje; a los 3, respaldo por sondeo. */
 var LIVE_FALLBACK=false; /* v41: true = el empuje falló; se sondea cada 60 s hasta que vuelva. */
 var LIVE_INFLIGHT=false; /* v41: hay un long-poll en curso; no se abre otro encima. */
+var LIVE_WS=null; /* v42: WebSocket de empuje (Durable Object LivePush). */
+var LIVE_WS_FAILS=0; /* v42: intentos fallidos de WebSocket; el reintento espera más cada vez. */
+var LIVE_PUSH=false; /* v42: true = WebSocket abierto; el estado llega por empuje, no por poll. */
 var LIVE_WAKE_BOUND=false;
 function liveEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function liveNormNet(st){if(typeof radarNormNet==='function')return radarNormNet(st);if(st==null)return 'pend';var s=String(st).trim().replace(/:+$/,'').trim().toLowerCase();if(s==='done'||s==='listo'||s==='completado'||s==='completada'||s==='terminado'||s==='terminada')return 'done';if(s==='up'||s==='in_progress'||s==='uploading'||s==='subiendo'||s==='en_curso'||s==='en curso'||s==='en')return 'up';return 'pend';}
@@ -1363,17 +1399,26 @@ function liveUpdate(d){LIVE_LAST_DATA=d||{current:null,landed:[],queue:{}};var c
 /* ---- v38: (i) liveStart re-polla al volver la pestaña a primer plano
    (visibilitychange / pageshow / focus): el intervalo se pausa en segundo
    plano y la bigcard quedaba en reposo aunque ya hubiera algo en curso.
-   v41 (empuje, orden de Julio 30 nov): liveTick ya NO sondea cada 10 s —
-   hace long-poll GET /live?lite=1&since=<versión>&wait=25 y el Worker
-   responde en cuanto un /notify cambia la versión (~1-2 s); liveLoop
-   encadena el siguiente tick al instante si hay versión, a los 60 s si el
-   día no tiene actividad (versión 0) o en modo respaldo (3 fallos seguidos
-   del empuje → sondeo cada 60 s sin since/wait; cada sondeo que sale bien
-   vuelve a probar el empuje). (ii) Con payload idéntico al anterior solo
-   se re-renderiza el texto del bigcard (liveRenderBigcard), sin re-correr
-   liveUpdate: el dedupe de animación se mantiene (el icono animado es
-   hermano de #live-bigcard y .live-pct no anima). (iii) El fallo de fetch
-   ya no se traga en silencio: console.warn. ---- */
+   v42 (empuje real, orden de Julio 30 nov): la píldora/bigcard abre un
+   WebSocket a wss://drive.sirioglobal.com/live-ws y el Durable Object
+   LivePush le manda el estado en cuanto llega un /notify (~1 s); el
+   long-poll de v41 (GET /live?lite=1&since=<versión>&wait=25) queda como
+   respaldo mientras el WebSocket está caído, y el sondeo de 60 s cubre
+   el peor caso (3 fallos seguidos del poll). liveApply(d) es la lógica
+   común (la usan el WebSocket y el long-poll). Si el WebSocket se cierra,
+   se reintenta con espera creciente (5 s, 15 s, 30 s). (ii) Con payload
+   idéntico al anterior solo se re-renderiza el texto del bigcard
+   (liveRenderBigcard), sin re-correr liveUpdate: el dedupe de animación
+   se mantiene (el icono animado es hermano de #live-bigcard y .live-pct
+   no anima). (iii) El fallo de fetch ya no se traga en silencio:
+   console.warn. ---- */
+function liveApply(d){
+ if(d&&typeof d.version==='number')LIVE_SINCE=d.version;
+ if(!d||d.date!==liveToday()){LIVE_LAST='';LIVE_SINCE=0;liveUpdate({current:null,landed:[],queue:{}});return;}
+ var raw=JSON.stringify(d);
+ if(raw===LIVE_LAST){liveRenderBigcard(LIVE_LAST_DATA);return;}
+ LIVE_LAST=raw;liveUpdate(d);
+}
 function liveTick(){
  if(LIVE_INFLIGHT)return Promise.resolve();
  LIVE_INFLIGHT=true;
@@ -1381,14 +1426,36 @@ function liveTick(){
  return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){
   LIVE_INFLIGHT=false;
   LIVE_PUSH_FAILS=0;LIVE_FALLBACK=false;
-  if(d&&typeof d.version==='number')LIVE_SINCE=d.version;
-  if(!d||d.date!==liveToday()){LIVE_LAST='';LIVE_SINCE=0;liveUpdate({current:null,landed:[],queue:{}});return;}
-  var raw=JSON.stringify(d);
-  if(raw===LIVE_LAST){liveRenderBigcard(LIVE_LAST_DATA);return;}
-  LIVE_LAST=raw;liveUpdate(d);
+  liveApply(d);
  }).catch(function(err){LIVE_INFLIGHT=false;LIVE_PUSH_FAILS++;if(LIVE_PUSH_FAILS>=3)LIVE_FALLBACK=true;console.warn('[live] poll fallido:',err);});
 }
-function liveLoop(){liveTick().then(function(){var delay=LIVE_FALLBACK?60000:(LIVE_SINCE>0?0:60000);LIVE_TIMER=setTimeout(liveLoop,delay);});}
-function liveStart(){if(LIVE_TIMER)return;liveLoop();if(!LIVE_WAKE_BOUND){LIVE_WAKE_BOUND=true;document.addEventListener('visibilitychange',function(){if(!document.hidden)liveTick();});window.addEventListener('pageshow',function(){liveTick();});window.addEventListener('focus',function(){liveTick();});}}
+function liveWsConnect(){
+ if(LIVE_WS&&(LIVE_WS.readyState===0||LIVE_WS.readyState===1))return;
+ var ws=null;
+ try{ ws=new WebSocket('wss://drive.sirioglobal.com/live-ws'); }catch(e){ liveWsBackoff(); return; }
+ LIVE_WS=ws;
+ ws.onopen=function(){ LIVE_PUSH=true; LIVE_WS_FAILS=0; LIVE_FALLBACK=false; };
+ ws.onmessage=function(ev){
+  var d=null; try{ d=JSON.parse(ev.data); }catch(e){ return; }
+  liveApply(d);
+ };
+ ws.onclose=function(){ LIVE_PUSH=false; if(LIVE_WS===ws)LIVE_WS=null; liveWsBackoff(); };
+ ws.onerror=function(){ /* onclose sigue; no duplicar el reintento */ };
+}
+function liveWsBackoff(){
+ LIVE_WS_FAILS++;
+ var delay=LIVE_WS_FAILS===1?5000:(LIVE_WS_FAILS===2?15000:30000);
+ setTimeout(function(){ liveWsConnect(); },delay);
+}
+function liveLoop(){
+ if(LIVE_WS&&LIVE_WS.readyState===1){ LIVE_PUSH=true; LIVE_TIMER=setTimeout(liveLoop,60000); return; }
+ LIVE_PUSH=false;
+ liveTick().then(function(){
+  liveWsConnect();
+  var delay=LIVE_FALLBACK?60000:(LIVE_SINCE>0?0:60000);
+  LIVE_TIMER=setTimeout(liveLoop,delay);
+ });
+}
+function liveStart(){if(LIVE_TIMER)return;liveWsConnect();liveLoop();if(!LIVE_WAKE_BOUND){LIVE_WAKE_BOUND=true;document.addEventListener('visibilitychange',function(){if(!document.hidden){liveWsConnect();liveTick();}});window.addEventListener('pageshow',function(){liveWsConnect();liveTick();});window.addEventListener('focus',function(){liveWsConnect();liveTick();});}}
 document.addEventListener('DOMContentLoaded',function(){siteApplyLang();liveStart();});
 </script></body></html>
