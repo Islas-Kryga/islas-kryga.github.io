@@ -643,6 +643,10 @@ html[data-theme="dark"][data-lang="es"] .lang-toggle .lt-es,html[data-theme="dar
 @keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
 @media (prefers-reduced-motion: reduce){#live-nav-pill.live-on .live-dot{animation:none}}
 html[data-theme="dark"] #live-nav-pill.live-on .live-dot{background:#f87171;box-shadow:0 0 8px rgba(248,113,113,.9)}
+/* v45: en la pastilla ACTIVA (degradado rojo coral #f87171→#dc2626) el punto
+   rojo no se distingue (rojo sobre rojo): ahí el punto es BLANCO con glow
+   blanco. En las demás pastillas sigue rojo con glow rojo. */
+#live-nav-pill.on.live-on .live-dot{background:#fff;box-shadow:0 0 10px rgba(255,255,255,.95)}
 body.monet .card{padding:22px;margin-bottom:22px}
 body.monet .card h2{font-size:24px}
 .netcard .neth{display:flex;gap:8px;align-items:center;font-weight:800;font-size:15px}
@@ -780,7 +784,7 @@ html[data-theme="dark"] .pub-dot.is-idle{background:#4ade80;--dotglow:rgba(74,22
 .pagenav a .radar-ico{vertical-align:-2px}
 .pagenav a.nav-live .radar-ico{color:#b91c1c}
 .pagenav a.on .radar-ico{color:#fff}
-.pagenav a.on .radar-ico.is-idle{color:#dcfce7}
+.pagenav a.on .radar-ico.is-idle{color:#fff} /* v45: antes verde pálido #dcfce7 sobre el degradado rojo — se veía lavado; blanco respira igual por la animación de opacidad */
 .bigcard h2 .radar-ico{vertical-align:-4px}
 @media (prefers-reduced-motion:reduce){.radar-ico .radar-ico-sweep,.radar-ico.is-up .radar-ico-sweep,.radar-ico.is-up,.radar-ico.is-idle{animation:none}}
 html[data-theme="dark"] .radar-ico{color:#38bdf8}
@@ -823,6 +827,9 @@ html[data-theme="dark"] .radar-sec-hint,html[data-theme="dark"] .radar-sec-chev{
 .radar-landed-grid .radar-row{margin-bottom:0}
 .radar-landed-row{display:flex;gap:12px;align-items:flex-start;padding:12px}
 .radar-landed-row .radar-thumb,.radar-landed-row .radar-thumb-fb{width:80px}
+/* v45: la pastilla "Siguiente"/"Subiendo ahora" de la tarjeta de la cola
+   va en la esquina superior derecha de la fila (hija flex directa). */
+.radar-queue-row .r-chip-next,.radar-queue-row .r-chip-now{margin-top:2px}
 .radar-landed-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .radar-landed-body .r-vid{display:block;font-size:15.5px;font-weight:800;line-height:1.35}
 .radar-landed-body .r-meta{font-size:12.5px;color:#64748b}
@@ -835,16 +842,26 @@ html[data-theme="dark"] .radar-landed-body .r-meta .r-time{color:#e2e8f0}
    colores repetidas en cada ficha): círculo gris con el logo; al hover
    toma el color de la red. */
 .radar-links-icons{gap:6px}
-.radar-links-icons a{width:28px;height:28px;border-radius:50%;padding:0;justify-content:center;background:#eef2f6;border-color:#e2e8f0;color:#475569}
-.radar-links-icons a svg{width:15px;height:15px}
-.radar-links-icons a:hover{background:color-mix(in srgb,var(--nc,#64748b) 12%,#fff);color:var(--nc,#475569);border-color:color-mix(in srgb,var(--nc,#64748b) 45%,#cdd5df)}
-html[data-theme="dark"] .radar-links-icons a{background:#1e293b;border-color:#334155;color:#cbd5e1}
-html[data-theme="dark"] .radar-links-icons a:hover{background:color-mix(in srgb,var(--nc,#64748b) 22%,#1e293b);color:color-mix(in srgb,var(--nc,#64748b) 72%,#fff)}
+/* v45: el selector lleva las DOS clases (.radar-links.radar-links-icons):
+   la regla genérica .radar-links a (más abajo en el archivo, mismo peso)
+   ganaba por orden y pintaba los iconos con el color de marca; con dos
+   clases el gris monocromo gana siempre. El punto verde de cada icono
+   (r-link-dot) marca "publicado en esa red". */
+.radar-links.radar-links-icons a{position:relative;width:28px;height:28px;border-radius:50%;padding:0;justify-content:center;background:#eef2f6;border-color:#e2e8f0;color:#475569}
+.radar-links.radar-links-icons a svg{width:15px;height:15px}
+.radar-links.radar-links-icons a:hover{background:color-mix(in srgb,var(--nc,#64748b) 12%,#fff);color:var(--nc,#475569);border-color:color-mix(in srgb,var(--nc,#64748b) 45%,#cdd5df)}
+html[data-theme="dark"] .radar-links.radar-links-icons a{background:#1e293b;border-color:#334155;color:#cbd5e1}
+html[data-theme="dark"] .radar-links.radar-links-icons a:hover{background:color-mix(in srgb,var(--nc,#64748b) 22%,#1e293b);color:color-mix(in srgb,var(--nc,#64748b) 72%,#fff)}
+.radar-links.radar-links-icons a .r-link-dot{position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:#16a34a;border:2px solid #fff;flex:none}
+html[data-theme="dark"] .radar-links.radar-links-icons a .r-link-dot{border-color:#0f172a;background:#4ade80}
 /* Cascada v34: la animación de entrada solo corre bajo #radar-landed.replay
    (se (re)dispara al abrir la sección y en cada re-render con la sección
    abierta — es decir, cuando aterriza un video nuevo —; con la sección
-   cerrada las filas nacen ya en su sitio, sin animación fantasma). */
+   cerrada las filas nacen ya en su sitio, sin animación fantasma).
+   v45: la misma cascada vale para #radar-queue (la lista completa de
+   "En espera" es la misma tarjeta que "Videos subidos hoy"). */
 #radar-landed.replay .radar-row{animation:radarIn .55s ease both;animation-delay:var(--rd,0ms)}
+#radar-queue.replay .radar-row{animation:radarIn .55s ease both;animation-delay:var(--rd,0ms)}
 @keyframes radarIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .radar-row .r-time{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .radar-row .r-chan{font-weight:700;white-space:nowrap}
