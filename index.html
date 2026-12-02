@@ -881,9 +881,9 @@ html[data-theme="dark"] .radar-rest-info{color:#94a3b8}
 .r-step-name{font-size:14px;font-weight:800;line-height:1.3}
 .r-step-msg{font-size:12.5px;font-weight:600;color:#64748b;line-height:1.35}
 .r-step-bar{position:relative;height:4px;border-radius:2px;background:#e9eef3;overflow:hidden}
-.r-step-fill{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:2px}
+.r-step-fill{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:2px;transition:width .5s ease}
 .radar-step.done .r-step-fill{width:100%;background:#16a34a}
-.radar-step.up .r-step-fill{left:-40%;width:40%;background:var(--nc,#0ea5e9);animation:rStepSlide 1.4s ease-in-out infinite}
+.radar-step.up .r-step-fill{left:-40%;width:40%;background:var(--nc,#0ea5e9);animation:rStepSlide 1.6s ease-in-out infinite alternate}
 @keyframes rStepSlide{from{left:-40%}to{left:100%}}
 html[data-theme="dark"] .r-step-bar{background:#334155}
 html[data-theme="dark"] .r-step-msg{color:#94a3b8}
@@ -919,12 +919,18 @@ html[data-theme="dark"] .radar-step.up .r-ring-fg{stroke:color-mix(in srgb, var(
 .radar-belt{margin:18px 0 6px;text-align:center}
 .radar-belt-bot{display:inline-block;width:40px;height:42px;filter:drop-shadow(0 3px 6px rgba(2,132,199,.4))}
 .radar-belt-bot svg{display:block;width:40px;height:42px}
-.radar-belt-track{margin-top:8px;height:36px;border-radius:999px;background:repeating-linear-gradient(90deg,#e2e8f0 0 14px,#f1f5f9 14px 28px);border:1px solid #e2e8f0;overflow:hidden}
-.radar-belt-items{display:flex;width:max-content;height:100%;align-items:center;will-change:transform}
+/* Banda v44 (2 dic 2026): la pista lleva una
+   máscara de desvanecido en los bordes (¡en la PISTA, que no se mueve, no en los
+   logos!) para que los chips entren/salgan fundiéndose en vez de cortarse en seco;
+   -webkit- es obligatorio para Safari/iPhone. Sombra interior suave para dar
+   profundidad. Los chips llevan anillo blanco sutil + sombra más suave. */
+.radar-belt-track{margin-top:8px;height:36px;border-radius:999px;background:repeating-linear-gradient(90deg,#e2e8f0 0 14px,#f1f5f9 14px 28px);border:1px solid #e2e8f0;overflow:hidden;box-shadow:inset 0 1px 3px rgba(15,23,42,.08);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.radar-belt-items{display:flex;width:max-content;height:100%;align-items:center;will-change:transform;transform:translateZ(0)}
 .radar-belt-set{display:flex;gap:20px;align-items:center;padding-right:20px}
-.radar-belt-chip{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--nc,#64748b);box-shadow:0 1px 4px rgba(15,23,42,.25)}
+.radar-belt-chip{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--nc,#64748b);box-shadow:0 2px 6px rgba(15,23,42,.28),0 0 0 1.5px rgba(255,255,255,.55)}
 .radar-belt-chip svg{width:15px;height:15px;display:block}
-html[data-theme="dark"] .radar-belt-track{background:repeating-linear-gradient(90deg,#334155 0 14px,#1e293b 14px 28px);border-color:#475569}
+html[data-theme="dark"] .radar-belt-track{background:repeating-linear-gradient(90deg,#334155 0 14px,#1e293b 14px 28px);border-color:#475569;box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+html[data-theme="dark"] .radar-belt-chip{box-shadow:0 2px 6px rgba(0,0,0,.45),0 0 0 1.5px rgba(255,255,255,.22)}
 .radar-mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
 .radar-elapsed{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
 .radar-thumb{flex:none;width:64px;aspect-ratio:9/16;object-fit:cover;object-position:top center;border-radius:8px;border:1px solid rgba(148,163,184,.4);background:#0f172a;box-shadow:0 2px 8px rgba(15,23,42,.28);animation:radarThumbIn .45s ease both;animation-delay:var(--rd,0ms)}
@@ -1025,7 +1031,7 @@ html[data-theme="dark"] .r-chip-next{background:#14532d;color:#bbf7d0}
 @media(min-width:1025px){body.envivo .wrap{max-width:1280px}}
 /* Teléfono <640px: una columna, fichas apiladas, navegación con scroll
    horizontal (las 5 pestañas en una fila, sin cortarse), portadas legibles. */
-@media(max-width:640px){.radar-card{padding:18px 14px 16px}.radar-landed-row .radar-thumb,.radar-landed-row .radar-thumb-fb{width:72px}.pagenav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pagenav::-webkit-scrollbar{display:none}.pagenav a,.lang-toggle{flex:none}}
+@media(max-width:640px){.radar-card{padding:18px 14px 16px}.radar-landed-row .radar-thumb,.radar-landed-row .radar-thumb-fb{width:72px}.pagenav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pagenav::-webkit-scrollbar{display:none}.pagenav a,.lang-toggle{flex:none}.radar-belt-track{height:34px}.radar-belt-set{gap:16px;padding-right:16px}.radar-belt-chip{width:24px;height:24px}.radar-belt-chip svg{width:14px;height:14px}.radar-belt-bot{width:36px;height:38px}.radar-belt-bot svg{width:36px;height:38px}}
 /* Accesibilidad: foco visible en navegación y toggles. */
 .pagenav a:focus-visible,.lang-toggle:focus-visible,.radar-sec-toggle:focus-visible{outline:2px solid #0284c7;outline-offset:2px}
 /* El hint "ver/ocultar" era gris chico y se perdía: más grande y con más contraste. */
