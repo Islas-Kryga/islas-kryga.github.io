@@ -716,12 +716,25 @@ html[data-theme="dark"] .formula-box .f-ex .f-views{color:#cbd5e1}
 .ev-list{margin:4px 0;padding-left:18px}
 .ev-list li{margin:4px 0;line-height:1.45}
 .ev-list .ev-net svg{vertical-align:-2px;margin-right:3px}
-/* ---- Radar en vivo (29 nov 2026, v29: página propia envivo.html, ya no pestaña) ---- */
-.radar-card{border-top:3px solid #0284c7;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 2px 6px rgba(15,23,42,.07),0 18px 44px rgba(15,23,42,.13),0 0 28px rgba(2,132,199,.10)}
-.radar-head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+/* ---- Publicando ahora (antes Radar en vivo; v29: página propia envivo.html, ya no pestaña) ---- */
+.radar-card{position:relative;overflow:hidden;border:1px solid #e2e8f0;border-radius:16px;padding:24px 24px 22px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 2px 6px rgba(15,23,42,.05),0 20px 48px rgba(15,23,42,.11),0 0 28px rgba(2,132,199,.08)}
+.radar-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}
 .radar-card .radar-head h2{margin:0;font-style:normal;font-weight:900;font-size:28px;line-height:1.15;letter-spacing:-.01em}
 .radar-sub{font-size:13px;color:#3d4a5c;margin-top:2px}
 @keyframes radarBlink{0%,100%{opacity:1}50%{opacity:.25}}
+/* ---- Publicando ahora v39 (2 dic 2026): el icono radar grande con barrido
+   girando se retira; el título lleva un puntito pequeño que pulsa suave
+   (azul al subir, verde respirando en reposo). ---- */
+.pub-dot{flex:none;width:12px;height:12px;border-radius:50%;background:#0284c7;animation:pubDotPulse 1.8s ease-in-out infinite}
+.pub-dot.is-idle{background:#16a34a;animation:pubDotBreathe 3s ease-in-out infinite}
+@keyframes pubDotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.55}}
+@keyframes pubDotBreathe{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.15);opacity:1}}
+h1 .pub-dot{display:inline-block;vertical-align:2px;margin-right:10px}
+html[data-theme="dark"] .pub-dot{background:#38bdf8}
+html[data-theme="dark"] .pub-dot.is-idle{background:#4ade80}
+/* ---- Línea fina de progreso v39: 2 px arriba de la tarjeta, del color del
+   canal, avanza con el progreso REAL (listas / totales). Sin % visible. ---- */
+.radar-hairline{position:absolute;top:0;left:0;height:2px;width:0;background:#0284c7;border-radius:2px;transition:width .7s ease,background-color .7s ease;z-index:2}
 /* ---- Icono radar v31 (29 nov 2026): SVG real de radar (anillos + barrido +
    blip) que sustituye el punto 🔴 en la nav, la bigcard de portada y la
    cabecera del tablero. Elegante y sutil: líneas finas 1px, currentColor.
@@ -730,16 +743,11 @@ html[data-theme="dark"] .formula-box .f-ex .f-views{color:#cbd5e1}
    (verde apagado, estático). Sin datos en la página el icono nace .is-up
    (estado por defecto = en vivo); solo envivo.html lo cambia, porque es la
    única que consulta /live (el JS del tablero lo sincroniza en cada tick).
-   Tamaños: nav 15 px, bigcard 30 px (.radar-ico-lg), cabecera 64 px
-   (.radar-ico-xl, con haz en degradado + punto brillante en la punta). ---- */
+   Tamaños: nav 15 px, bigcard 30 px (.radar-ico-lg). v39 (2 dic 2026): la
+   cabecera de 64 px (.radar-ico-xl) se retira — el título lleva .pub-dot. ---- */
 .radar-ico{display:inline-flex;vertical-align:-3px;flex:none;color:#0284c7}
 .radar-ico svg{display:block;width:15px;height:15px}
 .radar-ico-lg svg{width:30px;height:30px}
-.radar-ico-xl svg{width:64px;height:64px}
-.radar-ico-h1 svg{width:28px;height:28px}
-.radar-ico-h1{vertical-align:-5px}
-.radar-ico-xl{border-radius:50%;background:radial-gradient(circle,rgba(2,132,199,.10),transparent 70%)}
-.radar-ico-xl.is-up{filter:drop-shadow(0 0 6px rgba(2,132,199,.28))}
 .radar-ico .radar-ico-sweep{transform-box:view-box;transform-origin:center}
 .radar-ico.is-up .radar-ico-sweep{animation:radarIcoSpin 4s linear infinite}
 .radar-ico.is-idle{color:#15803d}
@@ -758,12 +766,10 @@ html[data-theme="dark"] .formula-box .f-ex .f-views{color:#cbd5e1}
 @media (prefers-reduced-motion:reduce){.radar-ico .radar-ico-sweep,.radar-ico.is-up .radar-ico-sweep,.radar-ico.is-up,.radar-ico.is-idle{animation:none}}
 html[data-theme="dark"] .radar-ico{color:#38bdf8}
 html[data-theme="dark"] .radar-ico.is-idle{color:#4ade80}
-html[data-theme="dark"] .radar-ico-xl{background:radial-gradient(circle,rgba(56,189,248,.12),transparent 70%)}
-html[data-theme="dark"] .radar-ico-xl.is-up{filter:drop-shadow(0 0 6px rgba(56,189,248,.30))}
-@media(max-width:640px){.radar-ico-xl svg{width:52px;height:52px}.radar-card .radar-head h2{font-size:24px}}
+@media(max-width:640px){.radar-card .radar-head h2{font-size:24px}}
 html[data-theme="dark"] .pagenav a.on .radar-ico{color:#0284c7}
 html[data-theme="dark"] .pagenav a.on .radar-ico.is-idle{color:#15803d}
-.radar-sec{border-top:1px solid #eef2f6;margin-top:12px;padding-top:10px}
+.radar-sec{border-top:1px solid #eef2f6;margin-top:20px;padding-top:16px}
 .radar-sec h3{margin:0 0 8px}
 /* ---- Videos subidos hoy v34 (29 nov 2026, 17:54): sección COLAPSABLE —
    cerrada por defecto con el conteo visible ("Videos subidos hoy (8) —
@@ -805,17 +811,6 @@ html[data-theme="dark"] .radar-sec-hint,html[data-theme="dark"] .radar-sec-chev{
 .radar-net.up{background:#f0f9ff;color:#075985;animation:radarBlink 1.2s ease-in-out infinite}
 .radar-net.pend{background:#eef2f6;color:#3d4a5c}
 /* ---- En el aire: barra de progreso (actividad, no % falso) + pasos por red (v27) ---- */
-/* ---- Recorrido v37 (29 nov 2026): al principio de la barra, el viaje de
-   la automatización — el robot 🤖 y luego la computadora 💻, unidos por una
-   línea punteada que desemboca en la pista con los logos de las redes.
-   Barra en 0% (sin networks): SIN progreso inventado — la maquinita queda
-   en el arranque con un pulso suave y el % real es 0%. La banda que viajaba
-   de un lado a otro (v35) se quita en v37. ---- */
-.radar-journey{display:flex;align-items:center;gap:6px;margin:2px 0 8px}
-.rj-node{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;background:color-mix(in srgb,#0284c7 12%,#fff);border:1px solid color-mix(in srgb,#0284c7 40%,#fff);box-shadow:0 0 10px rgba(2,132,199,.25)}
-.rj-line{flex:none;width:22px;border-top:2px dotted #7dd3fc}
-.rj-line-flex{flex:1}
-.radar-pct.is-zero .radar-machine{animation:radarMachineBob 1.4s ease-in-out infinite,radarZeroPulse 1.8s ease-in-out infinite}
 /* ---- Estado de descanso v37 (29 nov 2026, bloque 5): cuando no hay video
    en curso, la tarjeta "Automatizando" muestra al robot DORMIDO (ojos
    cerrados, "Zzz", balanceo lento) y el título "En descanso". Paleta fría. ---- */
@@ -827,12 +822,9 @@ html[data-theme="dark"] .radar-rest-sub{color:#94a3b8}
 @keyframes radarSleepBob{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
 .radar-zzz{animation:radarZzzFloat 2.8s ease-in-out infinite}
 @keyframes radarZzzFloat{0%,100%{transform:translateY(0);opacity:.8}50%{transform:translateY(-3px);opacity:1}}
-@keyframes radarZeroPulse{0%,100%{filter:drop-shadow(0 2px 5px rgba(2,132,199,.35))}50%{filter:drop-shadow(0 2px 10px rgba(2,132,199,.75))}}
-html[data-theme="dark"] .rj-node{background:color-mix(in srgb,#38bdf8 16%,#1e293b);border-color:color-mix(in srgb,#38bdf8 55%,#1e293b);box-shadow:0 0 10px rgba(56,189,248,.3)}
-html[data-theme="dark"] .rj-line{border-top-color:#0ea5e9}
 .radar-elapsed{font-size:13px;color:#3d4a5c;font-variant-numeric:tabular-nums}
-.radar-steps{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-.radar-step{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;border:1px solid #e2e8f0;border-radius:10px;padding:8px 12px;background:#fff}
+.radar-steps{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.radar-step{display:flex;align-items:center;gap:12px;font-size:13.5px;font-weight:700;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;background:#fff}
 .radar-step .r-step-ico{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px}
 .radar-step.done{border-color:#bbf7d0;background:#f0fdf4;color:#166534}
 .radar-step.done .r-step-ico{background:#16a34a;color:#fff}
@@ -842,6 +834,18 @@ html[data-theme="dark"] .rj-line{border-top-color:#0ea5e9}
 .radar-step.pend .r-step-ico{background:#e2e8f0;color:#64748b}
 .radar-step .r-step-lbl{margin-left:auto;font-weight:700;font-size:12.5px;white-space:nowrap;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
 .radar-step .r-step-note{font-weight:600;font-size:12px;color:#64748b}
+/* ---- Fila por red v39: nombre + mensajito que cambia + barrita propia ---- */
+.r-step-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.r-step-name{font-size:14px;font-weight:800;line-height:1.3}
+.r-step-msg{font-size:12.5px;font-weight:600;color:#64748b;line-height:1.35}
+.r-step-bar{position:relative;height:4px;border-radius:2px;background:#e9eef3;overflow:hidden}
+.r-step-fill{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:2px}
+.radar-step.done .r-step-fill{width:100%;background:#16a34a}
+.radar-step.up .r-step-fill{left:-40%;width:40%;background:var(--nc,#0ea5e9);animation:rStepSlide 1.4s ease-in-out infinite}
+@keyframes rStepSlide{from{left:-40%}to{left:100%}}
+html[data-theme="dark"] .r-step-bar{background:#334155}
+html[data-theme="dark"] .r-step-msg{color:#94a3b8}
+html[data-theme="dark"] .radar-step.done .r-step-fill{background:#4ade80}
 /* ---- En el aire v30 (29 nov 2026): logos de red con animación de subida ---- */
 .radar-step .r-step-num{flex:none;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;font-weight:800;color:#94a3b8;width:18px;text-align:right}
 .r-logo-wrap{position:relative;flex:none;width:38px;height:38px;display:flex;align-items:center;justify-content:center}
@@ -859,37 +863,26 @@ html[data-theme="dark"] .rj-line{border-top-color:#0ea5e9}
 .radar-step.up .r-ring .r-ring-fg{stroke-dasharray:26 78}
 .radar-step.pend .r-logo{background:#e2e8f0;color:#94a3b8;box-shadow:none}
 .r-done-badge{position:absolute;right:-2px;bottom:-2px;width:16px;height:16px;border-radius:50%;background:#16a34a;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(15,23,42,.3);z-index:1}
-.radar-track-mark{position:absolute;top:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid #cbd5e1;color:#94a3b8;box-shadow:0 1px 3px rgba(15,23,42,.2);z-index:1}
-.radar-track-mark svg{width:12px;height:12px;display:block}
-.radar-track-mark.done{background:var(--nc);border-color:var(--nc);color:#fff;box-shadow:0 0 0 2px rgba(22,163,74,.5),0 0 10px var(--nc)}
-.radar-track-mark.up{border-color:var(--nc);color:var(--nc);animation:radarBlink 1.2s ease-in-out infinite}
-html[data-theme="dark"] .radar-track-mark.up{border-color:color-mix(in srgb, var(--nc) 55%, #fff);color:color-mix(in srgb, var(--nc) 55%, #fff)}
 html[data-theme="dark"] .radar-step.up .r-ring-fg{stroke:color-mix(in srgb, var(--nc) 55%, #fff)}
-.radar-machine{z-index:2}
 /* ---- En el aire v28 (29 nov 2026): portada AL LADO + % con avión ---- */
-.radar-air{display:flex;gap:18px;align-items:flex-start}
+.radar-air{display:flex;gap:24px;align-items:flex-start}
 .radar-cover{flex:none;width:200px;aspect-ratio:9/16;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid rgba(148,163,184,.45);box-shadow:0 8px 24px rgba(15,23,42,.28),0 0 28px rgba(2,132,199,.18);background:#0f172a}
 .radar-cover-fb{flex:none;width:200px;aspect-ratio:9/16;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(160deg,var(--c,#64748b),#0f172a 78%);border:1px solid rgba(148,163,184,.45);box-shadow:0 8px 24px rgba(15,23,42,.28),0 0 28px rgba(2,132,199,.14)}
 .radar-air-body{flex:1;min-width:0}
 .radar-air-chan{font-weight:800;font-size:15px}
 .radar-air-vid{font-weight:700;font-size:17px;line-height:1.35;margin:4px 0 6px;overflow-wrap:break-word}
-.radar-pct{margin:12px 0 4px}
-/* ---- Automatizando v34 (29 nov 2026, 17:54): barra ELEGANTE — pista de
-   cristal, degradado frío cian→azul→violeta (v37) con brillo que corre
-   y destello superior; la maquinita (antes el avión ✈️) sube con el % y sus
-   tres puntitos parpadean en secuencia indicando que se suben cosas. ---- */
-.radar-pct-track{position:relative;height:14px;border-radius:8px;background:linear-gradient(180deg,#ffffff,#e8eef4);border:1px solid #dbe3ec;box-shadow:inset 0 1px 3px rgba(15,23,42,.12)}
-.radar-pct-fill{position:relative;height:100%;border-radius:7px;background:linear-gradient(90deg,#06b6d4,#0ea5e9,#2563eb,#7c3aed,#2563eb,#0ea5e9,#06b6d4);background-size:300% 100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(0,0,0,.18),0 0 16px rgba(14,165,233,.55);animation:radarFillFlow 2.6s linear infinite,radarFillGlow 1.8s ease-in-out infinite}
-.radar-pct-fill::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 45%);pointer-events:none}
-@keyframes radarFillFlow{from{background-position:0% 0}to{background-position:-300% 0}}
-@keyframes radarFillGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.3)}}
-.radar-machine{position:absolute;top:50%;transform:translate(-50%,-50%);width:27px;height:28px;pointer-events:none;filter:drop-shadow(0 2px 5px rgba(2,132,199,.5));animation:radarMachineBob 1.4s ease-in-out infinite}
-.radar-machine svg{display:block;width:27px;height:28px}
-@keyframes radarMachineBob{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 4px))}}
-.radar-machine .r-mach-dot{animation:radarMachDots .9s ease-in-out infinite}
-@keyframes radarMachDots{0%,100%{opacity:.25}50%{opacity:1}}
-.radar-pct-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:7px;font-size:13px;font-weight:700}
-.radar-pct-num{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;font-weight:800}
+/* ---- Banda transportadora v39 (2 dic 2026): el robotcito trabaja sobre su
+   banda llevando los logos de las redes. Animada con GSAP (CDN) — suave y
+   elegante; sin GSAP (o con movimiento reducido) queda estática, sin romperse. ---- */
+.radar-belt{margin:18px 0 6px;text-align:center}
+.radar-belt-bot{display:inline-block;width:40px;height:42px;filter:drop-shadow(0 3px 6px rgba(2,132,199,.4))}
+.radar-belt-bot svg{display:block;width:40px;height:42px}
+.radar-belt-track{margin-top:8px;height:36px;border-radius:999px;background:repeating-linear-gradient(90deg,#e2e8f0 0 14px,#f1f5f9 14px 28px);border:1px solid #e2e8f0;overflow:hidden}
+.radar-belt-items{display:flex;width:max-content;height:100%;align-items:center;will-change:transform}
+.radar-belt-set{display:flex;gap:20px;align-items:center;padding-right:20px}
+.radar-belt-chip{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--nc,#64748b);box-shadow:0 1px 4px rgba(15,23,42,.25)}
+.radar-belt-chip svg{width:15px;height:15px;display:block}
+html[data-theme="dark"] .radar-belt-track{background:repeating-linear-gradient(90deg,#334155 0 14px,#1e293b 14px 28px);border-color:#475569}
 .radar-mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
 .radar-elapsed{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
 .radar-thumb{flex:none;width:64px;aspect-ratio:9/16;object-fit:cover;object-position:top center;border-radius:8px;border:1px solid rgba(148,163,184,.4);background:#0f172a;box-shadow:0 2px 8px rgba(15,23,42,.28);animation:radarThumbIn .45s ease both;animation-delay:var(--rd,0ms)}
@@ -935,10 +928,8 @@ html[data-theme="dark"] .radar-step.up .r-ring-fg{stroke:color-mix(in srgb, var(
 .r-chip-now{flex:none;font-size:12.5px;font-weight:800;color:#92400e;background:#fef3c7;border-radius:12px;padding:3px 9px;white-space:nowrap}
 html[data-theme="dark"] .r-chip-now{background:#451a03;color:#fde68a}
 @media(max-width:640px){.radar-chips{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.radar-net.up,#radar-landed.replay .radar-row,.radar-step.up .r-step-ico,.radar-step.up .r-ring,.radar-step.up .r-logo,.radar-track-mark.up,.radar-pct-fill,.radar-machine,.radar-machine .r-mach-dot,.radar-chip,.radar-thumb,.radar-thumb-fb,.radar-sleep-bob,.radar-zzz{animation:none}.radar-collapse,.radar-sec-chev{transition:none}}
-html[data-theme="dark"] .radar-card{border-top-color:#38bdf8;background:rgba(30,41,59,.72);border-color:rgba(51,65,85,.8);box-shadow:0 12px 36px rgba(0,0,0,.55),0 0 28px rgba(56,189,248,.14)}
-html[data-theme="dark"] .radar-pct-track{background:linear-gradient(180deg,#334155,#1e293b);border-color:#475569;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
-html[data-theme="dark"] .radar-pct-fill{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 3px rgba(0,0,0,.25),0 0 16px rgba(56,189,248,.5)}
+@media (prefers-reduced-motion:reduce){.radar-net.up,#radar-landed.replay .radar-row,.radar-step.up .r-step-ico,.radar-step.up .r-ring,.radar-step.up .r-logo,.radar-step.up .r-step-fill,.pub-dot,.radar-chip,.radar-thumb,.radar-thumb-fb,.radar-sleep-bob,.radar-zzz{animation:none}.radar-collapse,.radar-sec-chev,.radar-hairline{transition:none}}
+html[data-theme="dark"] .radar-card{background:rgba(30,41,59,.72);border-color:rgba(51,65,85,.8);box-shadow:0 12px 36px rgba(0,0,0,.55),0 0 28px rgba(56,189,248,.14)}
 html[data-theme="dark"] .radar-sub,html[data-theme="dark"] .radar-empty{color:#cbd5e1}
 html[data-theme="dark"] .radar-sec{border-color:#334155}
 html[data-theme="dark"] .radar-row{background:#0f172a;border-color:#334155}
@@ -956,7 +947,6 @@ html[data-theme="dark"] .radar-step.pend{background:#0f172a;color:#cbd5e1}
 html[data-theme="dark"] .radar-step .r-step-note{color:#94a3b8}
 html[data-theme="dark"] .radar-step.pend .r-logo{background:#334155;color:#94a3b8}
 html[data-theme="dark"] .r-ring .r-ring-bg{stroke:#334155}
-html[data-theme="dark"] .radar-track-mark{background:#1e293b;border-color:#475569;color:#94a3b8}
 html[data-theme="dark"] .r-done-badge{border-color:#1e293b}
 html[data-theme="dark"] .radar-links a{background:color-mix(in srgb,var(--nc,#64748b) 14%,#1e293b);border-color:color-mix(in srgb,var(--nc,#64748b) 55%,#475569);color:color-mix(in srgb,var(--nc,#64748b) 72%,#fff)}
 /* v38: píldora de Threads en oscuro — con --nc:#000 la regla genérica da
@@ -1214,8 +1204,8 @@ var LIVE_URL='https://drive.sirioglobal.com/live?lite=1';
    (THEME_INIT pone data-lang/lang antes del primer pintado). Los textos
    estáticos llevan data-i18n; los dinámicos usan siteT(k, {vars}).
    RADAR_JS (envivo.html) usa siteT para sus cadenas. ---- */
-var SITE_I18N={es:{nav_home:'🏠 Portada',nav_stats:'📊 Estadísticas',nav_analysis:'🎯 Análisis',nav_monet:'💰 Monetización',nav_live:'En vivo',nav_live_now:'subiendo ahora',theme_dark:'Oscuro',theme_light:'Claro',live_title:'En vivo',live_subtitle:'Qué se está automatizando ahorita, qué videos se subieron hoy y qué falta en cola — solo hoy, hora de Ciudad de México.',live_footer:'El radar se actualiza al instante cuando algo cambia; si el aviso tarda, se revisa solo cada minuto. El registro permanente queda en el historial de Estadísticas y en el resumen diario.',live_note:'Solo hoy (hora de Ciudad de México). Al cambiar el día, el radar arranca de cero; el registro permanente queda en el historial de esta página y en el resumen diario.',live_go:'Ver en vivo →',live_bigcard_static:'Qué se está automatizando ahorita, qué videos se subieron hoy y cuántos faltan por canal. El radar en vivo.',radar_title:'Radar en vivo',sec_automating:'🤖 Automatizando',sec_resting:'😴 En descanso',sec_uploaded:'✅ Videos subidos hoy',sec_waiting:'🕐 En espera',hint_show:'ver',hint_hide:'ocultar',updated_today:'Actualizado {t} · solo hoy',today_only:'Solo hoy',connecting:'Radar conectando…',no_activity:'Sin actividad todavía hoy',offline_retry:'Sin conexión — mostrando lo último · reintentando…',elapsed_lt1:'empezó hace menos de 1 min',elapsed_min:'empezó hace {n} min',elapsed_h:'empezó hace {h} h',elapsed_hm:'empezó hace {h} h {m} min',elapsed_since:'· desde {t}',cover_alt:'Portada de {t}',no_cover:'Sin portada',automating:'Automatizando…',step_of:'Paso {x} de {n}',progress_aria:'Publicación en curso',pct_aria:'Publicación: {n} por ciento',net_done:'Listo',net_up:'Subiendo ahora',net_pend:'Pendiente',crosspost_ig:'(crosspost de Facebook)',nothing_automating:'Nada automatizando ahora mismo.',nothing_uploaded:'Nada subido todavía hoy.',queue_empty:'Cola vacía por hoy.',no_next:'Sin próximo video',more:'+{n} más',bigcard_inqueue:'{q} en cola',bigcard_idle:'Nada automatizando ahora mismo · {landed} videos subidos hoy · {q} en cola'},
-en:{nav_home:'🏠 Home',nav_stats:'📊 Statistics',nav_analysis:'🎯 Analysis',nav_monet:'💰 Monetization',nav_live:'Live',nav_live_now:'uploading now',theme_dark:'Dark',theme_light:'Light',live_title:'Live',live_subtitle:'What is automating right now, which videos uploaded today and what is left in queue — today only, Mexico City time.',live_footer:'The radar updates instantly when something changes; if a push is late, it checks on its own every minute. The permanent record stays in the Statistics history and in the daily summary.',live_note:'Today only (Mexico City time). When the day changes, the radar starts from zero; the permanent record stays in this page’s history and in the daily summary.',live_go:'Watch live →',live_bigcard_static:'What is automating right now, which videos uploaded today and how many are left per channel. The live radar.',radar_title:'Live radar',sec_automating:'🤖 Automating',sec_resting:'😴 Resting',sec_uploaded:'✅ Videos uploaded today',sec_waiting:'🕐 Waiting',hint_show:'show',hint_hide:'hide',updated_today:'Updated {t} · today only',today_only:'Today only',connecting:'Connecting radar…',no_activity:'No activity yet today',offline_retry:'Offline — showing the latest · retrying…',elapsed_lt1:'started less than 1 min ago',elapsed_min:'started {n} min ago',elapsed_h:'started {h} h ago',elapsed_hm:'started {h} h {m} min ago',elapsed_since:'· since {t}',cover_alt:'Cover of {t}',no_cover:'No cover',automating:'Automating…',step_of:'Step {x} of {n}',progress_aria:'Upload in progress',pct_aria:'Upload: {n} percent',net_done:'Done',net_up:'Uploading now',net_pend:'Pending',crosspost_ig:'(Facebook crosspost)',nothing_automating:'Nothing automating right now.',nothing_uploaded:'Nothing uploaded yet today.',queue_empty:'Queue empty for today.',no_next:'No next video',more:'+{n} more',bigcard_inqueue:'{q} in queue',bigcard_idle:'Nothing automating right now · {landed} videos uploaded today · {q} in queue'}};
+var SITE_I18N={es:{nav_home:'🏠 Portada',nav_stats:'📊 Estadísticas',nav_analysis:'🎯 Análisis',nav_monet:'💰 Monetización',nav_live:'En vivo',nav_live_now:'subiendo ahora',theme_dark:'Oscuro',theme_light:'Claro',live_title:'Publicando ahora',live_subtitle:'Qué se está publicando ahorita, qué videos se subieron hoy y qué falta en cola — solo hoy, hora de Ciudad de México.',live_footer:'La página se actualiza al instante cuando algo cambia; si el aviso tarda, se revisa solo cada minuto. El registro permanente queda en el historial de Estadísticas y en el resumen diario.',live_note:'Solo hoy (hora de Ciudad de México). Al cambiar el día, la página arranca de cero; el registro permanente queda en el historial de esta página y en el resumen diario.',live_go:'Ver en vivo →',live_bigcard_static:'Qué se está publicando ahorita, qué videos se subieron hoy y cuántos faltan por canal.',radar_title:'Publicando ahora',sec_automating:'🤖 Automatizando',sec_resting:'😴 En descanso',sec_uploaded:'✅ Videos subidos hoy',sec_waiting:'🕐 En espera',hint_show:'ver',hint_hide:'ocultar',updated_today:'Actualizado {t} · solo hoy',today_only:'Solo hoy',connecting:'Conectando…',no_activity:'Sin actividad todavía hoy',offline_retry:'Sin conexión — mostrando lo último · reintentando…',elapsed_lt1:'empezó hace menos de 1 min',elapsed_min:'empezó hace {n} min',elapsed_h:'empezó hace {h} h',elapsed_hm:'empezó hace {h} h {m} min',elapsed_since:'· desde {t}',cover_alt:'Portada de {t}',no_cover:'Sin portada',automating:'Automatizando…',step_of:'Paso {x} de {n}',progress_aria:'Publicación en curso',pct_aria:'Publicación: {n} por ciento',net_done:'Listo',net_up:'Subiendo ahora',net_pend:'Pendiente',crosspost_ig:'(crosspost de Facebook)',net_msg_upload:'Subiendo video…',net_msg_crosspost:'Haciendo crosspost a Instagram…',net_msg_threads:'Publicando en Threads…',net_msg_done:'Publicado ✓',net_msg_pend:'En espera',nothing_automating:'Nada automatizando ahora mismo.',nothing_uploaded:'Nada subido todavía hoy.',queue_empty:'Cola vacía por hoy.',no_next:'Sin próximo video',more:'+{n} más',bigcard_inqueue:'{q} en cola',bigcard_idle:'Nada automatizando ahora mismo · {landed} videos subidos hoy · {q} en cola'},
+en:{nav_home:'🏠 Home',nav_stats:'📊 Statistics',nav_analysis:'🎯 Analysis',nav_monet:'💰 Monetization',nav_live:'Live',nav_live_now:'uploading now',theme_dark:'Dark',theme_light:'Light',live_title:'Publishing now',live_subtitle:'What is publishing right now, which videos uploaded today and what is left in queue — today only, Mexico City time.',live_footer:'This page updates instantly when something changes; if a push is late, it checks on its own every minute. The permanent record stays in the Statistics history and in the daily summary.',live_note:'Today only (Mexico City time). When the day changes, the page starts from zero; the permanent record stays in this page’s history and in the daily summary.',live_go:'Watch live →',live_bigcard_static:'What is publishing right now, which videos uploaded today and how many are left per channel.',radar_title:'Publishing now',sec_automating:'🤖 Automating',sec_resting:'😴 Resting',sec_uploaded:'✅ Videos uploaded today',sec_waiting:'🕐 Waiting',hint_show:'show',hint_hide:'hide',updated_today:'Updated {t} · today only',today_only:'Today only',connecting:'Connecting…',no_activity:'No activity yet today',offline_retry:'Offline — showing the latest · retrying…',elapsed_lt1:'started less than 1 min ago',elapsed_min:'started {n} min ago',elapsed_h:'started {h} h ago',elapsed_hm:'started {h} h {m} min ago',elapsed_since:'· since {t}',cover_alt:'Cover of {t}',no_cover:'No cover',automating:'Automating…',step_of:'Step {x} of {n}',progress_aria:'Upload in progress',pct_aria:'Upload: {n} percent',net_done:'Done',net_up:'Uploading now',net_pend:'Pending',crosspost_ig:'(Facebook crosspost)',net_msg_upload:'Uploading video…',net_msg_crosspost:'Crossposting to Instagram…',net_msg_threads:'Posting to Threads…',net_msg_done:'Published ✓',net_msg_pend:'Waiting',nothing_automating:'Nothing automating right now.',nothing_uploaded:'Nothing uploaded yet today.',queue_empty:'Queue empty for today.',no_next:'No next video',more:'+{n} more',bigcard_inqueue:'{q} in queue',bigcard_idle:'Nothing automating right now · {landed} videos uploaded today · {q} in queue'}};
 function siteLang(){try{return localStorage.getItem('siteLang')||'es';}catch(e){return 'es';}}
 function siteT(k,rep){var L=siteLang();var d=SITE_I18N[L]||SITE_I18N.es;var v=(d&&d[k]!=null)?d[k]:((SITE_I18N.es[k]!=null)?SITE_I18N.es[k]:k);if(rep){Object.keys(rep).forEach(function(r){v=String(v).split('{'+r+'}').join(rep[r]);});}return v;}
 function siteApplyLang(){document.querySelectorAll('[data-i18n]').forEach(function(el){if(el.id==='live-bigcard'&&LIVE_LAST_DATA)return;el.textContent=siteT(el.getAttribute('data-i18n'));});if(typeof syncThemeBtn==='function')syncThemeBtn();}
