@@ -829,7 +829,7 @@ html[data-theme="dark"] .radar-sec-hint,html[data-theme="dark"] .radar-sec-chev{
 .radar-landed-row .radar-thumb,.radar-landed-row .radar-thumb-fb{width:80px}
 /* v45: la pastilla "Siguiente"/"Subiendo ahora" de la tarjeta de la cola
    va en la esquina superior derecha de la fila (hija flex directa). */
-.radar-queue-row .r-chip-next,.radar-queue-row .r-chip-now{margin-top:2px}
+.radar-queue-row .r-chip-next,.radar-queue-row .r-chip-now,.radar-queue-row .r-chip-ready,.radar-queue-row .r-chip-dec{margin-top:2px}
 .radar-landed-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .radar-landed-body .r-vid{display:block;font-size:15.5px;font-weight:800;line-height:1.35}
 .radar-landed-body .r-meta{font-size:12.5px;color:#64748b}
@@ -925,6 +925,24 @@ html[data-theme="dark"] .radar-step.done .r-step-fill{background:#4ade80}
 html[data-theme="dark"] .radar-step.up .r-ring-fg{stroke:color-mix(in srgb, var(--nc) 55%, #fff)}
 /* ---- En el aire v28 (29 nov 2026): portada AL LADO + % con avión ---- */
 .radar-air{display:flex;gap:24px;align-items:flex-start}
+/* Pulso de subida v53 (8 dic 2026, pedido 18:13: "el video pulsándose"):
+   la portada del video en curso respira con dos anillos sonar del color
+   del canal + un halo que se ensancha y se encoge + pastilla "Subiendo
+   ahora" con puntito vivo. CSS puro, sin librería: el patrón estándar
+   (dos pseudo-elementos escalonados medio periodo, keyframes con
+   transform scale + opacity, que el navegador compone en GPU) — sin
+   GSAP, sin build, sin tocar el modelo de datos. Con movimiento reducido
+   se apaga (regla al final del CSS). */
+.radar-cover-wrap{position:relative;flex:none;width:200px;animation:radarCoverBreathe 2.4s ease-in-out infinite}
+.radar-cover-wrap .radar-cover,.radar-cover-wrap .radar-cover-fb{width:100%}
+.radar-cover-wrap .radar-cover{display:block}
+.radar-cover-wrap::before,.radar-cover-wrap::after{content:"";position:absolute;inset:-7px;border:2px solid var(--c,#0284c7);border-radius:16px;pointer-events:none;animation:radarCoverPulse 2.4s ease-out infinite}
+.radar-cover-wrap::after{animation-delay:1.2s}
+@keyframes radarCoverPulse{0%{transform:scale(.985);opacity:.6}70%{opacity:.15}100%{transform:scale(1.09);opacity:0}}
+@keyframes radarCoverBreathe{0%,100%{box-shadow:0 8px 24px rgba(15,23,42,.28),0 0 22px rgba(2,132,199,.14);border-radius:12px}50%{box-shadow:0 8px 24px rgba(15,23,42,.28),0 0 38px rgba(2,132,199,.38);border-radius:12px}}
+.radar-cover-live{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;gap:6px;background:var(--c,#0284c7);color:#fff;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}
+.radar-cover-dot{width:7px;height:7px;border-radius:50%;background:#fff;animation:radarDotPulse 1.4s ease-in-out infinite}
+@keyframes radarDotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
 .radar-cover{flex:none;width:200px;aspect-ratio:9/16;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid rgba(148,163,184,.45);box-shadow:0 8px 24px rgba(15,23,42,.28),0 0 28px rgba(2,132,199,.18);background:#0f172a}
 .radar-cover-fb{flex:none;width:200px;aspect-ratio:9/16;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(160deg,var(--c,#64748b),#0f172a 78%);border:1px solid rgba(148,163,184,.45);box-shadow:0 8px 24px rgba(15,23,42,.28),0 0 28px rgba(2,132,199,.14)}
 .radar-air-body{flex:1;min-width:0}
@@ -953,7 +971,7 @@ html[data-theme="dark"] .radar-belt-chip{box-shadow:0 2px 6px rgba(0,0,0,.45),0 
 .radar-thumb{flex:none;width:64px;aspect-ratio:9/16;object-fit:cover;object-position:top center;border-radius:8px;border:1px solid rgba(148,163,184,.4);background:#0f172a;box-shadow:0 2px 8px rgba(15,23,42,.28);animation:radarThumbIn .45s ease both;animation-delay:var(--rd,0ms)}
 .radar-thumb-fb{flex:none;width:64px;aspect-ratio:9/16;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(160deg,var(--c,#64748b),#0f172a 80%);border:1px solid rgba(148,163,184,.4);box-shadow:0 2px 8px rgba(15,23,42,.28);animation:radarThumbIn .45s ease both;animation-delay:var(--rd,0ms)}
 @keyframes radarThumbIn{from{transform:scale(.82);opacity:.3}to{transform:scale(1);opacity:1}}
-@media(max-width:640px){.radar-air{flex-direction:column}.radar-cover,.radar-cover-fb{width:160px}}
+@media(max-width:640px){.radar-air{flex-direction:column}.radar-cover-wrap{width:160px}}
 .radar-links{display:flex;flex-wrap:wrap;gap:6px}
 .radar-links a{display:inline-flex;align-items:center;gap:5px}
 .radar-links a svg{width:14px;height:14px;flex:none}
@@ -990,7 +1008,7 @@ html[data-theme="dark"] .radar-belt-chip{box-shadow:0 2px 6px rgba(0,0,0,.45),0 
 .r-chip-now{flex:none;font-size:12.5px;font-weight:800;color:#92400e;background:#fef3c7;border-radius:12px;padding:3px 9px;white-space:nowrap}
 html[data-theme="dark"] .r-chip-now{background:#451a03;color:#fde68a}
 @media(max-width:640px){.radar-chips{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.radar-net.up,#radar-landed.replay .radar-row,.radar-step.up .r-step-ico,.radar-step.up .r-ring,.radar-step.up .r-logo,.radar-step.up .r-step-fill,.pub-dot,.radar-chip,.radar-thumb,.radar-thumb-fb{animation:none}.radar-collapse,.radar-sec-chev,.radar-hairline{transition:none}}
+@media (prefers-reduced-motion:reduce){.radar-net.up,#radar-landed.replay .radar-row,.radar-step.up .r-step-ico,.radar-step.up .r-ring,.radar-step.up .r-logo,.radar-step.up .r-step-fill,.pub-dot,.radar-chip,.radar-thumb,.radar-thumb-fb,.radar-cover-wrap,.radar-cover-wrap::before,.radar-cover-wrap::after,.radar-cover-dot{animation:none}.radar-collapse,.radar-sec-chev,.radar-hairline{transition:none}}
 html[data-theme="dark"] .radar-card{background:rgba(30,41,59,.72);border-color:rgba(51,65,85,.8);box-shadow:0 12px 36px rgba(0,0,0,.55),0 0 28px rgba(56,189,248,.14)}
 html[data-theme="dark"] .radar-sub,html[data-theme="dark"] .radar-empty{color:#cbd5e1}
 html[data-theme="dark"] .radar-sec{border-color:#334155}
@@ -1014,8 +1032,14 @@ html[data-theme="dark"] .radar-links a{background:color-mix(in srgb,var(--nc,#64
 /* v47 (3 dic 2026): la regla v38 queda retirada — los botones de red ya no
    son monocromo: cada uno lleva el color de su aplicación (reglas
    .radar-links.radar-links-icons del bloque v47 al final del CSS, más
-   específicas que esta). En oscuro Threads es fondo blanco con logo negro. */
-html[data-theme="dark"] .radar-links.radar-links-icons a[data-net="threads"]{background:#fff;border-color:#fff;color:#000}
+   específicas que esta).
+   v53 (8 dic 2026, pedido 18:13): en oscuro las pastillas mantienen
+   EXACTAMENTE los colores de marca de claro — la regla vieja de Threads
+   (fondo blanco, logo negro) queda retirada; el fondo negro de Threads
+   lleva solo un anillo claro para que se lea sobre la tarjeta oscura
+   (regla al final del bloque v47). También se re-afirma color:#fff
+   porque la regla genérica oscura de arriba (color-mix) le ganaba en
+   especificidad al texto de las pastillas. */
 /* ---- Publicando ahora v40 (2 dic 2026): tipografía unificada + resumen +
    responsivo (CSS puro con media queries, sin librería: la página ya tiene
    su propio sistema de diseño en este CSS — GSAP solo para animación — y
@@ -1042,6 +1066,13 @@ html[data-theme="dark"] .radar-queue-rest{color:#94a3b8}
 /* Pastilla "Siguiente" en el chip del próximo video en cola. */
 .r-chip-next{flex:none;font-size:12.5px;font-weight:800;color:#166534;background:#dcfce7;border-radius:12px;padding:3px 9px;white-space:nowrap}
 html[data-theme="dark"] .r-chip-next{background:#14532d;color:#bbf7d0}
+/* Pastillas de estado de "Videos por subir" v53: Listo (azul) y
+   Esperando tu decisión (ámbar, mismo tono que el conteo de la fichita
+   bloqueada y que .r-chip-now). */
+.r-chip-ready{flex:none;font-size:12.5px;font-weight:800;color:#075985;background:#e0f2fe;border-radius:12px;padding:3px 9px;white-space:nowrap}
+html[data-theme="dark"] .r-chip-ready{background:#0c4a6e;color:#bae6fd}
+.r-chip-dec{flex:none;font-size:12.5px;font-weight:800;color:#92400e;background:#fef3c7;border-radius:12px;padding:3px 9px;white-space:nowrap}
+html[data-theme="dark"] .r-chip-dec{background:#451a03;color:#fde68a}
 /* Ancho: escritorio >1024px, columna de 1280px (antes 1060px, quedaba la
    mitad vacía en pantallas anchas). Solo envivo; las demás páginas no se tocan. */
 @media(min-width:1025px){body.envivo .wrap{max-width:1280px}}
@@ -1063,8 +1094,8 @@ html[data-theme="dark"] body.envivo .radar-sec-hint{color:#cbd5e1}
 /* Botones de red con color de marca (v47): sustituyen los iconitos
    monocromo grises de v43/v45. Instagram = su degradado; Facebook azul
    #1877F2; YouTube rojo #FF0000; Threads negro con logo blanco en claro
-   y blanco con logo negro en oscuro. El punto verde sigue marcando
-   "publicado en esa red". */
+   Y en oscuro (v53: antes en oscuro pasaba a blanco con logo negro).
+   El punto verde sigue marcando "publicado en esa red". */
 .radar-links.radar-links-icons a{width:auto;height:auto;border-radius:999px;padding:4px 11px 4px 8px;font-size:12.5px;color:#fff;border:none;background:var(--nc,#64748b);box-shadow:0 1px 4px rgba(15,23,42,.28)}
 .radar-links.radar-links-icons a svg{width:14px;height:14px}
 .radar-links.radar-links-icons a .r-link-name{white-space:nowrap}
@@ -1081,7 +1112,17 @@ html[data-theme="dark"] .radar-links.radar-links-icons a:hover{filter:brightness
 html[data-theme="dark"] .radar-links.radar-links-icons a[data-net="instagram"]:hover{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff}
 html[data-theme="dark"] .radar-links.radar-links-icons a[data-net="facebook"]:hover{background:#1877F2;color:#fff}
 html[data-theme="dark"] .radar-links.radar-links-icons a[data-net="youtube"]:hover{background:#FF0000;color:#fff}
-html[data-theme="dark"] .radar-links.radar-links-icons a[data-net="threads"]:hover{background:#fff;color:#000}
+html[data-theme="dark"] .radar-links.radar-links-icons a[data-net="threads"]:hover{background:#000;color:#fff}
+/* v53: en oscuro, las pastillas re-afirman los colores de marca de claro
+   (fondo + texto blanco) — sin esto, la regla genérica oscura
+   .radar-links a (color-mix, más específica que la base v47) teñía el
+   texto, y Threads se volvía blanco. El negro de Threads lleva solo un
+   anillo claro para que se lea sobre la tarjeta oscura. */
+html[data-theme="dark"] .radar-links.radar-links-icons a{background:var(--nc,#64748b);color:#fff}
+html[data-theme="dark"] .radar-links.radar-links-icons a[data-net="instagram"]{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+html[data-theme="dark"] .radar-links.radar-links-icons a[data-net="facebook"]{background:#1877F2}
+html[data-theme="dark"] .radar-links.radar-links-icons a[data-net="youtube"]{background:#FF0000}
+html[data-theme="dark"] .radar-links.radar-links-icons a[data-net="threads"]{background:#000;box-shadow:0 1px 4px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.28)}
 /* Fichita de canal (v47): cabecera con logo en círculo (foto o inicial con
    el color de marca), nombre y conteo; al picarle se expanden los videos. */
 .wait-chan{border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc;margin:0 0 10px;overflow:hidden}
@@ -1216,12 +1257,13 @@ html[data-theme="dark"] .radar-dec-banner:hover{background:#78350f}
  <div class="card radar-card" style="--c:#0284c7">
   <div class="radar-hairline" id="radar-hairline" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Publicación en curso"></div>
   <div class="radar-hero is-up" id="radar-hero"><span class="radar-bot" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><line x1="24" y1="7" x2="24" y2="12"/><circle cx="24" cy="5.5" r="2" fill="#fff" stroke="none"/><rect x="10" y="13" width="28" height="24" rx="8"/><line x1="10" y1="23" x2="5" y2="23"/><line x1="43" y1="23" x2="38" y2="23"/><circle cx="19" cy="23" r="2.2" fill="#fff" stroke="none"/><circle cx="29" cy="23" r="2.2" fill="#fff" stroke="none"/><path d="M18 30 Q24 34 30 30"/></g></svg></span><div class="radar-hero-body"><div class="radar-hero-title" id="radar-hero-title">Publicando ahora</div><div class="radar-sub" id="radar-updated">Conectando…</div></div><span class="radar-hero-state" id="radar-hero-state">● En vivo</span></div>
-  <div class="radar-jump"><a class="radar-jump-chip" href="#radar-sec-queue"><span data-i18n="sec_ready">Listos para publicar</span> <span id="radar-jump-queue"></span></a><a class="radar-jump-chip" href="#radar-sec-stories"><span data-i18n="sec_stories">Historias y Repost</span> <span id="radar-jump-stories"></span></a><a class="radar-jump-chip" href="#radar-sec-landed"><span data-i18n="sec_uploaded">Videos subidos hoy</span> <span id="radar-jump-landed"></span></a><a class="radar-jump-chip" href="#radar-summary"><span data-i18n="jump_summary">Resumen</span></a></div>
+  <div class="radar-jump"><a class="radar-jump-chip" href="#radar-sec-queue"><span data-i18n="sec_ready">Listos para publicar</span> <span id="radar-jump-queue"></span></a><a class="radar-jump-chip" href="#radar-sec-stories"><span data-i18n="sec_stories">Historias y Repost</span> <span id="radar-jump-stories"></span></a><a class="radar-jump-chip" href="#radar-sec-landed"><span data-i18n="sec_uploaded">Videos subidos hoy</span> <span id="radar-jump-landed"></span></a><a class="radar-jump-chip" href="#radar-sec-pending"><span data-i18n="sec_pending">Videos por subir</span> <span id="radar-jump-pending"></span></a><a class="radar-jump-chip" href="#radar-summary"><span data-i18n="jump_summary">Resumen</span></a></div>
   
   <div class="radar-sec"><h3><span id="radar-current-title" data-i18n="sec_automating">Automatizando</span></h3><div id="radar-current"><p class="radar-empty">Conectando…</p></div></div>
   <div class="radar-sec radar-sec-queue open" id="radar-sec-queue"><button class="radar-sec-toggle" id="radar-queue-toggle" type="button" aria-expanded="true" aria-controls="radar-queue"><span class="radar-sec-title"><span data-i18n="sec_ready">Listos para publicar</span> <span class="radar-sec-count" id="radar-queue-count"></span></span><span class="radar-sec-hint" id="radar-queue-hint">ocultar</span><span class="radar-sec-chev" aria-hidden="true">›</span></button><div class="radar-collapse" id="radar-queue-wrap"><div class="radar-collapse-inner"><div id="radar-queue"><p class="radar-empty">Conectando…</p></div></div></div></div>
   <div class="radar-sec radar-sec-stories open" id="radar-sec-stories"><button class="radar-sec-toggle" id="radar-stories-toggle" type="button" aria-expanded="true" aria-controls="radar-stories"><span class="radar-sec-title"><span data-i18n="sec_stories">Historias y Repost</span> <span class="radar-sec-count" id="radar-stories-count"></span></span><span class="radar-sec-hint" id="radar-stories-hint">ocultar</span><span class="radar-sec-chev" aria-hidden="true">›</span></button><div class="radar-collapse" id="radar-stories-wrap"><div class="radar-collapse-inner"><div id="radar-stories"><p class="radar-empty">Conectando…</p></div></div></div></div>
   <div class="radar-sec radar-sec-landed" id="radar-sec-landed"><button class="radar-sec-toggle" id="radar-landed-toggle" type="button" aria-expanded="false" aria-controls="radar-landed"><span class="radar-sec-title"><span data-i18n="sec_uploaded">Videos subidos hoy</span> <span class="radar-sec-count" id="radar-landed-count"></span></span><span class="radar-sec-hint" id="radar-landed-hint">ver</span><span class="radar-sec-chev" aria-hidden="true">›</span></button><div class="radar-collapse" id="radar-landed-wrap"><div class="radar-collapse-inner"><div id="radar-landed"><p class="radar-empty">Conectando…</p></div></div></div></div>
+  <div class="radar-sec radar-sec-pending" id="radar-sec-pending"><button class="radar-sec-toggle" id="radar-pending-toggle" type="button" aria-expanded="false" aria-controls="radar-pending"><span class="radar-sec-title"><span data-i18n="sec_pending">Videos por subir</span> <span class="radar-sec-count" id="radar-pending-count"></span></span><span class="radar-sec-hint" id="radar-pending-hint">ver</span><span class="radar-sec-chev" aria-hidden="true">›</span></button><div class="radar-collapse" id="radar-pending-wrap"><div class="radar-collapse-inner"><div id="radar-pending"><p class="radar-empty">Conectando…</p></div></div></div></div>
   
   <div class="radar-summary" id="radar-summary" aria-live="polite"></div>
   <p class="note" data-i18n="live_note">Solo hoy (hora de Ciudad de México). Al cambiar el día, la página arranca de cero; el registro permanente queda en el historial de esta página y en el resumen diario.</p>
@@ -1393,7 +1435,9 @@ function radarNetState(nets,net,allUp){if(!nets)return allUp?'up':'pend';var st=
    cover que no sea data URI JPEG válido NUNCA se inserta (fallback al emoji
    del canal sobre degradado, nunca una imagen rota). */
 function radarValidCover(c){return (typeof c==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c))?c:null;}
-function radarCoverHtml(cur){var cov=radarValidCover(cur.cover);var col=RADAR_CH_COLOR[cur.channel]||'#64748b';var em=radarEsc(cur.channelEmoji||RADAR_CH_EMOJI[cur.channel]||'🎬');if(cov)return '<img class="radar-cover" src="'+cov+'" alt="'+radarEsc(radarT('cover_alt',{t:radarClean(radarDisplayTitle(cur.video,cur.channel))}))+'">';return '<div class="radar-cover-fb" style="--c:'+col+'" role="img" aria-label="'+radarEsc(radarT('no_cover'))+'">'+em+'</div>';}
+/* v53: la portada va dentro de .radar-cover-wrap (anillos sonar + halo +
+   pastilla "Subiendo ahora"): es el video pulsándose mientras sube. */
+function radarCoverHtml(cur){var cov=radarValidCover(cur.cover);var col=RADAR_CH_COLOR[cur.channel]||'#64748b';var em=radarEsc(cur.channelEmoji||RADAR_CH_EMOJI[cur.channel]||'🎬');var inner;if(cov)inner='<img class="radar-cover" src="'+cov+'" alt="'+radarEsc(radarT('cover_alt',{t:radarClean(radarDisplayTitle(cur.video,cur.channel))}))+'">';else inner='<div class="radar-cover-fb" style="--c:'+col+'" role="img" aria-label="'+radarEsc(radarT('no_cover'))+'">'+em+'</div>';return '<div class="radar-cover-wrap" style="--c:'+col+'">'+inner+'<span class="radar-cover-live"><span class="radar-cover-dot" aria-hidden="true"></span>'+radarEsc(radarT('net_up'))+'</span></div>';}
 function radarThumbHtml(v){var cov=radarValidCover(v.cover);var col=RADAR_CH_COLOR[v.channel]||'#64748b';var em=radarEsc(v.channelEmoji||RADAR_CH_EMOJI[v.channel]||'🎬');if(cov)return '<img class="radar-thumb" src="'+cov+'" alt="">';return '<div class="radar-thumb-fb" style="--c:'+col+'" aria-hidden="true">'+em+'</div>';}
 /* Chips de cola v33: el thumb del próximo video viene en queue[].thumb
    (live_sync.py, 128 px); sin portada, caja con el emoji del canal. */
@@ -1707,7 +1751,7 @@ function radarSummarySet(d){var el=document.getElementById('radar-summary');if(e
 /* v51: conteos del salto rápido (chips de arriba): Listos / Subidos /
    Historias. Se actualizan en cada render; si la sección no existe en
    el HTML, el chip tampoco (guardas con if). */
-function radarJumpCounts(q,l,s){var a=document.getElementById('radar-jump-queue');if(a)a.textContent=q>0?'('+q+')':'';var b=document.getElementById('radar-jump-landed');if(b)b.textContent=l>0?'('+l+')':'';var c=document.getElementById('radar-jump-stories');if(c)c.textContent=s>0?'('+s+')':'';}
+function radarJumpCounts(q,l,s,p){var a=document.getElementById('radar-jump-queue');if(a)a.textContent=q>0?'('+q+')':'';var b=document.getElementById('radar-jump-landed');if(b)b.textContent=l>0?'('+l+')':'';var c=document.getElementById('radar-jump-stories');if(c)c.textContent=s>0?'('+s+')':'';var d2=document.getElementById('radar-jump-pending');if(d2)d2.textContent=p>0?'('+p+')':'';}
 function radarRender(d){
  var upd=radarTime(d.updatedAt);
  radarUpdated(upd?radarT('updated_today',{t:upd}):radarT('today_only'));
@@ -1786,8 +1830,9 @@ function radarRender(d){
  radarSet('radar-stories',radarStoriesHtml(sthumbs));
  radarStoriesCountEl(radarStoriesTotal());
  var ready=radarReadyItems(d);
+ var pd=radarPendingData(d,thumbs);
  radarQueueCountEl(ready.length);
- radarJumpCounts(ready.length,(d.landed||[]).length,radarStoriesTotal());
+ radarJumpCounts(ready.length,(d.landed||[]).length,radarStoriesTotal(),pd.total);
  /* v47: "Listos para publicar" agrupa los videos listos por canal en
     fichitas expandibles (misma fichita que "Esperando tu decisión");
     los bloqueados ya se filtraron en radarReadyItems. */
@@ -1823,6 +1868,12 @@ function radarRender(d){
  radarSet('radar-queue',qh);
  var qFirst=document.querySelector('#radar-queue .wait-chan');
  if(qFirst&&!qFirst.classList.contains('open')){qFirst.classList.add('open');var qb=qFirst.querySelector('.wait-chan-head');if(qb)qb.setAttribute('aria-expanded','true');}
+ /* v53: "Videos por subir" — todos los pendientes por canal (listos +
+    bloqueados), con la primera fichita abierta como la cola. */
+ radarSet('radar-pending',radarPendingHtml(d,thumbs));
+ radarPendingCountEl(pd.total);
+ var pFirst=document.querySelector('#radar-pending .wait-chan');
+ if(pFirst&&!pFirst.classList.contains('open')){pFirst.classList.add('open');var pb=pFirst.querySelector('.wait-chan-head');if(pb)pb.setAttribute('aria-expanded','true');}
  radarSummarySet(d);
  radarSetIco(!!(d.current&&d.current.video));
 }
@@ -1838,9 +1889,11 @@ function radarEmpty(msg){
  radarSet('radar-decisions',radarDecisionsHtml());
  radarDecisionsCountEl(radarDecisionsTotal());
  radarSet('radar-queue','<p class="radar-empty">'+radarEsc(msg)+'</p>');
+ radarSet('radar-pending','<p class="radar-empty">'+radarEsc(msg)+'</p>');
  radarLandedCount(0);
  radarQueueCountEl(0);
- radarJumpCounts(0,0,radarStoriesTotal());
+ radarPendingCountEl(0);
+ radarJumpCounts(0,0,radarStoriesTotal(),0);
  radarUpdated(msg);
 }
 /* ---- Videos subidos hoy v34: logo del canal en cada fila (la foto de
@@ -1870,10 +1923,57 @@ function radarQueueInit(){var open=true;try{var v=localStorage.getItem('radarQue
    abren/cierran por delegación (sobreviven a los re-renders). ---- */
 function radarDecisionsSet(open){var sec=document.getElementById('radar-sec-decisions');var btn=document.getElementById('radar-decisions-toggle');var hint=document.getElementById('radar-decisions-hint');if(sec)sec.classList.toggle('open',!!open);if(btn)btn.setAttribute('aria-expanded',open?'true':'false');if(hint)hint.textContent=open?radarT('hint_hide'):radarT('hint_show');try{localStorage.setItem('radarDecisionsOpen',open?'1':'0');}catch(e){}}
 function radarDecisionsInit(){var open=true;try{var v=localStorage.getItem('radarDecisionsOpen');if(v!==null)open=v==='1';}catch(e){}radarDecisionsSet(open);var btn=document.getElementById('radar-decisions-toggle');if(btn)btn.addEventListener('click',function(){var sec=document.getElementById('radar-sec-decisions');radarDecisionsSet(!(sec&&sec.classList.contains('open')));});}
+/* ---- "Videos por subir" v53 (8 dic 2026, pedido 18:13): TODOS los
+   videos que faltan por subir, por canal (fichita expandible): los listos
+   (radarReadyItems, misma fuente que "Listos para publicar") + los
+   bloqueados (window.RADAR_DECISIONS, misma fuente que "Esperando tu
+   decisión"), cada uno con su pastilla de estado (Subiendo ahora /
+   Siguiente / Listo / Esperando tu decisión). Sin fuentes nuevas: si un
+   video no está en ninguna de las dos, no aparece. Nace cerrada, como
+   "Videos subidos hoy"; la primera fichita con videos se abre sola al
+   pintar (como la cola). */
+function radarPendingCountEl(n){var el=document.getElementById('radar-pending-count');if(el)el.textContent='('+n+')';}
+function radarPendingData(d,thumbs){
+ var byChan={};var total=0;
+ radarReadyItems(d).forEach(function(it){(byChan[it.channel]=byChan[it.channel]||[]).push({channel:it.channel,name:it.name,thumb:it.thumb,isCur:it.isCur,status:'ready'});total++;});
+ radarDecisions().pairs.forEach(function(p){
+  (p.videos||[]).forEach(function(v){
+   var th=thumbs?radarValidCover(thumbs[v.name]):null;
+   (byChan[p.channel]=byChan[p.channel]||[]).push({channel:p.channel,name:v.name,thumb:th,status:'dec'});total++;
+  });
+ });
+ return {byChan:byChan,total:total};
+}
+function radarPendingHtml(d,thumbs){
+ var pd=radarPendingData(d,thumbs);
+ if(!pd.total)return '<p class="radar-empty">'+radarEsc(radarT('queue_empty'))+'</p>';
+ var nextDone=false;
+ var h='';
+ function pendRow(it){
+  var badge='';
+  if(it.status==='dec')badge='<span class="r-chip-dec">'+radarEsc(radarT('pending_decision'))+'</span>';
+  else if(it.isCur)badge='<span class="r-chip-now">'+radarEsc(radarT('net_up'))+'</span>';
+  else if(!nextDone){badge='<span class="r-chip-next">'+radarEsc(radarT('next_up'))+'</span>';nextDone=true;}
+  else badge='<span class="r-chip-ready">'+radarEsc(radarT('pending_ready'))+'</span>';
+  return '<div class="radar-row radar-landed-row radar-queue-row">'+radarThumbHtml({cover:it.thumb,channel:it.channel})+'<div class="radar-landed-body"><span class="r-vid">'+radarEsc(radarClean(radarDisplayTitle(it.name,it.channel)))+'</span><span class="r-meta"><span class="r-chan">'+radarEsc(RADAR_CH_EMOJI[it.channel]||'')+' '+radarEsc(radarClean(it.channel))+'</span></span></div>'+badge+'</div>';
+ }
+ function chanBlock(k){
+  var list=pd.byChan[k];if(!list||!list.length)return '';
+  var inner='<div class="radar-landed-grid">';
+  list.forEach(function(it){inner+=pendRow(it);});
+  inner+='</div>';
+  return radarWaitChanHtml(k,inner,list.length,false,false);
+ }
+ RADAR_CH_ORDER.forEach(function(k){h+=chanBlock(k);});
+ Object.keys(pd.byChan).forEach(function(k){if(RADAR_CH_ORDER.indexOf(k)<0)h+=chanBlock(k);});
+ return h;
+}
+function radarPendingSet(open){var sec=document.getElementById('radar-sec-pending');var btn=document.getElementById('radar-pending-toggle');var hint=document.getElementById('radar-pending-hint');if(sec)sec.classList.toggle('open',!!open);if(btn)btn.setAttribute('aria-expanded',open?'true':'false');if(hint)hint.textContent=open?radarT('hint_hide'):radarT('hint_show');try{localStorage.setItem('radarPendingOpen',open?'1':'0');}catch(e){}}
+function radarPendingInit(){var open=false;try{open=localStorage.getItem('radarPendingOpen')==='1';}catch(e){}radarPendingSet(open);var btn=document.getElementById('radar-pending-toggle');if(btn)btn.addEventListener('click',function(){var sec=document.getElementById('radar-sec-pending');radarPendingSet(!(sec&&sec.classList.contains('open')));});}
 function radarWaitChanInit(){document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closest?ev.target.closest('.wait-chan-head'):null;if(!b)return;var card=b.parentElement;if(!card)return;var open=!card.classList.contains('open');card.classList.toggle('open',open);b.setAttribute('aria-expanded',open?'true':'false');});}
 /* ---- Cambio de idioma v37: traduce los textos estáticos (data-i18n) y
    vuelve a pintar el tablero con los últimos datos guardados. ---- */
-function radarApplyLang(){document.querySelectorAll('[data-i18n]').forEach(function(el){if(el.id==='live-bigcard')return;el.textContent=radarT(el.getAttribute('data-i18n'));});if(RADAR_LAST_DATA)radarCurrentTitle(!RADAR_LAST_DATA.current,RADAR_LAST_DATA);var sec=document.getElementById('radar-sec-landed');var hl=document.getElementById('radar-landed-hint');if(hl)hl.textContent=(sec&&sec.classList.contains('open'))?radarT('hint_hide'):radarT('hint_show');var secq=document.getElementById('radar-sec-queue');var hq=document.getElementById('radar-queue-hint');if(hq)hq.textContent=(secq&&secq.classList.contains('open'))?radarT('hint_hide'):radarT('hint_show');var secd=document.getElementById('radar-sec-decisions');var hd=document.getElementById('radar-decisions-hint');if(hd)hd.textContent=(secd&&secd.classList.contains('open'))?radarT('hint_hide'):radarT('hint_show');var secs=document.getElementById('radar-sec-stories');var hs=document.getElementById('radar-stories-hint');if(hs)hs.textContent=(secs&&secs.classList.contains('open'))?radarT('hint_hide'):radarT('hint_show');if(RADAR_LAST_DATA)radarRender(RADAR_LAST_DATA);}
+function radarApplyLang(){document.querySelectorAll('[data-i18n]').forEach(function(el){if(el.id==='live-bigcard')return;el.textContent=radarT(el.getAttribute('data-i18n'));});if(RADAR_LAST_DATA)radarCurrentTitle(!RADAR_LAST_DATA.current,RADAR_LAST_DATA);var sec=document.getElementById('radar-sec-landed');var hl=document.getElementById('radar-landed-hint');if(hl)hl.textContent=(sec&&sec.classList.contains('open'))?radarT('hint_hide'):radarT('hint_show');var secq=document.getElementById('radar-sec-queue');var hq=document.getElementById('radar-queue-hint');if(hq)hq.textContent=(secq&&secq.classList.contains('open'))?radarT('hint_hide'):radarT('hint_show');var secd=document.getElementById('radar-sec-decisions');var hd=document.getElementById('radar-decisions-hint');if(hd)hd.textContent=(secd&&secd.classList.contains('open'))?radarT('hint_hide'):radarT('hint_show');var secs=document.getElementById('radar-sec-stories');var hs=document.getElementById('radar-stories-hint');if(hs)hs.textContent=(secs&&secs.classList.contains('open'))?radarT('hint_hide'):radarT('hint_show');var secp=document.getElementById('radar-sec-pending');var hp=document.getElementById('radar-pending-hint');if(hp)hp.textContent=(secp&&secp.classList.contains('open'))?radarT('hint_hide'):radarT('hint_show');if(RADAR_LAST_DATA)radarRender(RADAR_LAST_DATA);}
 /* ---- Empuje real v42 (30 nov 2026): el tablero abre un
    WebSocket a wss://drive.sirioglobal.com/live-ws y el Durable Object
    LivePush le manda el estado en cuanto llega un /notify (~1 s). El
@@ -1944,6 +2044,7 @@ document.addEventListener('DOMContentLoaded',function(){
  radarApplyLang();
  radarLandedInit();
  radarQueueInit();
+ radarPendingInit();
  radarDecisionsInit();
  radarWaitChanInit();
  radarSet('radar-decisions',radarDecisionsHtml());
@@ -1973,8 +2074,8 @@ var LIVE_URL='https://drive.sirioglobal.com/live?lite=1';
    (THEME_INIT pone data-lang/lang antes del primer pintado). Los textos
    estáticos llevan data-i18n; los dinámicos usan siteT(k, {vars}).
    RADAR_JS (envivo.html) usa siteT para sus cadenas. ---- */
-var SITE_I18N={es:{nav_home:'🏠 Portada',nav_stats:'📊 Estadísticas',nav_analysis:'🎯 Análisis',nav_monet:'💰 Monetización',nav_live:'En vivo',nav_live_now:'subiendo ahora',theme_dark:'Oscuro',theme_light:'Claro',live_title:'Publicando ahora',live_subtitle:'Qué se está publicando ahorita, qué videos se subieron hoy y qué falta en cola — solo hoy, hora de Ciudad de México.',live_footer:'La página se actualiza al instante cuando algo cambia; si el aviso tarda, se revisa solo cada minuto. El registro permanente queda en el historial de Estadísticas y en el resumen diario.',live_note:'Solo hoy (hora de Ciudad de México). Al cambiar el día, la página arranca de cero; el registro permanente queda en el historial de esta página y en el resumen diario.',live_go:'Ver en vivo →',live_bigcard_static:'Qué se está publicando ahorita, qué videos se subieron hoy y cuántos faltan por canal.',radar_title:'Publicando ahora',sec_automating:'Automatizando',sec_resting:'Sin videos listos',sec_uploaded:'Videos subidos hoy',sec_waiting:'En espera',sec_decisions:'Esperando tu decisión',sec_ready:'Listos para publicar',dec_banner:'⚠️ Esperando tu decisión — ver ↓',jump_summary:'Resumen',hero_state_up:'● En vivo',hero_state_idle:'En reposo',hero_title_up:'Publicando ahora',hero_title_idle:'En reposo — todo al día',sec_stories:'Historias y Repost',stories_fb:'Historia FB',stories_ig:'Historia IG',stories_repost:'Repost',st_done:'Hecho',st_pending:'Pendiente',st_manual:'A mano',st_na:'N/A',st_unknown:'Sin dato',st_manual_title:'Pendientes por hacer manuales',st_manual_action:'Hazlo desde la app de Instagram',st_over60:'Más de 60 s: Business Suite no lo sube a historia.',st_no_stories:'Sin videos con historia o repost todavía.',hint_show:'ver',hint_hide:'ocultar',updated_today:'Actualizado {t} · solo hoy',today_only:'Solo hoy',connecting:'Conectando…',no_activity:'Sin actividad todavía hoy',offline_retry:'Sin conexión — mostrando lo último · reintentando…',elapsed_lt1:'empezó hace menos de 1 min',elapsed_min:'empezó hace {n} min',elapsed_h:'empezó hace {h} h',elapsed_hm:'empezó hace {h} h {m} min',elapsed_since:'· desde {t}',cover_alt:'Portada de {t}',no_cover:'Sin portada',automating:'Automatizando…',step_of:'Paso {x} de {n}',progress_aria:'Publicación en curso',pct_aria:'Publicación: {n} por ciento',net_done:'Listo',net_up:'Subiendo ahora',net_pend:'Pendiente',crosspost_ig:'(crosspost de Facebook)',net_msg_upload:'Subiendo en {n}…',net_msg_crosspost:'Haciendo crosspost a Instagram…',net_msg_threads:'Publicando en Threads…',net_msg_done:'Publicado ✓',net_msg_pend:'En espera',nothing_automating:'Nada automatizando ahora mismo.',nothing_uploaded:'Nada subido todavía hoy.',queue_empty:'Cola vacía por hoy.',no_next:'Sin próximo video',more:'+{n} más',bigcard_inqueue:'{q} en cola',bigcard_idle:'Nada automatizando ahora mismo · {landed} videos subidos hoy · {q} en cola',bigcard_idle_waiting:'Nada automatizando ahora mismo · {landed} videos subidos hoy · Sin videos listos — {n} esperando tu decisión',queue_rest:'y {n} videos más en cola en los demás canales',queue_rest_one:'y 1 video más en cola en los demás canales',rest_last:'Último: {t} · {h}',rest_none:'Nada subido todavía hoy',rest_queued:'{n} en cola',next_up:'Siguiente',sum_videos:'videos subidos hoy',sum_channels:'canales activos',sum_updated:'Actualizado {t}',sum_next:'Próximo: {c} — {t}',sum_now:'Subiendo: {c} — {t}',sum_queued:'En cola: {n} videos',sum_empty:'Cola vacía por hoy',no_ready:'Sin videos listos',no_ready_decisions:'Sin videos listos — {n} esperando tu decisión',ready_count:'Listos para publicar: {n}',sum_waiting_decisions:'Sin videos listos — {n} esperando tu decisión',uploading_in:'Subiendo en {n}…',dec_dup:'casi-duplicado',dec_cover_bad:'portada defectuosa',dec_cover_warn:'portada con advertencia',dec_no_desc:'solo video',dec_with_desc:'con descripción + portada',dec_no_cover:'sin portada'},
-en:{nav_home:'🏠 Home',nav_stats:'📊 Statistics',nav_analysis:'🎯 Analysis',nav_monet:'💰 Monetization',nav_live:'Live',nav_live_now:'uploading now',theme_dark:'Dark',theme_light:'Light',live_title:'Publishing now',live_subtitle:'What is publishing right now, which videos uploaded today and what is left in queue — today only, Mexico City time.',live_footer:'This page updates instantly when something changes; if a push is late, it checks on its own every minute. The permanent record stays in the Statistics history and in the daily summary.',live_note:'Today only (Mexico City time). When the day changes, the page starts from zero; the permanent record stays in this page’s history and in the daily summary.',live_go:'Watch live →',live_bigcard_static:'What is publishing right now, which videos uploaded today and how many are left per channel.',radar_title:'Publishing now',sec_automating:'Automating',sec_resting:'No videos ready',sec_uploaded:'Videos uploaded today',sec_waiting:'Waiting',sec_decisions:'Waiting for your decision',sec_ready:'Ready to publish',dec_banner:'⚠️ Waiting for your decision — see ↓',jump_summary:'Summary',hero_state_up:'● Live',hero_state_idle:'Idle',hero_title_up:'Publishing now',hero_title_idle:'Idle — all caught up',sec_stories:'Stories & Reposts',stories_fb:'FB story',stories_ig:'IG story',stories_repost:'Repost',st_done:'Done',st_pending:'Pending',st_manual:'Manual',st_na:'N/A',st_unknown:'No data',st_manual_title:'Manual to-dos',st_manual_action:'Do it from the Instagram app',st_over60:'Over 60 s: Business Suite will not share it to story.',st_no_stories:'No videos with story or repost yet.',hint_show:'show',hint_hide:'hide',updated_today:'Updated {t} · today only',today_only:'Today only',connecting:'Connecting…',no_activity:'No activity yet today',offline_retry:'Offline — showing the latest · retrying…',elapsed_lt1:'started less than 1 min ago',elapsed_min:'started {n} min ago',elapsed_h:'started {h} h ago',elapsed_hm:'started {h} h {m} min ago',elapsed_since:'· since {t}',cover_alt:'Cover of {t}',no_cover:'No cover',automating:'Automating…',step_of:'Step {x} of {n}',progress_aria:'Upload in progress',pct_aria:'Upload: {n} percent',net_done:'Done',net_up:'Uploading now',net_pend:'Pending',crosspost_ig:'(Facebook crosspost)',net_msg_upload:'Uploading to {n}…',net_msg_crosspost:'Crossposting to Instagram…',net_msg_threads:'Posting to Threads…',net_msg_done:'Published ✓',net_msg_pend:'Waiting',nothing_automating:'Nothing automating right now.',nothing_uploaded:'Nothing uploaded yet today.',queue_empty:'Queue empty for today.',no_next:'No next video',more:'+{n} more',bigcard_inqueue:'{q} in queue',bigcard_idle:'Nothing automating right now · {landed} videos uploaded today · {q} in queue',bigcard_idle_waiting:'Nothing automating right now · {landed} videos uploaded today · No videos ready — {n} waiting for your decision',queue_rest:'and {n} more videos in queue in other channels',queue_rest_one:'and 1 more video in queue in other channels',rest_last:'Last: {t} · {h}',rest_none:'Nothing uploaded yet today',rest_queued:'{n} in queue',next_up:'Next up',sum_videos:'videos uploaded today',sum_channels:'active channels',sum_updated:'Updated {t}',sum_next:'Next up: {c} — {t}',sum_now:'Uploading now: {c} — {t}',sum_queued:'In queue: {n} videos',sum_empty:'Queue empty for today',no_ready:'No videos ready',no_ready_decisions:'No videos ready — {n} waiting for your decision',ready_count:'Ready to publish: {n}',sum_waiting_decisions:'No videos ready — {n} waiting for your decision',uploading_in:'Uploading to {n}…',dec_dup:'near-duplicate',dec_cover_bad:'defective cover',dec_cover_warn:'cover warning',dec_no_desc:'video only',dec_with_desc:'with description + cover',dec_no_cover:'no cover'}};
+var SITE_I18N={es:{nav_home:'🏠 Portada',nav_stats:'📊 Estadísticas',nav_analysis:'🎯 Análisis',nav_monet:'💰 Monetización',nav_live:'En vivo',nav_live_now:'subiendo ahora',theme_dark:'Oscuro',theme_light:'Claro',live_title:'Publicando ahora',live_subtitle:'Qué se está publicando ahorita, qué videos se subieron hoy y qué falta en cola — solo hoy, hora de Ciudad de México.',live_footer:'La página se actualiza al instante cuando algo cambia; si el aviso tarda, se revisa solo cada minuto. El registro permanente queda en el historial de Estadísticas y en el resumen diario.',live_note:'Solo hoy (hora de Ciudad de México). Al cambiar el día, la página arranca de cero; el registro permanente queda en el historial de esta página y en el resumen diario.',live_go:'Ver en vivo →',live_bigcard_static:'Qué se está publicando ahorita, qué videos se subieron hoy y cuántos faltan por canal.',radar_title:'Publicando ahora',sec_automating:'Automatizando',sec_resting:'Sin videos listos',sec_uploaded:'Videos subidos hoy',sec_waiting:'En espera',sec_decisions:'Esperando tu decisión',sec_ready:'Listos para publicar',sec_pending:'Videos por subir',pending_ready:'Listo',pending_decision:'Esperando tu decisión',dec_banner:'⚠️ Esperando tu decisión — ver ↓',jump_summary:'Resumen',hero_state_up:'● En vivo',hero_state_idle:'En reposo',hero_title_up:'Publicando ahora',hero_title_idle:'En reposo — todo al día',sec_stories:'Historias y Repost',stories_fb:'Historia FB',stories_ig:'Historia IG',stories_repost:'Repost',st_done:'Hecho',st_pending:'Pendiente',st_manual:'A mano',st_na:'N/A',st_unknown:'Sin dato',st_manual_title:'Pendientes por hacer manuales',st_manual_action:'Hazlo desde la app de Instagram',st_over60:'Más de 60 s: Business Suite no lo sube a historia.',st_no_stories:'Sin videos con historia o repost todavía.',hint_show:'ver',hint_hide:'ocultar',updated_today:'Actualizado {t} · solo hoy',today_only:'Solo hoy',connecting:'Conectando…',no_activity:'Sin actividad todavía hoy',offline_retry:'Sin conexión — mostrando lo último · reintentando…',elapsed_lt1:'empezó hace menos de 1 min',elapsed_min:'empezó hace {n} min',elapsed_h:'empezó hace {h} h',elapsed_hm:'empezó hace {h} h {m} min',elapsed_since:'· desde {t}',cover_alt:'Portada de {t}',no_cover:'Sin portada',automating:'Automatizando…',step_of:'Paso {x} de {n}',progress_aria:'Publicación en curso',pct_aria:'Publicación: {n} por ciento',net_done:'Listo',net_up:'Subiendo ahora',net_pend:'Pendiente',crosspost_ig:'(crosspost de Facebook)',net_msg_upload:'Subiendo en {n}…',net_msg_crosspost:'Haciendo crosspost a Instagram…',net_msg_threads:'Publicando en Threads…',net_msg_done:'Publicado ✓',net_msg_pend:'En espera',nothing_automating:'Nada automatizando ahora mismo.',nothing_uploaded:'Nada subido todavía hoy.',queue_empty:'Cola vacía por hoy.',no_next:'Sin próximo video',more:'+{n} más',bigcard_inqueue:'{q} en cola',bigcard_idle:'Nada automatizando ahora mismo · {landed} videos subidos hoy · {q} en cola',bigcard_idle_waiting:'Nada automatizando ahora mismo · {landed} videos subidos hoy · Sin videos listos — {n} esperando tu decisión',queue_rest:'y {n} videos más en cola en los demás canales',queue_rest_one:'y 1 video más en cola en los demás canales',rest_last:'Último: {t} · {h}',rest_none:'Nada subido todavía hoy',rest_queued:'{n} en cola',next_up:'Siguiente',sum_videos:'videos subidos hoy',sum_channels:'canales activos',sum_updated:'Actualizado {t}',sum_next:'Próximo: {c} — {t}',sum_now:'Subiendo: {c} — {t}',sum_queued:'En cola: {n} videos',sum_empty:'Cola vacía por hoy',no_ready:'Sin videos listos',no_ready_decisions:'Sin videos listos — {n} esperando tu decisión',ready_count:'Listos para publicar: {n}',sum_waiting_decisions:'Sin videos listos — {n} esperando tu decisión',uploading_in:'Subiendo en {n}…',dec_dup:'casi-duplicado',dec_cover_bad:'portada defectuosa',dec_cover_warn:'portada con advertencia',dec_no_desc:'solo video',dec_with_desc:'con descripción + portada',dec_no_cover:'sin portada'},
+en:{nav_home:'🏠 Home',nav_stats:'📊 Statistics',nav_analysis:'🎯 Analysis',nav_monet:'💰 Monetization',nav_live:'Live',nav_live_now:'uploading now',theme_dark:'Dark',theme_light:'Light',live_title:'Publishing now',live_subtitle:'What is publishing right now, which videos uploaded today and what is left in queue — today only, Mexico City time.',live_footer:'This page updates instantly when something changes; if a push is late, it checks on its own every minute. The permanent record stays in the Statistics history and in the daily summary.',live_note:'Today only (Mexico City time). When the day changes, the page starts from zero; the permanent record stays in this page’s history and in the daily summary.',live_go:'Watch live →',live_bigcard_static:'What is publishing right now, which videos uploaded today and how many are left per channel.',radar_title:'Publishing now',sec_automating:'Automating',sec_resting:'No videos ready',sec_uploaded:'Videos uploaded today',sec_waiting:'Waiting',sec_decisions:'Waiting for your decision',sec_ready:'Ready to publish',sec_pending:'Videos to upload',pending_ready:'Ready',pending_decision:'Waiting for your decision',dec_banner:'⚠️ Waiting for your decision — see ↓',jump_summary:'Summary',hero_state_up:'● Live',hero_state_idle:'Idle',hero_title_up:'Publishing now',hero_title_idle:'Idle — all caught up',sec_stories:'Stories & Reposts',stories_fb:'FB story',stories_ig:'IG story',stories_repost:'Repost',st_done:'Done',st_pending:'Pending',st_manual:'Manual',st_na:'N/A',st_unknown:'No data',st_manual_title:'Manual to-dos',st_manual_action:'Do it from the Instagram app',st_over60:'Over 60 s: Business Suite will not share it to story.',st_no_stories:'No videos with story or repost yet.',hint_show:'show',hint_hide:'hide',updated_today:'Updated {t} · today only',today_only:'Today only',connecting:'Connecting…',no_activity:'No activity yet today',offline_retry:'Offline — showing the latest · retrying…',elapsed_lt1:'started less than 1 min ago',elapsed_min:'started {n} min ago',elapsed_h:'started {h} h ago',elapsed_hm:'started {h} h {m} min ago',elapsed_since:'· since {t}',cover_alt:'Cover of {t}',no_cover:'No cover',automating:'Automating…',step_of:'Step {x} of {n}',progress_aria:'Upload in progress',pct_aria:'Upload: {n} percent',net_done:'Done',net_up:'Uploading now',net_pend:'Pending',crosspost_ig:'(Facebook crosspost)',net_msg_upload:'Uploading to {n}…',net_msg_crosspost:'Crossposting to Instagram…',net_msg_threads:'Posting to Threads…',net_msg_done:'Published ✓',net_msg_pend:'Waiting',nothing_automating:'Nothing automating right now.',nothing_uploaded:'Nothing uploaded yet today.',queue_empty:'Queue empty for today.',no_next:'No next video',more:'+{n} more',bigcard_inqueue:'{q} in queue',bigcard_idle:'Nothing automating right now · {landed} videos uploaded today · {q} in queue',bigcard_idle_waiting:'Nothing automating right now · {landed} videos uploaded today · No videos ready — {n} waiting for your decision',queue_rest:'and {n} more videos in queue in other channels',queue_rest_one:'and 1 more video in queue in other channels',rest_last:'Last: {t} · {h}',rest_none:'Nothing uploaded yet today',rest_queued:'{n} in queue',next_up:'Next up',sum_videos:'videos uploaded today',sum_channels:'active channels',sum_updated:'Updated {t}',sum_next:'Next up: {c} — {t}',sum_now:'Uploading now: {c} — {t}',sum_queued:'In queue: {n} videos',sum_empty:'Queue empty for today',no_ready:'No videos ready',no_ready_decisions:'No videos ready — {n} waiting for your decision',ready_count:'Ready to publish: {n}',sum_waiting_decisions:'No videos ready — {n} waiting for your decision',uploading_in:'Uploading to {n}…',dec_dup:'near-duplicate',dec_cover_bad:'defective cover',dec_cover_warn:'cover warning',dec_no_desc:'video only',dec_with_desc:'with description + cover',dec_no_cover:'no cover'}};
 function siteLang(){try{return localStorage.getItem('siteLang')||'es';}catch(e){return 'es';}}
 function siteT(k,rep){var L=siteLang();var d=SITE_I18N[L]||SITE_I18N.es;var v=(d&&d[k]!=null)?d[k]:((SITE_I18N.es[k]!=null)?SITE_I18N.es[k]:k);if(rep){Object.keys(rep).forEach(function(r){v=String(v).split('{'+r+'}').join(rep[r]);});}return v;}
 function siteApplyLang(){document.querySelectorAll('[data-i18n]').forEach(function(el){if(el.id==='live-bigcard'&&LIVE_LAST_DATA)return;if(el.id==='radar-current-title')return;el.textContent=siteT(el.getAttribute('data-i18n'));});if(typeof syncThemeBtn==='function')syncThemeBtn();} /* v47: #radar-current-title lo posee radarCurrentTitle ("Subiendo en [red]…"/"Sin videos listos…") — siteApplyLang lo pisaba con el estático "Automatizando" si corría después de un render */
