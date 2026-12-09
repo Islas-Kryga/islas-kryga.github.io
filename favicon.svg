@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Monitor de Canales — favicon v54 (8 dic 2026): monitor en vivo, colores de la pagina -->
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <rect x="11" y="13" width="42" height="27" rx="4" fill="#0284c7" stroke="#38bdf8" stroke-width="2.5"/>
+  <polygon points="26,21 26,32 36,26.5" fill="#ffffff"/>
+  <rect x="29" y="40" width="6" height="5" fill="#38bdf8"/>
+  <rect x="21" y="45" width="22" height="4.5" rx="2.25" fill="#38bdf8"/>
+  <circle cx="46" cy="19" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
+</svg>
