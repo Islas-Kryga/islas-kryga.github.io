@@ -1,0 +1,32 @@
+/* UX: resumen primero, detalle bajo demanda. Capa sobre color.css */
+.ux-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.ux-chip{font-size:11.5px;font-weight:650;padding:4px 9px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);background:color-mix(in srgb,var(--teal,#0e7c86) 10%,transparent);font-variant-numeric:tabular-nums}
+.ux-chip.warn{background:color-mix(in srgb,#e4572e 13%,transparent)}
+.ux-chip.ok{background:color-mix(in srgb,#1d9e75 14%,transparent)}
+details.ux-fold{margin:8px 0}
+details.ux-fold>summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--teal,#0e7c86);list-style:none;padding:7px 2px;min-height:32px}
+details.ux-fold>summary::-webkit-details-marker{display:none}
+details.ux-fold>summary::after{content:" ›";font-weight:800}
+details.ux-fold[open]>summary::after{content:" ⌄"}
+details.ux-fold>.ux-fold-body{padding:4px 0 8px}
+.ux-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 4px}
+.ux-kpi{border-radius:16px;padding:13px 14px;background:color-mix(in srgb,var(--k,#0e7c86) 10%,var(--card,#fff));border:1px solid color-mix(in srgb,var(--k,#0e7c86) 30%,transparent);border-top:3px solid var(--k,#0e7c86);min-width:0}
+.ux-kpi b{display:block;font-size:20px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ux-kpi span{display:block;font-size:11.5px;opacity:.78;margin-top:3px;line-height:1.35}
+.ux-verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 2px}
+.ux-verdict .ux-kpi b{font-size:13px;white-space:normal}
+.chan-nav{position:sticky;top:0;z-index:40;padding:8px 0;background:color-mix(in srgb,var(--bg,#f7f3ea) 88%,transparent);backdrop-filter:blur(10px)}
+.bigcard .ux-live{font-size:12px;font-weight:750;color:var(--teal,#0e7c86);margin-top:6px}
+@media(max-width:640px){
+ .ux-summary{grid-template-columns:repeat(2,1fr);gap:8px}
+ .ux-verdict{grid-template-columns:1fr}
+ .chan-nav{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .chan-nav::-webkit-scrollbar{display:none}
+ .chan-nav .tab{flex:0 0 auto;min-height:42px}
+ h1{font-size:22px!important;line-height:1.15}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.ux-kpi{color:#16283d}
+html[data-theme="dark"] .ux-kpi{background:color-mix(in srgb,var(--k,#0e7c86) 22%,#122438);color:#eaf2ff}
+html[data-theme="dark"] .ux-chip{color:#eaf2ff}
