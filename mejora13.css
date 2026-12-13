@@ -1,0 +1,56 @@
+/* Mejora 13 (13 dic 2026): visual, elegante, letra moderada, colores vivos */
+body{font-size:15.5px}
+.card p,.card li{line-height:1.55}
+/* Análisis: bloques por red, uno bajo otro, logo grande */
+body.analisis #car-red-cuerpo,body.analisis [id^="car-red-"]{display:grid;grid-template-columns:1fr;gap:16px;overflow:visible}
+body.analisis .netcard{border-top:5px solid var(--c);border-radius:18px;padding:16px 18px;animation:m13rise .55s ease both}
+body.analisis .netcard .neth{font-size:22px;font-weight:900;display:flex;align-items:center;gap:10px}
+body.analisis .netcard .neth svg{width:30px;height:30px}
+body.analisis .netcard .nsec{display:grid;grid-template-columns:88px 1fr;column-gap:14px;align-items:start;margin-top:12px}
+body.analisis .netcard .nsec .vv{grid-column:1/-1;font-weight:800}
+body.analisis .netcard .nsec img,body.analisis .netcard .nsec .vcover-fb{width:88px;aspect-ratio:9/16;object-fit:cover;border-radius:12px}
+@keyframes m13rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* Comparador dos tablitas expandibles */
+.cmp-wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:start;margin-top:14px}
+.cmp{border-radius:14px;padding:10px 12px;border:1.5px solid}
+.cmp-win{background:color-mix(in srgb,#22c55e 10%,transparent);border-color:#22c55e}
+.cmp-lose{background:color-mix(in srgb,#ef4444 9%,transparent);border-color:#ef4444}
+.cmp summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center;justify-content:space-between;font-weight:800;font-size:14.5px}
+.cmp summary::-webkit-details-marker{display:none}
+.cmp-chev{transition:transform .35s ease;font-size:20px;line-height:1}
+.cmp[open] .cmp-chev{transform:rotate(90deg)}
+.cmp-body{animation:m13rise .4s ease both;padding-top:8px}
+.cmp-line{margin:0;font-size:14.5px}
+.cmp-extra{margin:8px 0 0;font-size:14px}
+.cmp-vs{align-self:center;text-align:center;font-weight:900;font-size:19px;color:var(--c,#888);display:grid}
+.cmp-vs small{font-size:11px;font-weight:700;opacity:.75}
+@media(max-width:640px){.cmp-wrap{grid-template-columns:1fr}.cmp-vs{padding:2px}}
+/* Hora ideal + fórmula con animación */
+body.analisis .sec-pegando p b{font-size:16px}
+.formula-box{border-radius:16px;animation:m13rise .6s ease both}
+.formula-box .f-steps li{animation:m13rise .5s ease both}
+.formula-box .f-steps li:nth-child(2){animation-delay:.08s}.formula-box .f-steps li:nth-child(3){animation-delay:.16s}
+.formula-box .f-steps li:nth-child(4){animation-delay:.24s}.formula-box .f-steps li:nth-child(5){animation-delay:.32s}
+.formula-box .f-num{background:var(--c,#101828);width:26px;height:26px;font-size:13px}
+/* Hora ideal por canal: solo el seleccionado */
+.sec-horas .hours-table{font-size:15px}
+.sec-horas tr.m13-hide,.heat tr.m13-hide{display:none}
+/* En vivo: frases + órbita viva */
+.m13-phrase{margin:10px auto 0;text-align:center;font-weight:800;font-size:16.5px;min-height:26px;transition:opacity .45s ease}
+.m13-phrase.fade{opacity:0}
+.m2-node{animation:m13float 3.2s ease-in-out infinite}
+@keyframes m13float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+/* Estadísticas: top videos sin palabras pegadas, más color */
+body.stats .chart-wrap{margin:14px 0 18px}
+body.stats .top-list{margin-top:10px;line-height:1.6}
+body.stats .top-list li,body.stats .top-list .tl-row{padding:8px 10px;border-radius:10px}
+body.stats .net{border-top:4px solid var(--c);border-radius:16px}
+.m13-netnote{margin-top:12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--c,#888) 9%,transparent);font-size:14.5px;line-height:1.55}
+body.stats .card:has(>h3){animation:m13rise .5s ease both}
+/* Monetización: selector y color */
+.m13-chanbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.m13-chanbar button{border:2px solid var(--c);color:inherit;background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:999px;padding:7px 14px;font-weight:800;cursor:pointer;font-size:14px;transition:transform .2s ease,background .2s ease}
+.m13-chanbar button.on{background:var(--c);color:#fff;transform:scale(1.05)}
+.goal-card.m13-sel{outline:3px solid var(--c);outline-offset:2px}
+table.monet tr.m13-sel td{background:color-mix(in srgb,#f59e0b 16%,transparent)}
+@media(prefers-reduced-motion:reduce){.netcard,.formula-box,.formula-box .f-steps li,.cmp-body,.m2-node{animation:none}}
