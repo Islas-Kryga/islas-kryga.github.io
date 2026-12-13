@@ -1,22 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Monitor de Canales">
   <defs>
-    <linearGradient id="tile" x1="8" y1="88" x2="88" y2="8" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#2f8f86"/><stop offset=".38" stop-color="#5b8fd6"/>
-      <stop offset=".68" stop-color="#8b7fd4"/><stop offset="1" stop-color="#d96a9b"/>
+    <linearGradient id="tile" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#16233f"/><stop offset=".55" stop-color="#101828"/><stop offset="1" stop-color="#1d2b4a"/>
     </linearGradient>
-    <linearGradient id="ring" x1="14" y1="78" x2="82" y2="18" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#b9ead9"/><stop offset=".5" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#f6c9dc"/>
+    <linearGradient id="gold" x1="20" y1="70" x2="76" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d9a441"/><stop offset=".5" stop-color="#f2cd7e"/><stop offset="1" stop-color="#fff3d6"/>
     </linearGradient>
   </defs>
-  <rect x="4" y="4" width="88" height="88" rx="24" fill="url(#tile)"/>
-  <rect x="4" y="4" width="88" height="88" rx="24" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="2"/>
-  <ellipse cx="48" cy="48" rx="31" ry="15" fill="none" stroke="url(#ring)" stroke-width="4" transform="rotate(-24 48 48)"/>
-  <ellipse cx="48" cy="48" rx="31" ry="15" fill="none" stroke="#ffffff" stroke-opacity=".42" stroke-width="2.4" transform="rotate(34 48 48)"/>
-  <circle cx="48" cy="48" r="14" fill="#ffffff"/>
-  <path d="M43 40.5v15l13-7.5z" fill="#315b7d"/>
-  <circle cx="20" cy="61" r="5" fill="#1877F2" stroke="#fff" stroke-width="2"/>
-  <circle cx="76" cy="35" r="5" fill="#e62117" stroke="#fff" stroke-width="2"/>
-  <circle cx="68" cy="72" r="4.4" fill="#111111" stroke="#fff" stroke-width="2"/>
-  <circle cx="29" cy="25" r="4.4" fill="#d62976" stroke="#fff" stroke-width="2"/>
+  <rect x="3" y="3" width="90" height="90" rx="22" fill="url(#tile)"/>
+  <rect x="3" y="3" width="90" height="90" rx="22" fill="none" stroke="#f2cd7e" stroke-opacity=".35" stroke-width="1.6"/>
+  <!-- Monograma M: dos torres + valle, con play en el centro -->
+  <path d="M22 68V30l13 16 13-16v38" fill="none" stroke="url(#gold)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74 68V30" fill="none" stroke="url(#gold)" stroke-width="7.5" stroke-linecap="round" opacity=".55"/>
+  <path d="M44.5 52.5v11l9.5-5.5z" fill="#fff7e6"/>
+  <!-- Puntos de las cuatro redes -->
+  <circle cx="33" cy="80" r="3" fill="#e1306c"/>
+  <circle cx="44" cy="80" r="3" fill="#1877f2"/>
+  <circle cx="55" cy="80" r="3" fill="#ff4d4d"/>
+  <circle cx="66" cy="80" r="3" fill="#f5f5f5"/>
 </svg>
