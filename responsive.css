@@ -513,3 +513,26 @@ html[data-theme="dark"] .compare-item{background:rgba(15,28,48,.62)}
 
 .evo-svg{width:100%;height:100%;color:var(--orb-muted)}
 .evo-svg svg{width:100%;height:calc(100% - 34px);min-height:180px;display:block}
+
+/* ---------- Logos oficiales a color (13 dic 2026) ----------
+   Instagram degradado, Facebook azul, YouTube rojo y Threads negro
+   con glifo oficial blanco. El contenedor ya no pinta otro fondo de
+   marca debajo: el logo trae su propio color en claro y oscuro. */
+.net-logo-svg{display:block;flex:0 0 auto}
+.r-logo,.radar-step.pend .r-logo,html[data-theme="dark"] .radar-step.pend .r-logo{
+  background:transparent!important;box-shadow:none!important;color:inherit}
+.r-logo svg{width:100%!important;height:100%!important}
+.radar-step.done .r-logo{box-shadow:0 0 0 2px var(--orb-ok),0 0 16px rgba(21,128,61,.4)!important;border-radius:50%}
+.radar-step.pend .r-logo{filter:grayscale(.35);opacity:.62}
+.radar-belt-chip{background:transparent!important;box-shadow:none!important;color:inherit}
+.radar-belt-chip svg{width:22px!important;height:22px!important}
+.radar-links.radar-links-icons a,html[data-theme="dark"] .radar-links.radar-links-icons a{
+  background:var(--orb-surface-solid,#fff)!important;color:var(--orb-ink)!important;
+  border:1px solid color-mix(in srgb,var(--nc,#64748b) 42%,transparent)!important;
+  box-shadow:0 2px 8px rgba(51,65,85,.12)}
+.radar-links.radar-links-icons a:hover,html[data-theme="dark"] .radar-links.radar-links-icons a:hover{
+  background:color-mix(in srgb,var(--nc,#64748b) 12%,var(--orb-surface-solid,#fff))!important;filter:none}
+.radar-links.radar-links-icons a svg{width:18px!important;height:18px!important}
+.net-btn svg,.rp-net svg{width:18px;height:18px}
+.heat-net-head svg,.day-heat-row>span svg{width:20px;height:20px}
+.net-inline svg,.ev-net svg{vertical-align:-3px}
