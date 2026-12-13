@@ -536,3 +536,48 @@ html[data-theme="dark"] .compare-item{background:rgba(15,28,48,.62)}
 .net-btn svg,.rp-net svg{width:18px;height:18px}
 .heat-net-head svg,.day-heat-row>span svg{width:20px;height:20px}
 .net-inline svg,.ev-net svg{vertical-align:-3px}
+
+
+/* ---------- Marca Monitor de Canales + fondo con más color (13 dic) ---------- */
+.site-brand{display:flex;align-items:center;gap:12px;margin:2px 0 14px;min-width:0}
+.site-logo{width:52px;height:52px;flex:0 0 auto;border-radius:15px;
+  box-shadow:0 12px 28px rgba(70,110,170,.28),inset 0 1px 0 rgba(255,255,255,.5)}
+.site-brand-text{display:flex;flex-direction:column;gap:1px;min-width:0;line-height:1.05}
+.site-brand-text strong{font-size:clamp(19px,3vw,25px);letter-spacing:-.025em;color:var(--orb-ink);
+  background:linear-gradient(100deg,#2f8f86,#5b8fd6 42%,#8b7fd4 72%,#d96a9b);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.site-brand-text small{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--orb-muted)}
+header .wrap{position:relative}
+header .wrap::before{content:"";position:absolute;inset:-18px auto auto -34px;width:240px;height:240px;
+  border-radius:50%;pointer-events:none;opacity:.55;
+  background:repeating-radial-gradient(circle,transparent 0 34px,rgba(91,143,214,.16) 34px 35px,transparent 35px 70px)}
+header h1,header p,.site-brand{position:relative;z-index:1}
+body{background:
+  radial-gradient(900px 540px at 4% -160px,rgba(103,211,183,.58),transparent 66%),
+  radial-gradient(860px 560px at 98% -150px,rgba(190,165,245,.56),transparent 66%),
+  radial-gradient(760px 680px at 94% 44%,rgba(251,186,153,.48),transparent 66%),
+  radial-gradient(700px 700px at 0% 72%,rgba(147,197,253,.46),transparent 66%),
+  repeating-linear-gradient(115deg,transparent 0 44px,rgba(70,130,150,.055) 44px 45px,transparent 45px 90px),
+  radial-gradient(rgba(70,120,145,.075) 1px,transparent 1.4px),
+  linear-gradient(160deg,#eaf7ef 0%,#f8f2e4 34%,#f1eafd 68%,#e7f1fb 100%)!important;
+  background-size:auto,auto,auto,auto,auto,22px 22px,auto!important;background-attachment:fixed!important}
+html[data-theme="dark"] body{background:
+  radial-gradient(900px 540px at 4% -160px,rgba(45,170,151,.34),transparent 66%),
+  radial-gradient(860px 560px at 98% -150px,rgba(139,127,212,.34),transparent 66%),
+  radial-gradient(760px 680px at 94% 44%,rgba(217,106,126,.24),transparent 66%),
+  radial-gradient(700px 700px at 0% 72%,rgba(91,143,214,.28),transparent 66%),
+  repeating-linear-gradient(115deg,transparent 0 44px,rgba(170,205,230,.05) 44px 45px,transparent 45px 90px),
+  radial-gradient(rgba(170,205,230,.06) 1px,transparent 1.4px),
+  linear-gradient(160deg,#132636 0%,#1a243e 38%,#251f42 72%,#122c38 100%)!important;
+  background-size:auto,auto,auto,auto,auto,22px 22px,auto!important;background-attachment:fixed!important}
+.updated-pill{margin:6px 0 0;padding:4px 9px;font-size:11px;font-weight:700;opacity:.88}
+.updated-pill::before{width:6px;height:6px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c-green) 16%,transparent)}
+.coverage-note{display:none!important}
+.coverage-footnote{max-width:1280px;margin:8px auto 24px;padding:0 clamp(12px,3vw,28px);
+  font-size:11px;line-height:1.45;color:var(--orb-muted);text-align:center}
+.ux-chip.warn{background:var(--pastel-sky)!important;color:var(--orb-ink)!important;
+  border-color:color-mix(in srgb,var(--c-blue) 30%,transparent)!important}
+html[data-theme="dark"] .ux-chip.warn{background:var(--pastel-sky)!important;color:#dbeafe!important}
+.warn{background:linear-gradient(135deg,var(--pastel-sky),var(--pastel-lav))!important;
+  border-color:color-mix(in srgb,var(--c-blue) 28%,transparent)!important;color:var(--orb-ink)!important}
+@media(max-width:520px){.site-logo{width:44px;height:44px;border-radius:13px}.site-brand{gap:10px;margin-bottom:10px}}
