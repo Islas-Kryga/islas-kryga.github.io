@@ -85,24 +85,31 @@ function livePhrase(){
 function monetSelector(){
   if(!document.body.classList.contains('monet'))return;
   var goals=$$('.goal-card[data-chan]');if(!goals.length)return;
-  if(!goals[0].classList.contains('m13-sel'))goals[0].classList.add('m13-sel');
-  if(window.__m13MonetWired)return;window.__m13MonetWired=true;
-  document.addEventListener('click',function(e){
-    var btn=e.target.closest?e.target.closest('.monet-chan-nav .tab'):null;
-    if(!btn)return;
-    var name=btn.textContent.replace(/\s+/g,' ').trim();
+  function sync(name){
     goals.forEach(function(g){
-      var gn=(g.querySelector('.ghead b')||{}).textContent||'';
-      g.classList.toggle('m13-sel',gn.trim()===name);
-      if(gn.trim()===name){
-        $$('table.monet tr').forEach(function(tr){
-          tr.classList.toggle('m13-sel',tr.textContent.indexOf(name)>=0);});
-        var tile=$('#m2-monet .m2-monet-tile');
-        if(tile){var hours=g.textContent.match(/horas 28d[^0-9]*([\d,]+)/i);
-          tile.innerHTML='<b>'+name+'</b><span>canal elegido: revisa sus metas y horas abajo'+(hours?' · '+hours[1]+' h de YouTube en 28 días':'')+'</span>';}
-      }
+      var gn=((g.querySelector('.ghead b')||{}).textContent||'').trim();
+      var on=gn===name;
+      g.classList.toggle('m13-sel',on);
+      if(!on)return;
+      $$('table.monet tr').forEach(function(tr){
+        tr.classList.toggle('m13-sel',tr.textContent.indexOf(name)>=0);});
+      var row=$$('table.monet tr').filter(function(tr){
+        return tr.textContent.indexOf(name)>=0;})[0];
+      var hm=row?row.textContent.match(/([\d,.]+)\s*h/):null;
+      var hours=hm?hm[1]:null;
+      var tiles=$$('#m2-monet .m2-monet-tile');
+      if(tiles[0])tiles[0].innerHTML='<b>'+name+'</b><span>canal elegido'+(hours?' · '+hours+' h de YouTube en 28 días':'')+'</span>';
+      if(tiles[1]&&hours)tiles[1].innerHTML='<b>'+hours+' h</b><span>horas de YouTube de '+name+' en 28 días</span>';
     });
-  });
+  }
+  if(!window.__m13MonetWired){window.__m13MonetWired=true;
+    document.addEventListener('click',function(e){
+      var btn=e.target.closest?e.target.closest('.monet-chan-nav .tab'):null;
+      if(btn)setTimeout(function(){sync(btn.textContent.replace(/\s+/g,' ').trim());},40);
+    });}
+  var active=$('.monet-chan-nav .tab.on');
+  sync(active?active.textContent.replace(/\s+/g,' ').trim()
+             :((goals[0].querySelector('.ghead b')||{}).textContent||'').trim());
 }
 function init(){
   statsHeat();statsNotes();filterByChannel();livePhrase();monetSelector();
