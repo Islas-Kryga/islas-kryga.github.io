@@ -30,6 +30,10 @@ FASE2_CSS_LINK = '<link rel="stylesheet" href="orbita-fase2.css">'
 FASE2_JS_TAG = '<script src="orbita-fase2.js"></script>'
 MISION_CSS_LINK = '<link rel="stylesheet" href="mision.css">'
 MISION_JS_TAGS = '<script src="mision-data.js"></script><script src="mision.js"></script>'
+# Color vivo (aprobado 13 dic 2026): paleta con color elegante, sin café
+# ni grisáceo; Análisis con portadas/barritas arriba y mapa de calor abajo.
+COLOR_CSS_LINK = '<link rel="stylesheet" href="color.css">'
+COLOR_JS_TAG = '<script src="color.js"></script>'
 
 def _orbita_inject(html, mision=False):
     if 'href="orbita-fase2.css"' in html:
@@ -41,6 +45,8 @@ def _orbita_inject(html, mision=False):
     if mision:
         css += MISION_CSS_LINK
         js += MISION_JS_TAGS
+    css += COLOR_CSS_LINK
+    js += COLOR_JS_TAG
     html = html.replace("</head>", css + "</head>", 1)
     html = html.replace("</body>", js + "</body>", 1)
     return html

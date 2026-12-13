@@ -100,7 +100,7 @@
   }
   function renderHeat(){
     if(!document.body.classList.contains('stats')&&!document.body.classList.contains('analisis')) return;
-    var wrap=document.querySelector('.wrap'); if(!wrap) return;
+    var wraps=document.querySelectorAll('.wrap'); var wrap=wraps[wraps.length-1]; if(!wrap) return;
     var nets=['Instagram','Facebook','YouTube','Threads'];
     var max=0; D.channels.forEach(function(c){nets.forEach(function(n){var v=(D.channelNetHeat[c]||{})[n]; if(v>max)max=v;});});
     var t1='<table><tr><th>Canal</th>'+nets.map(function(n){return '<th>'+n.slice(0,2).toUpperCase()+'</th>';}).join('')+'</tr>'
@@ -118,8 +118,10 @@
     var sec=document.createElement('section'); sec.className='heat';
     sec.innerHTML='<h2>Mapas de calor</h2><p class="m-sub">Vistas por canal y red (última lectura) · hora y día de publicación registrados</p>'
       +'<div class="heat-grid"><div><h3>Canal × red</h3>'+t1+'</div><div><h3>Hora × día</h3>'+t2+'</div></div>';
+    var glos=wrap.querySelector('.sec-glosario');
     var footer=wrap.querySelector('footer');
-    if(footer) wrap.insertBefore(sec,footer); else wrap.appendChild(sec);
+    if(glos) glos.parentNode.insertBefore(sec,glos);
+    else if(footer) wrap.insertBefore(sec,footer); else wrap.appendChild(sec);
   }
   function init(){
     renderHeat();

@@ -1,0 +1,74 @@
+/* MONITOR DE CANALES — color vivo elegante (prototipo, sin publicar)
+   Base marfil cálido + tinta azul profunda. Color con intención:
+   cada red y cada canal aporta su acento; la superficie lleva tinte,
+   no gris plano. Nada café/cobre dominante. */
+:root{
+  --orb-bg:#f7f3ea; --orb-bg2:#e9f2ee;
+  --orb-surface:rgba(255,253,248,.88); --orb-surface-solid:#fffdf8;
+  --orb-ink:#16283d; --orb-muted:#5a6b7d;
+  --orb-line:rgba(22,40,61,.16); --orb-line-soft:rgba(22,40,61,.09);
+  --orb-amber:#0e7c86; --orb-copper:#e4572e; --orb-gold:#2563eb;
+  --orb-stage1:#fdf6e9; --orb-stage2:#d9ecec;
+  --orb-ring:rgba(14,124,134,.34); --orb-ring-soft:rgba(14,124,134,.12);
+  --orb-node:rgba(255,253,248,.94);
+  --orb-shadow:0 16px 40px rgba(22,40,61,.13);
+  --orb-ok:#1d9e75;
+  --c-teal:#0e7c86; --c-coral:#e4572e; --c-violet:#7c3aed;
+  --c-green:#1d9e75; --c-blue:#2563eb; --c-pink:#e1306c; --c-sun:#e8a020;
+}
+html[data-theme="dark"]{
+  --orb-bg:#0b1626; --orb-bg2:#10263a;
+  --orb-surface:rgba(18,36,56,.86); --orb-surface-solid:#122438;
+  --orb-ink:#eef4fb; --orb-muted:#a9bdd1;
+  --orb-line:rgba(150,190,230,.24); --orb-line-soft:rgba(150,190,230,.13);
+  --orb-amber:#2dd4bf; --orb-copper:#fb923c; --orb-gold:#60a5fa;
+  --orb-stage1:#14304a; --orb-stage2:#0a1a2e;
+  --orb-ring:rgba(45,212,191,.36); --orb-ring-soft:rgba(45,212,191,.13);
+  --orb-node:rgba(18,36,56,.94);
+  --orb-shadow:0 20px 48px rgba(2,8,20,.55); --orb-ok:#34d399;
+  --c-teal:#2dd4bf; --c-coral:#fb923c; --c-violet:#a78bfa;
+  --c-green:#34d399; --c-blue:#60a5fa; --c-pink:#f472b6; --c-sun:#fbbf24;
+}
+body{background:
+  radial-gradient(900px 520px at 12% -160px, color-mix(in srgb,var(--c-teal) 16%,transparent), transparent 65%),
+  radial-gradient(820px 520px at 92% -120px, color-mix(in srgb,var(--c-violet) 13%,transparent), transparent 65%),
+  radial-gradient(700px 700px at 88% 42%, color-mix(in srgb,var(--c-coral) 9%,transparent), transparent 65%),
+  linear-gradient(180deg,var(--orb-bg2),var(--orb-bg) 340px)!important}
+header h1{color:var(--orb-ink)}
+.pagenav a.on{background:linear-gradient(120deg,var(--c-teal),var(--c-blue))!important;box-shadow:0 6px 16px color-mix(in srgb,var(--c-teal) 40%,transparent)}
+.card,.bigcard,.goal-card,.heat,.mision{border:1px solid var(--orb-line-soft)!important}
+.card h2,.section h2{color:var(--orb-ink)}
+.card h2::before,.heat h2::before,.mision h2::before{content:"";display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:8px;vertical-align:1px;background:linear-gradient(135deg,var(--c-teal),var(--c-green))}
+.bigcard{position:relative;overflow:hidden}
+.bigcard::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--c-teal),var(--c-blue),var(--c-violet),var(--c-pink),var(--c-coral),var(--c-sun))}
+.hstat:nth-child(1) b{color:var(--c-teal)} .hstat:nth-child(2) b{color:var(--c-blue)}
+.hstat:nth-child(3) b{color:var(--c-violet)} .hstat:nth-child(4) b{color:var(--c-coral)}
+.hstat:nth-child(5) b{color:var(--c-green)} .hstat:nth-child(6) b{color:var(--c-pink)}
+/* datos con color real por red/canal */
+.netcard{border-top:3px solid var(--c,var(--c-teal))!important;background:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--c-teal)) 7%,var(--orb-surface-solid)),var(--orb-surface-solid) 130px)!important}
+.v4card{border-top:3px solid var(--c,var(--c-violet))}
+.mbt,.prog .tr,.hbar{background:color-mix(in srgb,var(--orb-ink) 10%,transparent)!important}
+.mbf,.prog .fl,.hbf{background:linear-gradient(90deg,var(--c-teal),var(--c-green))!important}
+.tab.on{color:var(--orb-ink)!important;font-weight:700}
+.f2-ico{color:var(--c-teal)} .f2-dot{background:var(--c-coral)}
+.bigcard .go{color:var(--c-teal)!important;font-weight:700}
+a{color:var(--c-blue)}
+/* Análisis: portadas y barritas arriba, lectura clara */
+body.analisis .sec-pegando{padding-top:14px!important}
+body.analisis .chhead-lg{border-bottom:1px solid var(--orb-line-soft);padding-bottom:10px;margin-bottom:4px}
+body.analisis .vthumb{box-shadow:0 6px 16px rgba(22,40,61,.18)}
+body.analisis .nsec{border-radius:12px;padding:8px}
+body.analisis .nsec.top{background:color-mix(in srgb,var(--c,var(--c-teal)) 9%,transparent)}
+.cmp-bar{height:6px;border-radius:99px;background:color-mix(in srgb,var(--orb-ink) 10%,transparent);margin:7px 0 2px;overflow:hidden}
+.cmp-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--c,var(--c-teal)),color-mix(in srgb,var(--c,var(--c-teal)) 55%,var(--c-sun)))}
+.cmp-mod{margin-top:14px;background:var(--orb-surface);border:1px solid var(--orb-line-soft);border-radius:18px;padding:16px;backdrop-filter:blur(12px)}
+.cmp-mod h2{font-size:17px;margin:0 0 4px}
+.cmp-mod .m-sub{color:var(--orb-muted);font-size:12px;margin:0 0 12px}
+.cmp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.cmp-item{border:1px solid var(--orb-line-soft);border-radius:14px;padding:11px 12px;background:var(--orb-surface-solid)}
+.cmp-item h3{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--c-teal);margin:0 0 6px}
+.cmp-item p{font-size:12.5px;line-height:1.5;margin:0;color:var(--orb-ink)}
+.cmp-item b{font-variant-numeric:tabular-nums}
+.heat{margin-top:14px}
+.heat h3{color:var(--c-violet)!important}
+@media (prefers-reduced-motion:reduce){.cmp-bar i{transition:none}}
