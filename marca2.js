@@ -89,9 +89,12 @@ function walk(root){
   var nodes=[],n;while(n=tw.nextNode())nodes.push(n);
   return nodes;
 }
+var langApplied=false;
 function applyLang(){
-  applying=true;
   var en=lang()==="en";
+  if(!en&&!langApplied)return; /* ES por defecto: no recorrer todo el DOM */
+  langApplied=true;
+  applying=true;
   walk(document.body).forEach(function(n){
     if(!ORIG.has(n))ORIG.set(n,n.nodeValue);
     var orig=ORIG.get(n);
@@ -113,6 +116,19 @@ var prevSet=window.siteSetLang;
 window.siteSetLang=function(l){if(prevSet)prevSet(l);setTimeout(applyLang,30);};
 document.addEventListener("DOMContentLoaded",function(){setTimeout(applyLang,60);});
 setTimeout(applyLang,300);
+
+/* ---------- Portadas diferidas (covers-data.js compartido) ---------- */
+(function(){
+  var imgs=[].slice.call(document.querySelectorAll("img[data-cover]"));
+  if(!imgs.length||!window.COVERS)return;
+  function load(img){var u=window.COVERS[img.getAttribute("data-cover")];if(u)img.src=u;}
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){load(e.target);io.unobserve(e.target);}});},
+      {rootMargin:"600px"});
+    imgs.forEach(function(i){io.observe(i);});
+  }else imgs.forEach(load);
+})();
 
 /* ---------- Órbita de redes alrededor del video ---------- */
 var orbitSig="";
@@ -140,7 +156,8 @@ function buildOrbit(){
     host.appendChild(node);
   });
 }
-new MutationObserver(function(){buildOrbit();}).observe(document.body,{childList:true,subtree:true});
+var _orbitHost=document.getElementById("radar-current");
+if(_orbitHost)new MutationObserver(function(){buildOrbit();}).observe(_orbitHost,{childList:true,subtree:true});
 
 /* ---------- Resumen de monetización (datos reales del DOM) ---------- */
 function monetSummary(){
