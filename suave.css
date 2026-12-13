@@ -216,3 +216,43 @@ html[data-theme="dark"] .warn{background:var(--pastel-amber);border-color:color-
   .modal-panel{width:100%!important;max-height:88vh!important;border-radius:26px 26px 0 0!important}
 }
 @media(prefers-reduced-motion:reduce){.fbtn{transition:none!important}}
+
+/* --- Fix 13 dic: KPI sigue al canal, tabs sin salto de logo --- */
+.ux-chan-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 2px 0;
+  font-size:12.5px;color:var(--orb-muted)}
+.ux-chan-status b{color:var(--orb-ink);font-size:13px}
+.ux-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--c-teal),var(--c-green));
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--c-teal) 16%,transparent);flex:0 0 auto}
+.ux-summary{margin-top:8px}
+@keyframes uxPop{0%{transform:translateY(3px);opacity:.72}100%{transform:none;opacity:1}}
+.ux-kpi.ux-pop{animation:uxPop .38s ease both}
+@keyframes panelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.panel.on{animation:panelIn .34s ease both}
+/* Logo fijo: misma caja, mismo alto y subrayado reservado en todos los estados */
+.chan-nav .tab{height:94px;justify-content:flex-start;align-items:center;transform:none!important;
+  font-weight:650;box-sizing:border-box}
+.chan-nav .tab:hover{transform:none!important}
+.chan-nav .tab .tav,.chan-nav .tab .tav-fb{width:42px!important;height:42px!important;flex:0 0 42px;
+  box-sizing:border-box;margin:0!important}
+.chan-nav .tab>span:last-child{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  min-height:34px;line-height:1.22;font-weight:650}
+.chan-nav .tab.on>span:last-child{font-weight:650}
+.chan-nav .tab>span:last-child::after{content:"";display:block;height:3px;border-radius:2px;
+  width:72%;margin:5px auto 0;background:transparent;transition:background .2s ease}
+.chan-nav .tab.on>span:last-child::after{background:var(--c,var(--c-teal))}
+@media(max-width:640px){.chan-nav .tab{height:90px;min-width:82px}}
+@media(prefers-reduced-motion:reduce){.ux-kpi.ux-pop,.panel.on{animation:none!important}}
+/* Análisis próximo/no hacer por canal + Monetización por canal */
+.sec-proximo .carousel{display:block;overflow:visible}
+.sec-proximo .prox-card{max-width:760px;margin:0 auto}
+.prox-live-note{font-size:12.5px;color:var(--orb-muted);margin:6px 0 10px}
+.prox-tema{margin-top:8px}
+.monet-chan-nav{margin:14px 0 4px}
+#car-goals{display:block;overflow:visible}
+#car-goals .goal-card{max-width:760px;margin:0 auto}
+.sim-chan-note{font-size:12.5px;color:var(--orb-muted);margin:8px 0 0}
+.goal-card.ux-pop{animation:uxPop .38s ease both}
+@media(prefers-reduced-motion:reduce){.goal-card.ux-pop{animation:none!important}}
+.sec-proximo .sch img,.sec-proximo .sch .mini-av-fb{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:0 0 42px}
+.sec-proximo .car-nav{display:none!important}
+.monet-chan-nav .mini-av-fb{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;background:var(--c)}

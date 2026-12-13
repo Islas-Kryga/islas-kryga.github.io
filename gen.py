@@ -3309,9 +3309,9 @@ def _prox_section():
     cards = ""
     for k in ORDER:
         tema, gancho, formato, dur, red = PROXIMO[k]
-        cards += (f'<div class="v4card" style="--c:{COLORS[k]}" onclick="openProx(\'{k}\')">'
+        cards += (f'<div class="v4card prox-card" data-chan="{k}" style="--c:{COLORS[k]}" onclick="openProx(\'{k}\')">'
                   f'<div class="sch" style="display:flex;gap:9px;align-items:center">{_chip_avatar(k)}<b>{esc(NAMES[k])}</b></div>'
-                  f'<h4>{esc(_trim(gancho, 80))}</h4>'
+                  f'<p class="one prox-tema"><b>Tema:</b> {esc(_trim(tema, 90))}</p><h4>{esc(_trim(gancho, 80))}</h4>'
                   f'<p class="one">⏱️ {esc(dur)} · 🚀 {_net_logos_html(esc(_trim(red, 60)))}</p>'
                   f'<div class="prox-div"></div>'
                   f'<p class="one">🚫 {_net_logos_html(esc(_trim(NO_HAGAS[k], 140)))}</p></div>')
@@ -3390,7 +3390,7 @@ def _goals_html():
             return (f'<div class="goal-row"><div class="goal-lab">{lab}</div>'
                     f'<div class="goal-num"><b>{val:,}</b> <span>/ {meta:,}</span></div>'
                     f'<div class="prog"><div class="tr"><div class="fl" style="width:{pct:.1f}%"></div></div></div></div>')
-        cards += (f'<div class="goal-card" style="--c:{COLORS[k]}"><div class="ghead" style="--c:{COLORS[k]}">{_chip_avatar(k)}<b>{esc(NAMES[k])}</b></div>'
+        cards += (f'<div class="goal-card" data-chan="{k}" style="--c:{COLORS[k]}"><div class="ghead" style="--c:{COLORS[k]}">{_chip_avatar(k)}<b>{esc(NAMES[k])}</b></div>'
                   f'{prog("YouTube", "subs (meta 1,000)", s["yt_subs"], 1000)}'
                   f'{prog("YouTube", "horas 28d (meta 4,000 h)", s["yt_hours"], 4000)}'
                   f'{prog("Facebook", "seguidores (Stars: 500)", s["fb_fol"], 500)}</div>')
