@@ -115,3 +115,24 @@ new MutationObserver(function(){statsHeat();filterByChannel();livePhrase();monet
   .observe(document.body,{childList:true,subtree:true});
 setInterval(livePhrase,4200);
 })();
+
+/* Fechas vivas: hoy automático (ES/EN), sin hardcodear */
+(function(){
+  function fmt(){
+    var en=false;try{en=localStorage.getItem("siteLang")==="en";}catch(e){}
+    return new Intl.DateTimeFormat(en?"en-US":"es-MX",
+      {day:"numeric",month:"long",timeZone:"America/Mexico_City"}).format(new Date());
+  }
+  function apply(){
+    var d=fmt();
+    document.querySelectorAll("[data-live-date]").forEach(function(el){el.textContent=d;});
+    document.querySelectorAll('[data-i18n="sec_uploaded"]').forEach(function(el){
+      var base=el.textContent.replace(/\s+—.*$/,"");
+      el.textContent=base+" — "+d;
+    });
+  }
+  document.addEventListener("DOMContentLoaded",apply);
+  setTimeout(apply,350);
+  var prev=window.siteSetLang;
+  window.siteSetLang=function(l){if(prev)prev(l);setTimeout(apply,60);};
+})();

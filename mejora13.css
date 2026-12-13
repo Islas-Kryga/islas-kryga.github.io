@@ -54,3 +54,33 @@ body.stats .card:has(>h3){animation:m13rise .5s ease both}
 .goal-card.m13-sel{outline:3px solid var(--c);outline-offset:2px}
 table.monet tr.m13-sel td{background:color-mix(in srgb,#f59e0b 16%,transparent)}
 @media(prefers-reduced-motion:reduce){.netcard,.formula-box,.formula-box .f-steps li,.cmp-body,.m2-node{animation:none}}
+
+/* Elegancia 13 dic: órbita grande, calendario completo, portada sin overflow */
+body.envivo .radar-air{height:640px}
+body.envivo .radar-cover-wrap{width:184px!important}
+body.envivo .radar-cover,body.envivo .radar-cover-fb{width:184px!important;object-fit:contain;background:linear-gradient(160deg,#1e293b,#0f172a)}
+.m2-node{width:54px;height:54px;margin:-27px}
+.m2-node svg{width:30px;height:30px}
+.m2-orbit-ring{inset:-38px}.m2-orbit-ring.r2{inset:-62px}
+@media(max-width:640px){body.envivo .radar-air{height:600px}
+ body.envivo .radar-cover-wrap{width:150px!important}
+ body.envivo .radar-cover,body.envivo .radar-cover-fb{width:150px!important}
+ .m2-node{width:46px;height:46px;margin:-23px}.m2-orbit-ring{inset:-26px}}
+.cal-thumb{object-fit:contain!important;background:linear-gradient(160deg,#334155,#0f172a);aspect-ratio:9/16;width:72px;height:auto;border-radius:12px}
+.cal-thumb-link{display:block;flex:none;line-height:0}
+.cal-card{min-width:0}.cal-meta{min-width:0;overflow-wrap:anywhere}
+.r-day-head{margin:18px 0 8px;font-size:16px;letter-spacing:.01em}
+.hero .bigcard{min-width:0;overflow:hidden;overflow-wrap:anywhere;hyphens:auto;
+ border-radius:22px;padding:22px;transition:transform .25s ease,box-shadow .25s ease}
+.hero .bigcard h2{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:.01em}
+.hero .bigcard p{overflow-wrap:anywhere}
+.hero .bigcard:nth-child(1){background:linear-gradient(145deg,#dbeafe,#e0e7ff)}
+.hero .bigcard:nth-child(2){background:linear-gradient(145deg,#ede9fe,#fce7f3)}
+.hero .bigcard:nth-child(3){background:linear-gradient(145deg,#dcfce7,#fef9c3)}
+.hero .bigcard:nth-child(4){background:linear-gradient(145deg,#fee2e2,#ffedd5)}
+html[data-theme="dark"] .hero .bigcard:nth-child(1){background:linear-gradient(145deg,#1e3a8a,#312e81)}
+html[data-theme="dark"] .hero .bigcard:nth-child(2){background:linear-gradient(145deg,#4c1d95,#831843)}
+html[data-theme="dark"] .hero .bigcard:nth-child(3){background:linear-gradient(145deg,#14532d,#713f12)}
+html[data-theme="dark"] .hero .bigcard:nth-child(4){background:linear-gradient(145deg,#7f1d1d,#7c2d12)}
+.hero .bigcard:hover,.hero .bigcard:active{transform:translateY(-3px);box-shadow:0 18px 36px rgba(51,65,85,.18)}
+@media(max-width:640px){.hero .bigcard{padding:18px}.hero .bigcard h2{font-size:21px}}

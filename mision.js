@@ -108,9 +108,11 @@
       var vids=rec[c]; if(!vids||!vids.length) return;
       html+='<div class="cal-chan"><b>'+esc(c)+' · '+vids.length+'/'+GOAL+'</b><div class="cal-cards">'
         +vids.map(function(v){
+          var firstUrl=(v.links&&(v.links.youtube||v.links.instagram||v.links.facebook||v.links.threads))||'';
           var thumb=v.thumb
-            ? '<img class="cal-thumb" src="'+esc(v.thumb)+'" alt="" loading="eager" referrerpolicy="no-referrer">'
+            ? '<img class="cal-thumb" src="'+esc(v.thumb)+'" alt="" loading="lazy" referrerpolicy="no-referrer">'
             : '<span class="cal-thumb cal-nothumb">sin<br>miniatura</span>';
+          if(firstUrl)thumb='<a class="cal-thumb-link" href="'+esc(firstUrl)+'" target="_blank" rel="noopener" title="Ver el video">'+thumb+'</a>';
           return '<article class="cal-card">'+thumb+'<div class="cal-meta"><span class="cal-time">'+esc(v.time)+'</span>'
             +'<span class="cal-name" title="'+esc(v.video)+'">'+esc(prettyName(v.video))+'</span>'
             +'<span class="cal-nets">'+netButtons(v)+'</span></div></article>';
