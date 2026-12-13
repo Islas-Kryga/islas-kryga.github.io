@@ -38,6 +38,10 @@ COLOR_JS_TAG = '<script src="color.js"></script>'
 # resumen primero, detalle en acordeones, selector sticky compacto.
 UX_CSS_LINK = '<link rel="stylesheet" href="ux.css">'
 UX_JS_TAG = '<script src="ux.js"></script>'
+# Suave pastel (aprobado 13 dic 2026): calendario con miniatura/logos,
+# fondo pastel con degradado y líneas/órbitas sutiles, sin rojo duro.
+SUAVE_CSS_LINK = '<link rel="stylesheet" href="suave.css">'
+SUAVE_JS_TAG = '<script src="suave.js"></script>'
 
 def _orbita_inject(html, mision=False):
     if 'href="orbita-fase2.css"' in html:
@@ -49,8 +53,8 @@ def _orbita_inject(html, mision=False):
     if mision:
         css += MISION_CSS_LINK
         js += MISION_JS_TAGS
-    css += COLOR_CSS_LINK + UX_CSS_LINK
-    js += COLOR_JS_TAG + UX_JS_TAG
+    css += COLOR_CSS_LINK + UX_CSS_LINK + SUAVE_CSS_LINK
+    js += COLOR_JS_TAG + UX_JS_TAG + SUAVE_JS_TAG
     html = html.replace("</head>", css + "</head>", 1)
     html = html.replace("</body>", js + "</body>", 1)
     return html

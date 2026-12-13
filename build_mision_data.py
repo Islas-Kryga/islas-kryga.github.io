@@ -8,7 +8,7 @@ Fuentes:
 - history.py TOTALS: última lectura no nula por canal/red para el mapa de calor.
 """
 from __future__ import annotations
-import collections, importlib.util, json, subprocess
+import collections, importlib.util, json, re, subprocess
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -26,8 +26,11 @@ hours = collections.Counter()
 for it in pub:
     dt = datetime.fromisoformat(it['publishedAt'].replace('Z','+00:00')).astimezone(MX)
     ch = NAMES.get(it['channel'], it['channel'])
+    links = it.get('links') or {}
+    m = re.search(r'(?:shorts/|youtu\.be/|v=)([\w-]{6,})', links.get('youtube') or '')
+    thumb = f'https://i.ytimg.com/vi/{m.group(1)}/mqdefault.jpg' if m else None
     by_day[str(dt.date())][ch].append({'video': it['video'], 'time': dt.strftime('%H:%M'),
-                                      'links': it.get('links') or {}})
+                                      'links': links, 'thumb': thumb})
     hours[(dt.weekday(), dt.hour)] += 1
 
 live = {}

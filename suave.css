@@ -1,0 +1,186 @@
+/* MONITOR DE CANALES — capa suave pastel (aprobada 13 dic 2026)
+   Claro y oscuro en la misma familia: menta, cielo, lavanda, durazno.
+   Fondo con degradado pastel (ni todo blanco ni oscuro en claro),
+   líneas diagonales tenues, órbitas y figuritas sutiles atrás.
+   Nada café, nada gris plano, nada rojo duro. */
+:root{
+  --orb-bg:#f8f6f0; --orb-bg2:#eef4ee;
+  --orb-surface:rgba(255,255,252,.9); --orb-surface-solid:#fffefb;
+  --orb-ink:#2b3a4a; --orb-muted:#6d7f8f;
+  --orb-line:rgba(80,110,130,.18); --orb-line-soft:rgba(80,110,130,.11);
+  --orb-amber:#4f9a94; --orb-copper:#d98a7e; --orb-gold:#7d9fd1;
+  --orb-stage1:#f3f7ee; --orb-stage2:#e6f0ec;
+  --orb-ring:rgba(79,154,148,.35); --orb-ring-soft:rgba(79,154,148,.13);
+  --orb-node:rgba(255,255,252,.95);
+  --orb-shadow:0 14px 34px rgba(90,120,130,.12);
+  --orb-ok:#5da88a;
+  --c-teal:#4f9a94; --c-coral:#d98a7e; --c-violet:#9a8fd0;
+  --c-green:#6cb08d; --c-blue:#7d9fd1; --c-pink:#d98bb0; --c-sun:#dfb36a;
+  --pastel-mint:#e3f0e6; --pastel-sky:#e4edf7; --pastel-lav:#ece8f6;
+  --pastel-peach:#f9ece2; --pastel-rose:#f7e8ee; --pastel-amber:#f7efdb;
+}
+html[data-theme="dark"]{
+  --orb-bg:#131e2a; --orb-bg2:#182635;
+  --orb-surface:rgba(30,45,62,.88); --orb-surface-solid:#1d2e42;
+  --orb-ink:#e8eff5; --orb-muted:#a7b8c6;
+  --orb-line:rgba(160,195,220,.22); --orb-line-soft:rgba(160,195,220,.13);
+  --orb-amber:#7fc4bb; --orb-copper:#e8a894; --orb-gold:#a9c3e8;
+  --orb-stage1:#1d3348; --orb-stage2:#12202f;
+  --orb-ring:rgba(127,196,187,.38); --orb-ring-soft:rgba(127,196,187,.14);
+  --orb-node:rgba(30,45,62,.95);
+  --orb-shadow:0 18px 42px rgba(4,12,22,.45); --orb-ok:#8fd0ae;
+  --c-teal:#7fc4bb; --c-coral:#e8a894; --c-violet:#bcb0e4;
+  --c-green:#8fd0ae; --c-blue:#a9c3e8; --c-pink:#e8aec9; --c-sun:#ecc98c;
+  --pastel-mint:#22392f; --pastel-sky:#22344a; --pastel-lav:#2e2a47;
+  --pastel-peach:#3a2a33; --pastel-rose:#382833; --pastel-amber:#33301f;
+}
+body{background:
+  radial-gradient(980px 560px at 8% -180px, rgba(167,216,190,.55), transparent 66%),
+  radial-gradient(880px 560px at 96% -140px, rgba(196,181,232,.5), transparent 66%),
+  radial-gradient(760px 760px at 92% 42%, rgba(248,201,178,.42), transparent 66%),
+  radial-gradient(680px 680px at 2% 68%, rgba(169,205,238,.4), transparent 66%),
+  repeating-linear-gradient(115deg, transparent 0 46px, rgba(96,140,150,.045) 46px 47px, transparent 47px 92px),
+  radial-gradient(rgba(90,130,140,.06) 1px, transparent 1.4px),
+  linear-gradient(165deg,#eef6ee 0%,#f7f3e8 34%,#f3eef8 68%,#eaf2f8 100%)!important;
+  background-size:auto,auto,auto,auto,auto,22px 22px,auto!important;
+  background-attachment:fixed!important}
+html[data-theme="dark"] body{background:
+  radial-gradient(980px 560px at 8% -180px, rgba(79,154,148,.3), transparent 66%),
+  radial-gradient(880px 560px at 96% -140px, rgba(154,143,208,.28), transparent 66%),
+  radial-gradient(760px 760px at 92% 42%, rgba(217,138,126,.2), transparent 66%),
+  radial-gradient(680px 680px at 2% 68%, rgba(125,159,209,.22), transparent 66%),
+  repeating-linear-gradient(115deg, transparent 0 46px, rgba(170,205,230,.04) 46px 47px, transparent 47px 92px),
+  radial-gradient(rgba(170,205,230,.05) 1px, transparent 1.4px),
+  linear-gradient(165deg,#162635 0%,#1a2438 38%,#211f3a 72%,#142a36 100%)!important;
+  background-size:auto,auto,auto,auto,auto,22px 22px,auto!important;
+  background-attachment:fixed!important}
+/* órbitas + figuritas sutiles atrás (sin tocar legibilidad) */
+body::before{
+  background:
+    repeating-radial-gradient(circle at 50% 0%,transparent 0 118px,var(--orb-ring-soft) 118px 119px,transparent 119px 238px),
+    repeating-radial-gradient(circle at 96% 88%,transparent 0 54px,rgba(154,143,208,.1) 54px 55px,transparent 55px 110px),
+    repeating-radial-gradient(circle at 3% 78%,transparent 0 42px,rgba(79,154,148,.1) 42px 43px,transparent 43px 86px)!important;
+  opacity:.8}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background:
+    radial-gradient(circle at 6% 22%, rgba(217,139,176,.28) 0 3px, transparent 4px),
+    radial-gradient(circle at 94% 18%, rgba(79,154,148,.3) 0 3px, transparent 4px),
+    radial-gradient(circle at 88% 64%, rgba(223,179,106,.3) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 12% 82%, rgba(125,159,209,.28) 0 2.5px, transparent 3.5px),
+    linear-gradient(rgba(154,143,208,.22),rgba(154,143,208,.22)) 4% 44%/26px 1.5px no-repeat,
+    linear-gradient(rgba(79,154,148,.2),rgba(79,154,148,.2)) 96% 38%/34px 1.5px no-repeat,
+    linear-gradient(rgba(217,138,126,.2),rgba(217,138,126,.2)) 92% 86%/22px 1.5px no-repeat}
+@media(prefers-reduced-motion:reduce){body::before,body::after{opacity:.4}}
+.pagenav a.on{background:linear-gradient(120deg,var(--c-teal),var(--c-blue))!important;
+  box-shadow:0 6px 16px color-mix(in srgb,var(--c-teal) 32%,transparent)}
+.bigcard::before{background:linear-gradient(90deg,var(--c-teal),var(--c-blue),var(--c-violet),var(--c-pink),var(--c-coral),var(--c-sun));opacity:.75}
+a{color:color-mix(in srgb,var(--c-blue) 82%,var(--orb-ink))}
+
+/* --- Encabezado Estadísticas: chips sin rojo --- */
+.ux-chip{border-color:var(--orb-line-soft);background:var(--pastel-sky);color:var(--orb-ink)}
+.ux-chip.warn{background:var(--pastel-amber);color:color-mix(in srgb,#8a6d2f 78%,var(--orb-ink))}
+.ux-chip.ok{background:var(--pastel-mint);color:color-mix(in srgb,#2f6b4c 78%,var(--orb-ink))}
+html[data-theme="dark"] .ux-chip{color:var(--orb-ink)}
+html[data-theme="dark"] .ux-chip.warn{color:#ecd9a8}
+html[data-theme="dark"] .ux-chip.ok{color:#b9e4cb}
+
+/* --- KPI pastel (ux.js pone --k duro inline: se suaviza por posición) --- */
+.ux-summary .ux-kpi:nth-child(1),.ux-verdict .ux-kpi:nth-child(1){--k:#4f9a94!important;background:var(--pastel-mint)}
+.ux-summary .ux-kpi:nth-child(2),.ux-verdict .ux-kpi:nth-child(2){--k:#d98a7e!important;background:var(--pastel-peach)}
+.ux-summary .ux-kpi:nth-child(3),.ux-verdict .ux-kpi:nth-child(3){--k:#9a8fd0!important;background:var(--pastel-lav)}
+.ux-summary .ux-kpi:nth-child(4){--k:#6cb08d!important;background:var(--pastel-sky)}
+.ux-kpi{border-color:color-mix(in srgb,var(--k) 26%,transparent);color:var(--orb-ink)}
+html[data-theme="dark"] .ux-kpi{color:var(--orb-ink)}
+.ux-kpi span{color:var(--orb-muted);opacity:1}
+
+/* --- Zona de canales Estadísticas/Análisis: contenedor y tabs suaves --- */
+.chan-nav{background:color-mix(in srgb,var(--orb-surface-solid) 82%,transparent);
+  border:1px solid var(--orb-line-soft);border-radius:20px;padding:10px 12px!important;
+  box-shadow:0 8px 22px rgba(90,120,130,.08);backdrop-filter:blur(10px)}
+.chan-nav .tab{border-radius:16px;padding:8px 6px!important;color:var(--orb-muted);
+  transition:background .2s ease,color .2s ease,transform .2s ease}
+.chan-nav .tab:hover{background:color-mix(in srgb,var(--c,var(--c-teal)) 9%,transparent);color:var(--orb-ink)}
+.chan-nav .tab.on{background:color-mix(in srgb,var(--c,var(--c-teal)) 15%,var(--orb-surface-solid));
+  color:var(--orb-ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--c-teal)) 30%,transparent)}
+.chan-nav .tab img,.chan-nav .tab .avatar,.chan-nav .tab .chan-ava{
+  box-shadow:0 0 0 2px var(--orb-surface-solid),0 0 0 3.5px color-mix(in srgb,var(--c,var(--c-teal)) 45%,transparent)}
+.chan-nav .tab:focus-visible,.cal-day:focus-visible,.net-btn:focus-visible{
+  outline:2px solid var(--c-teal);outline-offset:2px}
+
+/* --- Tarjetas por red: borde y título suavizados, sin rojo duro --- */
+.netcard2{border-top:3px solid color-mix(in srgb,var(--nc,#4f9a94) 34%,#fff)!important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--nc,#4f9a94) 6%,var(--orb-surface-solid)),var(--orb-surface-solid) 140px)!important;
+  border-left:1px solid var(--orb-line-soft);border-right:1px solid var(--orb-line-soft);border-bottom:1px solid var(--orb-line-soft)}
+html[data-theme="dark"] .netcard2{border-top-color:color-mix(in srgb,var(--nc,#7fc4bb) 45%,#1d2e42)!important}
+.netcard2 h3,.netcard2 .net-name{color:color-mix(in srgb,var(--nc,#4f9a94) 55%,var(--orb-ink))!important}
+.netcard{border-top-color:color-mix(in srgb,var(--c,var(--c-teal)) 52%,#fff)!important}
+html[data-theme="dark"] .netcard{border-top-color:color-mix(in srgb,var(--c,var(--c-teal)) 62%,#1d2e42)!important}
+
+/* --- Portada: fuera la fila fantasma que duplicaba el resumen --- */
+body:not(.stats):not(.analisis) .hstat{display:none!important}
+
+/* --- Calendario: tarjetas de video con miniatura y logos por red --- */
+.cal-total{font-size:11px;font-weight:700;color:var(--orb-muted);margin-left:6px}
+.cal-empty{color:var(--orb-muted)}
+.cal-chan{margin-top:12px}
+.cal-chan>b{font-size:12.5px}
+.cal-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:9px;margin-top:7px}
+.cal-card{display:flex;gap:10px;align-items:stretch;background:var(--orb-surface-solid);
+  border:1px solid var(--orb-line-soft);border-radius:15px;padding:8px;
+  box-shadow:0 5px 14px rgba(90,120,130,.07);transition:transform .18s ease,box-shadow .18s ease}
+.cal-card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(90,120,130,.13)}
+.cal-thumb{width:52px;min-height:74px;object-fit:cover;border-radius:10px;flex:0 0 auto;background:var(--pastel-sky)}
+.cal-nothumb{display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:9px;line-height:1.3;color:var(--orb-muted);background:var(--pastel-lav);padding:4px}
+.cal-meta{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.cal-time{font-size:10.5px;font-weight:800;color:var(--c-teal);font-variant-numeric:tabular-nums}
+.cal-name{font-size:12px;font-weight:650;line-height:1.35;color:var(--orb-ink);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cal-nets{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:4px}
+.net-btn{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:750;
+  padding:4px 8px 4px 6px;border-radius:999px;text-decoration:none;line-height:1;
+  border:1px solid var(--orb-line-soft);background:color-mix(in srgb,currentColor 8%,transparent);
+  transition:transform .15s ease,background .15s ease}
+.net-btn svg{width:14px;height:14px;flex:0 0 auto}
+a.net-btn:hover{transform:translateY(-1px);background:color-mix(in srgb,currentColor 17%,transparent)}
+.net-instagram{color:#d62976}.net-facebook{color:#1877F2}
+.net-threads{color:#111}
+.net-youtube{color:#e62117}
+html[data-theme="dark"] .net-instagram{color:#f06aa9}
+html[data-theme="dark"] .net-facebook{color:#6aa9f8}
+html[data-theme="dark"] .net-threads{color:#f5f5f5}
+html[data-theme="dark"] .net-youtube{color:#ff6b5e}
+.net-btn svg{width:17px;height:17px}
+.net-btn.off{color:var(--orb-muted);opacity:.38;cursor:default;background:transparent;filter:grayscale(1)}
+.cal-day.has{background:var(--pastel-mint)}
+.cal-day.sel{background:linear-gradient(135deg,var(--c-teal),var(--c-blue));color:#fff}
+.cal-day.today{outline-color:var(--c-sun)}
+.m-dot.on{background:linear-gradient(135deg,var(--c-teal),var(--c-green))}
+.m-bar i{background:linear-gradient(90deg,var(--c-teal),var(--c-green))}
+.m-count{color:var(--c-teal)}
+
+/* --- Heatmap en familia pastel (antes azul duro vía --orb-gold) --- */
+.heat h3{color:var(--c-violet)!important}
+.heat td{background:var(--pastel-lav)}
+
+@media(max-width:640px){
+  .cal-cards{grid-template-columns:1fr}
+  .cal-thumb{width:46px;min-height:66px}
+  .chan-nav{border-radius:16px;padding:8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .cal-card,.net-btn,.chan-nav .tab{transition:none!important}
+  .cal-card:hover,a.net-btn:hover{transform:none}
+}
+/* simulador monetización: menos hueco, barras suaves */
+.sim-chart-wrap{max-height:300px}
+.sim-rows .hbf,.sim-row .hbf{filter:saturate(.62) brightness(1.06)}
+html[data-theme="dark"] .ux-chip.warn{background:var(--pastel-amber);border-color:color-mix(in srgb,var(--c-sun) 35%,transparent)}
+html[data-theme="dark"] .ux-chip.ok{background:var(--pastel-mint)}
+html[data-theme="dark"] .warn{background:var(--pastel-amber);border-color:color-mix(in srgb,var(--c-sun) 35%,transparent)}
+@media(max-width:900px){
+  .chan-nav{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none}
+  .chan-nav::-webkit-scrollbar{display:none}
+  .chan-nav .tab{flex:0 0 auto}
+}
