@@ -141,7 +141,7 @@ function initCoverage(){
   var txt=sub?sub.textContent.replace(/\s+/g,' ').trim():'';
   var date=(txt.match(/(\d{1,2} dic 2026[^·]*)/)||[])[1];
   var pill=document.createElement('div');pill.className='updated-pill';
-  pill.textContent='Actualizado: '+(date?date.trim():(page==='envivo.html'?'en vivo, se revisa cada minuto':'última lectura guardada'));
+  pill.textContent='Actualizado '+(date?date.trim():(page==='envivo.html'?'en vivo':'última lectura'));
   var chips=document.querySelector('.ux-chips');
   if(chips)chips.insertAdjacentElement('beforebegin',pill);else h1.insertAdjacentElement('afterend',pill);
   var map={IG:'Instagram',FB:'Facebook',Threads:'Threads',YT:'YouTube'};
@@ -150,14 +150,15 @@ function initCoverage(){
     var m=chip.textContent.trim().match(/^(IG|FB|Threads|YT)\s+(\d+)\/(\d+)$/);
     if(!m)return;
     var n=+m[2],total=+m[3],name=map[m[1]];
-    chip.textContent=n===0?name+': sin lectura nueva (0 de '+total+' canales)':name+': leídos '+n+' de '+total+' canales';
-    chip.title='Cobertura de lectura: cuántos canales se pudieron leer en '+name+' en esta actualización.';
+    chip.textContent=name+' '+n+'/'+total;
+    chip.title='Cobertura '+name+': '+n+' de '+total+' canales leídos en esta actualización.'+(n===0?' Se conserva la última lectura guardada.':'');
     if(n===0)anyZero=true;
   });
-  if(anyZero&&!document.querySelector('.coverage-note')){
-    var note=document.createElement('p');note.className='coverage-note';
-    note.innerHTML='<b>Cómo leer la cobertura:</b> “0 de 8 canales” no significa cero vistas ni cero seguidores. Significa que esa red no se pudo leer de nuevo en esta actualización, así que la página conserva la última lectura guardada y lo dice sin inventar cifras.';
-    (chips||pill).insertAdjacentElement('afterend',note);
+  if(anyZero&&!document.querySelector('.coverage-footnote')){
+    var note=document.createElement('p');note.className='coverage-footnote';
+    note.textContent='Cobertura 0/8: esa red no se pudo leer de nuevo; se conserva la última lectura guardada.';
+    var foot=document.querySelector('footer');
+    if(foot)foot.insertAdjacentElement('afterend',note);else document.body.appendChild(note);
   }
 }
 function initEvoGuides(){
