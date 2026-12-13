@@ -314,3 +314,150 @@ html[data-theme="dark"] .heat-hours td.h3{background:#334a7d}html[data-theme="da
 .cal-head{gap:8px;flex-wrap:wrap}
 .cal-day{min-width:0}
 .mision,.heat{max-width:100%;overflow:hidden}
+
+/* ---------- En vivo: órbita limpia, sin capas encimadas ---------- */
+body.envivo .radar-sec:has(>#radar-current){padding:16px!important;overflow:hidden}
+body.envivo #radar-current{display:flex;flex-direction:column;gap:14px;min-width:0}
+body.envivo .radar-air{
+  display:block!important;position:relative;height:520px!important;min-height:520px;
+  border-radius:32px!important;overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(560px 360px at 50% 42%,rgba(255,255,255,.82),transparent 68%),
+    radial-gradient(420px 300px at 8% 8%,rgba(191,230,220,.72),transparent 70%),
+    radial-gradient(420px 300px at 94% 12%,rgba(207,220,245,.78),transparent 70%),
+    radial-gradient(460px 320px at 88% 96%,rgba(243,201,220,.58),transparent 72%),
+    linear-gradient(145deg,#eef8f3,#eaf2fb 48%,#f2eefb)!important;
+  border:1px solid rgba(125,159,209,.24)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 18px 42px rgba(91,122,153,.14)!important}
+html[data-theme="dark"] body.envivo .radar-air{
+  background:
+    radial-gradient(560px 360px at 50% 42%,rgba(125,159,209,.20),transparent 68%),
+    radial-gradient(420px 300px at 8% 8%,rgba(43,106,92,.42),transparent 70%),
+    radial-gradient(420px 300px at 94% 12%,rgba(51,74,125,.48),transparent 70%),
+    radial-gradient(460px 320px at 88% 96%,rgba(107,64,89,.38),transparent 72%),
+    linear-gradient(145deg,#12242e,#14243d 52%,#211d3d)!important;
+  border-color:rgba(168,196,220,.22)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 46px rgba(0,0,0,.38)!important}
+body.envivo .radar-air::before{
+  width:min(430px,72vw)!important;height:min(430px,72vw)!important;top:43%!important;
+  border:1.5px dashed rgba(91,140,180,.42)!important;background:none!important;
+  animation:envivoOrbitSpin 46s linear infinite!important;z-index:0}
+body.envivo .radar-air::after{
+  width:min(330px,56vw)!important;height:min(330px,56vw)!important;top:43%!important;
+  border:1px solid rgba(139,127,212,.28);border-radius:50%;
+  background:conic-gradient(from 20deg,transparent 0 72%,rgba(125,211,192,.20) 86%,transparent 100%)!important;
+  -webkit-mask:none!important;mask:none!important;
+  animation:envivoOrbitSpinReverse 34s linear infinite!important;z-index:0}
+@keyframes envivoOrbitSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes envivoOrbitSpinReverse{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+body.envivo .radar-cover-wrap{
+  left:50%!important;top:43%!important;width:132px!important;z-index:3;
+  transform:translate(-50%,-50%)!important;animation:envivoBreathe 4.8s ease-in-out infinite!important}
+@keyframes envivoBreathe{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-51%) scale(1.018)}}
+body.envivo .radar-cover,body.envivo .radar-cover-fb{
+  width:132px!important;aspect-ratio:9/16;border-radius:24px!important;
+  box-shadow:0 24px 48px rgba(51,65,85,.28),0 0 0 6px rgba(255,255,255,.55),0 0 0 7px rgba(125,159,209,.24)!important}
+html[data-theme="dark"] body.envivo .radar-cover,html[data-theme="dark"] body.envivo .radar-cover-fb{
+  box-shadow:0 24px 48px rgba(0,0,0,.48),0 0 0 6px rgba(20,36,61,.72),0 0 0 7px rgba(168,196,220,.24)!important}
+body.envivo .radar-cover-wrap::before,body.envivo .radar-cover-wrap::after{inset:-16px;border-radius:32px;border-color:rgba(91,140,180,.34)}
+body.envivo .radar-cover-live{bottom:-14px;background:linear-gradient(120deg,#7dd3c0,#7d9fd1 55%,#b8a7e8)!important;color:#10233a!important;box-shadow:0 10px 22px rgba(91,122,153,.28)!important}
+body.envivo .radar-air-body{position:absolute;inset:0;z-index:2;pointer-events:none}
+body.envivo .radar-air-chan{bottom:104px!important;color:#5b7a99!important}
+html[data-theme="dark"] body.envivo .radar-air-chan{color:#a8c4dc!important}
+body.envivo .radar-air-vid{bottom:58px!important;width:min(560px,72%)!important;font-size:20px!important}
+body.envivo .radar-elapsed{bottom:34px!important}
+body.envivo .radar-belt{display:none!important}
+body.envivo .radar-steps{position:absolute;inset:0;z-index:4;pointer-events:none}
+body.envivo .radar-step{
+  width:118px!important;padding:10px 7px 9px!important;border-radius:22px!important;
+  background:rgba(255,255,255,.72)!important;border:1px solid rgba(125,159,209,.24)!important;
+  box-shadow:0 14px 30px rgba(91,122,153,.16),inset 0 1px 0 rgba(255,255,255,.8)!important;
+  backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);
+  animation:envivoNodeFloat 7s ease-in-out infinite}
+html[data-theme="dark"] body.envivo .radar-step{
+  background:rgba(20,36,61,.72)!important;border-color:rgba(168,196,220,.22)!important;
+  box-shadow:0 16px 34px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.08)!important}
+@keyframes envivoNodeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+body.envivo .radar-step:nth-child(1){left:12%!important;top:12%!important;animation-delay:-1s}
+body.envivo .radar-step:nth-child(2){right:12%!important;top:12%!important;animation-delay:-2.6s}
+body.envivo .radar-step:nth-child(3){right:12%!important;bottom:18%!important;animation-delay:-4.1s}
+body.envivo .radar-step:nth-child(4){left:12%!important;bottom:18%!important;animation-delay:-5.4s}
+body.envivo .radar-steps.orb-3 .radar-step:nth-child(3){left:50%!important;right:auto!important;bottom:17%!important;transform:translateX(-50%)}
+body.envivo .r-logo-wrap{width:46px;height:46px}
+body.envivo .r-ring{width:46px;height:46px}
+body.envivo .r-logo{width:34px;height:34px}
+body.envivo .r-step-name{font-size:12.5px}
+body.envivo .r-step-msg{display:none!important}
+body.envivo .r-step-bar{width:54px;height:3px}
+body.envivo .radar-step.pend{opacity:.82}
+body.envivo .radar-step.up{animation:envivoNodeFloat 7s ease-in-out infinite,envivoNodeGlow 2.4s ease-out infinite}
+@keyframes envivoNodeGlow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--nc) 34%,transparent),0 14px 30px rgba(91,122,153,.16)}100%{box-shadow:0 0 0 16px transparent,0 14px 30px rgba(91,122,153,.16)}}
+/* Barra fina debajo del escenario: pastel, sin arcoíris duro */
+body.envivo .radar-progress{
+  position:relative;z-index:1;margin:0!important;padding:13px 15px 12px!important;border-radius:22px!important;
+  background:linear-gradient(120deg,rgba(217,239,226,.78),rgba(220,234,250,.82) 48%,rgba(238,231,250,.78))!important;
+  border:1px solid rgba(125,159,209,.22)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 12px 28px rgba(91,122,153,.12)!important}
+html[data-theme="dark"] body.envivo .radar-progress{
+  background:linear-gradient(120deg,rgba(35,66,55,.72),rgba(32,52,84,.78) 52%,rgba(58,48,92,.72))!important;
+  border-color:rgba(168,196,220,.2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 32px rgba(0,0,0,.34)!important}
+body.envivo .rp-top{margin-bottom:9px}
+body.envivo .rp-status{font-size:13px}
+body.envivo .rp-pct{font-size:20px;color:#33536f}
+html[data-theme="dark"] body.envivo .rp-pct{color:#dbeafe}
+body.envivo .rp-track{height:8px!important;background:rgba(91,122,153,.16)!important;box-shadow:inset 0 1px 2px rgba(51,65,85,.14)!important}
+body.envivo .rp-fill{
+  background:linear-gradient(90deg,#8fd8c2,#8fc7e8 42%,#b8a7e8 74%,#f2b8cf)!important;
+  background-size:180% 100%!important;animation:rpFlow 5s linear infinite!important}
+body.envivo .rp-fill::after{opacity:.55}
+body.envivo .rp-nets{gap:6px;margin-top:10px}
+body.envivo .rp-net{padding:6px 7px;background:rgba(255,255,255,.58)!important;border-color:rgba(125,159,209,.2)!important}
+html[data-theme="dark"] body.envivo .rp-net{background:rgba(15,28,48,.58)!important}
+body.envivo .rp-net.done{background:rgba(191,230,220,.78)!important}
+html[data-theme="dark"] body.envivo .rp-net.done{background:rgba(43,106,92,.62)!important}
+body.envivo .rp-sub{font-size:11px;margin-top:8px}
+body.envivo .radar-rest{height:360px!important;border-radius:32px!important;
+  background:radial-gradient(420px 300px at 50% 46%,rgba(255,255,255,.8),transparent 68%),linear-gradient(145deg,#eef8f3,#eaf2fb 52%,#f2eefb)!important;
+  border:1px solid rgba(125,159,209,.24)!important}
+html[data-theme="dark"] body.envivo .radar-rest{background:radial-gradient(420px 300px at 50% 46%,rgba(125,159,209,.2),transparent 68%),linear-gradient(145deg,#12242e,#14243d 55%,#211d3d)!important}
+@media(max-width:900px){
+  body.envivo .radar-air{height:540px!important;min-height:540px}
+  body.envivo .radar-step:nth-child(1),body.envivo .radar-step:nth-child(4){left:5%!important}
+  body.envivo .radar-step:nth-child(2),body.envivo .radar-step:nth-child(3){right:5%!important}
+  body.envivo .radar-air-vid{width:66%!important}
+}
+@media(max-width:640px){
+  body.envivo .radar-sec:has(>#radar-current){padding:12px!important}
+  body.envivo .radar-air{height:560px!important;min-height:560px;border-radius:26px!important}
+  body.envivo .radar-air::before{width:310px!important;height:310px!important;top:41%!important}
+  body.envivo .radar-air::after{width:232px!important;height:232px!important;top:41%!important}
+  body.envivo .radar-cover-wrap{width:98px!important;top:41%!important}
+  body.envivo .radar-cover,body.envivo .radar-cover-fb{width:98px!important;border-radius:19px!important}
+  body.envivo .radar-step{width:84px!important;padding:8px 4px 7px!important;border-radius:18px!important}
+  body.envivo .radar-step:nth-child(1){left:3%!important;top:8%!important}
+  body.envivo .radar-step:nth-child(2){right:3%!important;top:8%!important}
+  body.envivo .radar-step:nth-child(3){right:3%!important;bottom:23%!important}
+  body.envivo .radar-step:nth-child(4){left:3%!important;bottom:23%!important}
+  body.envivo .r-logo-wrap{width:40px;height:40px}
+  body.envivo .r-ring{width:40px;height:40px}
+  body.envivo .r-logo{width:30px;height:30px}
+  body.envivo .r-step-name{font-size:11px}
+  body.envivo .r-step-lbl{font-size:8px;padding:2px 6px}
+  body.envivo .r-step-bar{display:none!important}
+  body.envivo .radar-air-chan{bottom:116px!important;font-size:11px}
+  body.envivo .radar-air-vid{bottom:64px!important;width:92%!important;font-size:17px!important}
+  body.envivo .radar-elapsed{bottom:38px!important}
+  body.envivo .rp-nets{grid-template-columns:repeat(4,1fr)!important}
+  body.envivo .rp-net{font-size:0!important;padding:7px 4px!important}
+  body.envivo .rp-net svg{width:18px;height:18px}
+  body.envivo .rp-net.done::after{font-size:11px}
+}
+@media(max-width:380px){
+  body.envivo .radar-step{width:78px!important}
+  body.envivo .radar-cover-wrap{width:92px!important}
+  body.envivo .radar-cover,body.envivo .radar-cover-fb{width:92px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body.envivo .radar-air::before,body.envivo .radar-air::after,body.envivo .radar-cover-wrap,
+  body.envivo .radar-step,body.envivo .radar-step.up,body.envivo .rp-fill,body.envivo .rp-fill::after{animation:none!important}
+}

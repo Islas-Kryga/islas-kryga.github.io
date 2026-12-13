@@ -95,11 +95,11 @@ function decorateProgress(){
     if(done>=total){status='Completado en todas las redes';sub='Todas las redes que aplican ya quedaron listas.';}
     else if(up){status='Subiendo a '+NET_NAME[up]+'…';sub=done+' de '+total+' redes listas. El porcentaje cuenta redes terminadas, no inventa avance dentro de la subida.';}
     else{status='Conectando con las redes…';sub='Esperando el primer estado real de publicación.';}
-    var belt=host.querySelector('.radar-belt');
     var wrap=document.createElement('div'); wrap.innerHTML=progressHtml(states,false,status,sub);
     var node=wrap.firstChild;
-    if(belt)belt.insertAdjacentElement('afterend',node);
-    else{var list=host.querySelector('.radar-steps'); if(list)list.insertAdjacentElement('beforebegin',node); else host.appendChild(node);}
+    var air=host.querySelector('.radar-air,.radar-rest');
+    if(air)air.insertAdjacentElement('afterend',node);
+    else host.appendChild(node);
     return;
   }
   if(/conectando|checan|leyendo|cargando/i.test(text)){
