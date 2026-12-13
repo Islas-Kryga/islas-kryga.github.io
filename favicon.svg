@@ -1,9 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- Monitor de Canales — favicon v54 (8 dic 2026): monitor en vivo, colores de la pagina -->
-  <rect width="64" height="64" rx="14" fill="#0f172a"/>
-  <rect x="11" y="13" width="42" height="27" rx="4" fill="#0284c7" stroke="#38bdf8" stroke-width="2.5"/>
-  <polygon points="26,21 26,32 36,26.5" fill="#ffffff"/>
-  <rect x="29" y="40" width="6" height="5" fill="#38bdf8"/>
-  <rect x="21" y="45" width="22" height="4.5" rx="2.25" fill="#38bdf8"/>
-  <circle cx="46" cy="19" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Monitor de Canales">
+  <defs>
+    <linearGradient id="tile" x1="8" y1="88" x2="88" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2f8f86"/><stop offset=".38" stop-color="#5b8fd6"/>
+      <stop offset=".68" stop-color="#8b7fd4"/><stop offset="1" stop-color="#d96a9b"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="14" y1="78" x2="82" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b9ead9"/><stop offset=".5" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f6c9dc"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="88" height="88" rx="24" fill="url(#tile)"/>
+  <rect x="4" y="4" width="88" height="88" rx="24" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="2"/>
+  <ellipse cx="48" cy="48" rx="31" ry="15" fill="none" stroke="url(#ring)" stroke-width="4" transform="rotate(-24 48 48)"/>
+  <ellipse cx="48" cy="48" rx="31" ry="15" fill="none" stroke="#ffffff" stroke-opacity=".42" stroke-width="2.4" transform="rotate(34 48 48)"/>
+  <circle cx="48" cy="48" r="14" fill="#ffffff"/>
+  <path d="M43 40.5v15l13-7.5z" fill="#315b7d"/>
+  <circle cx="20" cy="61" r="5" fill="#1877F2" stroke="#fff" stroke-width="2"/>
+  <circle cx="76" cy="35" r="5" fill="#e62117" stroke="#fff" stroke-width="2"/>
+  <circle cx="68" cy="72" r="4.4" fill="#111111" stroke="#fff" stroke-width="2"/>
+  <circle cx="29" cy="25" r="4.4" fill="#d62976" stroke="#fff" stroke-width="2"/>
 </svg>
