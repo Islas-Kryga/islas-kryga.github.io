@@ -1362,16 +1362,6 @@ function liveApply(d){
  if(raw===LIVE_LAST){liveRenderBigcard(LIVE_LAST_DATA);return;}
  LIVE_LAST=raw;liveUpdate(d);
 }
-function liveTick(){
- if(LIVE_INFLIGHT)return Promise.resolve();
- LIVE_INFLIGHT=true;
- var url=LIVE_URL+(LIVE_FALLBACK?'':'&since='+LIVE_SINCE+'&wait=25');
- return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){
-  LIVE_INFLIGHT=false;
-  LIVE_PUSH_FAILS=0;LIVE_FALLBACK=false;
-  liveApply(d);
- }).catch(function(err){LIVE_INFLIGHT=false;LIVE_PUSH_FAILS++;if(LIVE_PUSH_FAILS>=3)LIVE_FALLBACK=true;console.warn('[live] poll fallido:',err);});
-}
 function liveWsConnect(){
  if(LIVE_WS&&(LIVE_WS.readyState===0||LIVE_WS.readyState===1))return;
  var ws=null;
@@ -1390,15 +1380,6 @@ function liveWsBackoff(){
  var delay=LIVE_WS_FAILS===1?5000:(LIVE_WS_FAILS===2?15000:30000);
  setTimeout(function(){ liveWsConnect(); },delay);
 }
-function liveLoop(){
- if(LIVE_WS&&LIVE_WS.readyState===1){ LIVE_PUSH=true; LIVE_TIMER=setTimeout(liveLoop,60000); return; }
- LIVE_PUSH=false;
- liveTick().then(function(){
-  liveWsConnect();
-  var delay=LIVE_FALLBACK?60000:(LIVE_SINCE>0?0:60000);
-  LIVE_TIMER=setTimeout(liveLoop,delay);
- });
-}
-function liveStart(){if(LIVE_TIMER)return;liveWsConnect();liveLoop();if(!LIVE_WAKE_BOUND){LIVE_WAKE_BOUND=true;document.addEventListener('visibilitychange',function(){if(!document.hidden){liveWsConnect();liveTick();}});window.addEventListener('pageshow',function(){liveWsConnect();liveTick();});window.addEventListener('focus',function(){liveWsConnect();liveTick();});}}
+function liveStart(){if(LIVE_TIMER)return;LIVE_TIMER=1;liveWsConnect();if(!LIVE_WAKE_BOUND){LIVE_WAKE_BOUND=true;document.addEventListener('visibilitychange',function(){if(!document.hidden)liveWsConnect();});window.addEventListener('pageshow',function(){liveWsConnect();});window.addEventListener('focus',function(){liveWsConnect();});}} /* SOLO push (Julio 13 dic): sin sondeo ni long-poll; reconexion WebSocket con backoff */
 document.addEventListener('DOMContentLoaded',function(){siteApplyLang();liveStart();});
 </script><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="net-ig-grad" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".62" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs></svg><script src="orbita.js?v=marca2-20261213-0330"></script><script src="orbita-fase2.js?v=marca2-20261213-0330"></script><script src="color.js?v=marca2-20261213-0330"></script><script src="ux.js?v=marca2-20261213-0330"></script><script src="suave.js?v=marca2-20261213-0330"></script><script src="responsive.js?v=marca2-20261213-0330"></script><script src="marca2.js?v=marca2-20261213-0330"></script></body></html>

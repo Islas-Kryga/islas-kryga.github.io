@@ -121,7 +121,6 @@ function buildOrbit(){
   });
 }
 new MutationObserver(function(){buildOrbit();}).observe(document.body,{childList:true,subtree:true});
-setInterval(buildOrbit,2000);
 
 /* ---------- Resumen de monetización (datos reales del DOM) ---------- */
 function monetSummary(){
