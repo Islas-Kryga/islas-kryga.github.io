@@ -184,3 +184,35 @@ html[data-theme="dark"] .warn{background:var(--pastel-amber);border-color:color-
   .chan-nav::-webkit-scrollbar{display:none}
   .chan-nav .tab{flex:0 0 auto}
 }
+
+/* --- Patrones UI actuales: sticky glass, segmented, bento, bottom sheet --- */
+.pagenav{position:sticky;top:10px;z-index:60;
+  background:color-mix(in srgb,var(--orb-surface-solid) 78%,transparent)!important;
+  border:1px solid var(--orb-line-soft);backdrop-filter:blur(16px) saturate(1.25);
+  box-shadow:0 10px 28px rgba(80,110,130,.13)}
+.chan-nav{position:sticky;top:64px;z-index:55;
+  background:color-mix(in srgb,var(--orb-surface-solid) 80%,transparent)!important;
+  backdrop-filter:blur(16px) saturate(1.25)}
+.fbtns{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;border-radius:999px;
+  background:color-mix(in srgb,var(--orb-surface-solid) 72%,transparent);
+  border:1px solid var(--orb-line-soft);backdrop-filter:blur(10px)}
+.fbtn{border:0!important;border-radius:999px!important;background:transparent!important;
+  color:var(--orb-muted)!important;padding:6px 12px!important;transition:background .18s ease,color .18s ease}
+.fbtn.on{background:linear-gradient(120deg,var(--c-teal),var(--c-blue))!important;color:#fff!important;
+  box-shadow:0 5px 14px color-mix(in srgb,var(--c-teal) 30%,transparent)}
+.ux-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ux-kpi{border-radius:20px!important;backdrop-filter:blur(8px);
+  box-shadow:0 8px 22px rgba(80,110,130,.08)}
+.card,.bigcard,.section{background:color-mix(in srgb,var(--orb-surface-solid) 88%,transparent)!important;
+  backdrop-filter:blur(10px);border:1px solid var(--orb-line-soft)!important}
+.modal-overlay{background:rgba(35,50,65,.42)!important;backdrop-filter:blur(8px)}
+.modal-panel{background:var(--orb-surface-solid)!important;border:1px solid var(--orb-line-soft);
+  border-radius:24px!important;box-shadow:0 24px 60px rgba(35,50,65,.28)!important}
+@media(max-width:640px){
+  .pagenav{top:6px;border-radius:22px!important}
+  .chan-nav{top:112px}
+  .ux-summary{grid-template-columns:repeat(2,1fr)}
+  .modal-overlay{align-items:flex-end!important}
+  .modal-panel{width:100%!important;max-height:88vh!important;border-radius:26px 26px 0 0!important}
+}
+@media(prefers-reduced-motion:reduce){.fbtn{transition:none!important}}
