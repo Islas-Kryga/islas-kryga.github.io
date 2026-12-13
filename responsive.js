@@ -227,7 +227,7 @@ function renderHeatChannel(){
     +'<div class="heat-explain"><b>Cómo leerlo:</b> cada tarjeta es una red. El número grande son vistas registradas; el porcentaje dice qué parte del canal viene de esa red; la barra y el fondo se llenan más donde hay más vistas. Abajo, cada cuadrito es día + hora y el número dice cuántos videos se registraron ahí.</div>'
     +'<div class="heat-nets">'+cards+'</div>'
     +'<p class="heat-verdict">'+(max?('<b>'+esc(best)+'</b> es la red más fuerte de '+esc(name)+' en esta lectura, con <b>'+max.toLocaleString('es-MX')+'</b> vistas registradas.'):'Sin dato de vistas por red para '+esc(name)+' en esta lectura.')+'</p>'
-    +'<div class="heat-hours"><h3>Hora × día de publicación — '+esc(name)+'</h3>'
+    +dayHeatHtml(name)+'<div class="heat-hours"><h3>Hora × día de publicación — '+esc(name)+'</h3>'
     +(hours.total?'<table aria-label="Videos registrados por día y hora de '+esc(name)+'"><tr><th></th>'+Array.from({length:24},function(_,h){return '<th>'+(h%3===0?h+'h':'')+'</th>';}).join('')+'</tr>'+hourRows+'</table>'
       :'<p class="cal-empty">Sin registro de horarios para este canal en la fuente disponible.</p>')
     +'</div>';
@@ -243,8 +243,174 @@ function initHeatChannel(){
   });
 }
 
+function timelineSlots(labels){
+  var months={ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,oct:9,nov:10,dic:11};
+  var parsed=labels.map(function(l){var m=l.match(/(\d+)\s+(\w+)\s+·\s+(\w+)/);return m?{day:+m[1],month:months[m[2]],part:m[3],label:l}:null;}).filter(Boolean);
+  if(!parsed.length)return labels.map(function(l,i){return{label:l,index:i};});
+  var first=parsed[0],last=parsed[parsed.length-1];
+  var start=new Date(2026,first.month,first.day),end=new Date(2026,last.month,last.day),slots=[];
+  var byKey={};labels.forEach(function(l,i){byKey[l]=i;});
+  var monthNames=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  for(var d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
+    ['mañana','tarde'].forEach(function(part){
+      var label=d.getDate()+' '+monthNames[d.getMonth()]+' · '+part;
+      var alt=part==='mañana'?d.getDate()+' '+monthNames[d.getMonth()]+' · mediodía':d.getDate()+' '+monthNames[d.getMonth()]+' · noche';
+      var idx=byKey[label]!=null?byKey[label]:(byKey[alt]!=null?byKey[alt]:null);
+      slots.push({label:idx!=null?labels[idx]:label,index:idx,gap:idx==null});
+    });
+  }
+  return slots;
+}
+function expandedSeries(labels,values){return timelineSlots(labels).map(function(s){return s.index==null?null:(values[s.index]==null?null:values[s.index]);});}
+function activeChannelKey(){var p=document.querySelector('.panel.on');return p?p.id.replace('panel-',''):null;}
+function dayHeatHtml(name){
+  var key=activeChannelKey(),D=window.EVO&&window.EVO[key];if(!D)return '';
+  var slots=timelineSlots(D.labels),order=['Instagram','Facebook','YouTube','Threads'];
+  var rows=order.map(function(net){
+    var vals=expandedSeries(D.labels,D[net]||[]),nums=vals.filter(function(v){return v!=null&&v>0;});
+    var min=Math.min.apply(null,nums.concat([0])),max=Math.max.apply(null,nums.concat([0]));
+    var cells=slots.map(function(slot,i){
+      var v=vals[i];
+      if(v==null)return '<i class="day-heat-cell gap" title="'+esc(slot.label)+' · '+net+': sin lectura (hueco honesto)"></i>';
+      var t=max>min?(Math.log10(v+1)-Math.log10(min+1))/(Math.log10(max+1)-Math.log10(min+1)):1;
+      var prev=null,prevLabel='';
+      for(var j=i-1;j>=0;j--){if(vals[j]!=null){prev=vals[j];prevLabel=slots[j].label;break;}}
+      var delta=prev==null?'primera lectura':((v-prev>=0?'+':'')+(v-prev).toLocaleString('es-MX')+' vs '+prevLabel);
+      return '<i class="day-heat-cell" style="--nc:'+NET_COLOR[net.toLowerCase()]+';--a:'+(0.16+t*0.84).toFixed(2)+'" title="'+esc(slot.label)+' · '+net+': '+v.toLocaleString('es-MX')+' vistas · '+esc(delta)+'"></i>';
+    }).join('');
+    return '<div class="day-heat-row"><span style="--nc:'+NET_COLOR[net.toLowerCase()]+'">'+LOGOS[net.toLowerCase()]+net+'</span><div class="day-heat-cells">'+cells+'</div></div>';
+  }).join('');
+  var gaps=slots.filter(function(s){return s.gap;}).length;
+  return '<div class="day-heat"><h3>Día a día — mañana y tarde</h3>'
+    +'<p class="day-heat-note">Cada cuadrito es una lectura de '+esc(name)+'. Color más fuerte = más vistas en esa red. '
+    +(gaps?'Los cuadritos rayados son días sin lectura: hueco honesto, la línea no salta como si nada. ':'')
+    +'Toca o pasa el cursor para ver fecha, vistas y cambio.</p>'+rows
+    +'<div class="day-heat-axis"><span>'+esc(slots[0].label)+'</span><span>'+esc(slots[slots.length-1].label)+'</span></div></div>';
+}
+function installEvolution(){
+  if(!window.EVO)return;
+  window.drawEvo=function(ch,focus){
+    var d=window.EVO[ch],cv=document.getElementById('evo-'+ch);if(!d||!cv)return;
+    if(!window.Chart){
+      var slots0=timelineSlots(d.labels),order0=['Instagram','Facebook','YouTube','Threads'];
+      var all=[];order0.forEach(function(n){expandedSeries(d.labels,d[n]||[]).forEach(function(v){if(v>0)all.push(v);});});
+      var mn=Math.min.apply(null,all.concat([1])),mx=Math.max.apply(null,all.concat([10]));
+      var W=920,H=230,L=58,R=18,T=18,B=34;
+      var X=function(i){return L+i*(W-L-R)/Math.max(1,slots0.length-1);};
+      var Y=function(v){return T+(1-(Math.log10(v)-Math.log10(mn))/(Math.log10(mx)-Math.log10(mn)||1))*(H-T-B);};
+      var paths=order0.map(function(net){
+        var vals=expandedSeries(d.labels,d[net]||[]),segs=[],cur=[];
+        vals.forEach(function(v,i){if(v>0)cur.push([i,v]);else{if(cur.length)segs.push(cur);cur=[];}});
+        if(cur.length)segs.push(cur);
+        var lines=segs.map(function(seg){return '<polyline fill="none" stroke="'+NET_COLOR[net.toLowerCase()]+'" stroke-width="'+(!focus||focus===net?3:1.6)+'" stroke-linejoin="round" stroke-linecap="round" points="'+seg.map(function(p){return X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1);}).join(' ')+'"/>';}).join('');
+        var dots=vals.map(function(v,i){if(!(v>0))return '';var prev=null,pl='';for(var j=i-1;j>=0;j--){if(vals[j]>0){prev=vals[j];pl=slots0[j].label;break;}}
+          var delta=prev==null?'primera lectura':((v-prev>=0?'+':'')+(v-prev).toLocaleString('es-MX')+' vs '+pl);
+          return '<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="3.4" fill="'+NET_COLOR[net.toLowerCase()]+'" stroke="#fff" stroke-width="1.3"><title>'+esc(slots0[i].label)+' · '+net+': '+v.toLocaleString('es-MX')+' vistas · '+esc(delta)+'</title></circle>';}).join('');
+        return lines+dots;
+      }).join('');
+      var legend=order0.map(function(net,i){return '<span class="evo-legend" style="--nc:'+NET_COLOR[net.toLowerCase()]+'"><i></i>'+net+'</span>';}).join('');
+      cv.outerHTML='<div id="evo-'+ch+'" class="evo-svg" role="img" aria-label="Evolución día a día por red, con huecos donde no hubo lectura"><div class="evo-guide">'+legend+'</div><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'
+        +[10,100,1000,10000,100000].filter(function(v){return v>=mn&&v<=mx;}).map(function(v){return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="rgba(120,135,155,.18)"/><text x="4" y="'+(Y(v)+4)+'" font-size="11" fill="currentColor">'+v.toLocaleString('es-MX')+'</text>';}).join('')
+        +paths+'<text x="'+L+'" y="'+(H-8)+'" font-size="11" fill="currentColor">'+esc(slots0[0].label)+'</text><text x="'+(W-R)+'" y="'+(H-8)+'" text-anchor="end" font-size="11" fill="currentColor">'+esc(slots0[slots0.length-1].label)+'</text></svg></div>';
+      var note0=document.getElementById('evo-'+ch).closest('.card').querySelector('.note');
+      if(note0)note0.textContent='Día a día, mañana y tarde cuando hubo lectura. Si falta un día, la línea se corta: hueco honesto, sin salto escondido. Toca un punto para ver fecha, vistas y cambio.';
+      return;
+    }
+    if(window.evoObjs&&window.evoObjs[ch])window.evoObjs[ch].destroy();
+    var slots=timelineSlots(d.labels),labels=slots.map(function(s){return s.label;});
+    var order=['Instagram','Facebook','YouTube','Threads'];
+    var datasets=order.map(function(net){
+      var vals=expandedSeries(d.labels,d[net]||[]).map(function(v){return v!=null&&v>0?v:null;});
+      var active=!focus||focus===net;
+      return{label:net,data:vals,borderColor:NET_COLOR[net.toLowerCase()],backgroundColor:NET_COLOR[net.toLowerCase()],
+        borderWidth:active?3:1.6,pointRadius:active?3.2:2,pointHoverRadius:6,pointBackgroundColor:NET_COLOR[net.toLowerCase()],
+        pointBorderColor:'#fff',pointBorderWidth:1.4,tension:.28,spanGaps:false,fill:false,opacity:active?1:.45};
+    }).filter(function(x){return x.data.some(function(v){return v!=null;});});
+    var dark=document.documentElement.getAttribute('data-theme')==='dark';
+    window.evoObjs=window.evoObjs||{};
+    window.evoObjs[ch]=new Chart(cv,{type:'line',data:{labels:labels,datasets:datasets},options:{
+      responsive:true,maintainAspectRatio:false,interaction:{mode:'nearest',intersect:false},
+      animation:{duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:750,easing:'easeOutQuart'},
+      plugins:{legend:{position:'top',align:'end',labels:{color:dark?'#e8eff5':'#2b3a4a',usePointStyle:true,pointStyle:'line',boxWidth:26,font:{size:12,weight:'700'}}},
+        tooltip:{backgroundColor:'rgba(15,23,42,.94)',titleColor:'#f8fafc',bodyColor:'#e2e8f0',padding:11,cornerRadius:10,displayColors:true,
+          callbacks:{title:function(it){return it[0].label;},
+            label:function(c){
+              var vals=c.dataset.data,v=c.parsed.y,prev=null,prevLabel='';
+              for(var j=c.dataIndex-1;j>=0;j--){if(vals[j]!=null){prev=vals[j];prevLabel=labels[j];break;}}
+              var delta=prev==null?'primera lectura':((v-prev>=0?'+':'')+(v-prev).toLocaleString('es-MX')+' vs '+prevLabel);
+              return ' '+c.dataset.label+': '+v.toLocaleString('es-MX')+' vistas · '+delta;
+            },
+            afterBody:function(it){var s=slots[it[0].dataIndex];return s&&s.gap?'Sin lectura ese día':'';}}}},
+      scales:{y:{type:'logarithmic',title:{display:true,text:'Vistas totales (escala logarítmica)',color:dark?'#a7b8c6':'#6d7f8f',font:{size:11,weight:'700'}},
+          grid:{color:dark?'rgba(167,184,196,.13)':'rgba(109,127,143,.13)'},
+          ticks:{color:dark?'#cbd5e1':'#475569',callback:function(v){return [10,100,1000,10000,100000,1000000].indexOf(v)>=0?v.toLocaleString('es-MX'):'';}}},
+        x:{title:{display:true,text:'Día · mañana / tarde',color:dark?'#a7b8c6':'#6d7f8f',font:{size:11,weight:'700'}},
+          grid:{display:false},ticks:{color:dark?'#cbd5e1':'#475569',maxRotation:0,autoSkip:true,maxTicksLimit:8,
+            callback:function(v){var l=labels[v]||'';return l.replace(' · mañana','').replace(' · tarde','').replace(' · mediodía','').replace(' · noche','');}}}}}});
+    var note=cv.closest('.card')&&cv.closest('.card').querySelector('.note');
+    if(note)note.textContent='Día a día, mañana y tarde cuando hubo lectura. Si falta un día, la línea se corta: hueco honesto, sin salto escondido. Toca un punto para ver fecha, vistas y cambio.';
+  };
+  window.setEvoNet=function(ch,net,btn){
+    var p=document.getElementById('panel-'+ch);
+    if(p)p.querySelectorAll('.evo-btn').forEach(function(b){b.classList.toggle('on',b===btn);});
+    window.drawEvo(ch,net);
+  };
+  var key=activeChannelKey();if(key)window.drawEvo(key,'Instagram');
+}
+function parseViews(txt){var m=String(txt||'').replace(/,/g,'').match(/(\d+(?:\.\d+)?)/);return m?parseFloat(m[1]):0;}
+function enhanceAnalysis(){
+  if(!document.body.classList.contains('analisis'))return;
+  document.querySelectorAll('.panel').forEach(function(panel){
+    var head=panel.querySelector('.chhead-lg .hd');
+    if(head&&!head.dataset.enhanced){
+      head.dataset.enhanced='1';
+      var m=head.innerHTML.match(/^\s*(?:<span[^>]*>)?\s*(@[\w.]+)\s*·\s*([\s\S]*)$/);
+      if(m)head.innerHTML='<span class="chan-handle">'+m[1]+'</span><span class="chan-verdict">'+m[2].replace('</span>','')+'</span>';
+    }
+    var hora=[].find.call(panel.querySelectorAll('p'),function(p){return p.textContent.indexOf('Hora ideal:')>=0;});
+    var topCover=panel.querySelector('.netcard .nsec.top img,.netcard .nsec.top .vthumb-fb,.netcard .nsec.top .vthumb-av-slot');
+    if(hora&&!hora.classList.contains('hora-ideal')){
+      hora.classList.add('hora-ideal');
+      var txt=hora.innerHTML;
+      hora.innerHTML=(topCover?'<span class="hora-thumb">'+topCover.outerHTML+'</span>':'')
+        +'<span class="hora-copy">'+txt+'<small>Evidencia: el video que más pegó del canal. La hora sale de cuándo rindieron mejor, no es una regla fija.</small></span>';
+    }
+    if(panel.querySelector('.compare-visual'))return;
+    var rows=[];
+    panel.querySelectorAll('.netcard').forEach(function(card){
+      var net=(card.querySelector('.neth')||{}).textContent||'';
+      net=net.trim();
+      var top=card.querySelector('.nsec.top'),worst=[].find.call(card.querySelectorAll('.nsec'),function(x){return x.textContent.indexOf('El que menos')>=0;});
+      function item(el,kind){
+        if(!el)return null;
+        var title=(el.querySelector('h4')||{}).textContent||'sin dato';
+        var vv=[].map.call(el.querySelectorAll('.vv'),function(x){return x.textContent;}).join(' ');
+        var views=parseViews((vv.match(/([\d,]+)\s*vistas/)||[])[1]||'');
+        var cover=el.querySelector('img.vthumb,.vthumb-fb,.vthumb-av-slot');
+        return{net:net,kind:kind,title:title.trim(),views:views,cover:cover?cover.outerHTML:''};
+      }
+      var a=item(top,'pegó'),b=item(worst,'no pegó');
+      if(a)rows.push(a);if(b)rows.push(b);
+    });
+    if(!rows.length)return;
+    var max=Math.max.apply(null,rows.map(function(r){return r.views;}).concat([1]));
+    var html='<section class="compare-visual" aria-label="Comparador visual qué pegó y qué no pegó">'
+      +'<div class="compare-head"><h3>Qué pegó vs qué no pegó</h3><p>Portadas y barras en la misma escala logarítmica: se ve la diferencia sin esconder los videos chicos.</p></div>'
+      +'<div class="compare-grid">'+rows.map(function(r){
+        var pct=r.views?Math.max(4,Math.round(Math.log10(r.views+1)/Math.log10(max+1)*100)):0;
+        var good=r.kind==='pegó';
+        return '<article class="compare-item '+(good?'good':'bad')+'" style="--nc:'+(NET_COLOR[r.net.toLowerCase()]||'#7d9fd1')+'">'
+          +'<div class="compare-cover">'+(r.cover||'<div class="vthumb-fb">▶</div>')+'<span>'+esc(r.net)+'</span></div>'
+          +'<div class="compare-body"><b>'+(good?'Sí pegó':'No pegó')+'</b><h4>'+esc(r.title)+'</h4>'
+          +'<div class="compare-bar"><i style="width:'+pct+'%"></i></div>'
+          +'<small>'+(r.views?r.views.toLocaleString('es-MX')+' vistas':'sin dato de vistas')+'</small></div></article>';
+      }).join('')+'</div></section>';
+    var anchor=panel.querySelector('.car-wrap');
+    if(anchor)anchor.insertAdjacentHTML('beforebegin',html);
+  });
+}
 function init(){
-  initNav(); setTimeout(initCoverage,380); initTables(); decorateCalendar(document); decorateProgress(); initEvoGuides(); initHeatChannel(); initToTop();
+  initNav(); setTimeout(initCoverage,380); initTables(); decorateCalendar(document); decorateProgress(); initEvoGuides(); initHeatChannel(); setTimeout(installEvolution,500); enhanceAnalysis(); initToTop();
   var mo=new MutationObserver(function(muts){
     var cal=false,prog=false;
     muts.forEach(function(m){

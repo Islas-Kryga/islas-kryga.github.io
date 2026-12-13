@@ -461,3 +461,55 @@ html[data-theme="dark"] body.envivo .radar-rest{background:radial-gradient(420px
   body.envivo .radar-air::before,body.envivo .radar-air::after,body.envivo .radar-cover-wrap,
   body.envivo .radar-step,body.envivo .radar-step.up,body.envivo .rp-fill,body.envivo .rp-fill::after{animation:none!important}
 }
+
+/* ---------- Día a día: calor + evolución con huecos honestos ---------- */
+.day-heat{margin-top:18px;padding:14px;border-radius:20px;background:linear-gradient(135deg,rgba(220,234,250,.55),rgba(238,231,250,.5));border:1px solid var(--orb-line-soft)}
+html[data-theme="dark"] .day-heat{background:linear-gradient(135deg,rgba(32,52,84,.55),rgba(58,48,92,.48))}
+.day-heat h3{margin:0 0 6px!important;font-size:13px!important;letter-spacing:.08em;text-transform:uppercase;color:var(--c-violet)!important}
+.day-heat-note{margin:0 0 12px;font-size:12px;line-height:1.55;color:var(--orb-muted)}
+.day-heat-row{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;margin:7px 0}
+.day-heat-row>span{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:850;color:var(--orb-ink)}
+.day-heat-row>span svg{width:18px;height:18px}
+.day-heat-cells{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(7px,1fr);gap:2px;min-width:0}
+.day-heat-cell{display:block;height:22px;border-radius:5px;background:var(--nc);opacity:var(--a,.2);transition:transform .16s ease,opacity .16s ease}
+.day-heat-cell:hover{transform:translateY(-2px) scaleY(1.12);opacity:1}
+.day-heat-cell.gap{background:repeating-linear-gradient(45deg,rgba(120,135,155,.28) 0 3px,transparent 3px 6px);border:1px dashed rgba(120,135,155,.45);opacity:.75}
+.day-heat-axis{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0 114px;font-size:10.5px;color:var(--orb-muted);font-weight:750}
+.evo-wrap{height:260px!important;padding:14px!important;border-radius:22px!important}
+@media(max-width:640px){.day-heat{padding:12px}.day-heat-row{grid-template-columns:82px 1fr;gap:7px}.day-heat-axis{margin-left:89px}.day-heat-cell{height:19px;border-radius:4px}.evo-wrap{height:230px!important;padding:10px!important}}
+/* ---------- Análisis: handle, hora ideal y comparador visual ---------- */
+body.analisis .chhead-lg{gap:18px!important;align-items:center}
+body.analisis .chhead-lg .hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:7px;line-height:1.55}
+body.analisis .chan-handle{display:inline-flex;padding:5px 11px;border-radius:999px;background:var(--pastel-sky);border:1px solid var(--orb-line-soft);color:var(--orb-ink);font-weight:850;letter-spacing:.01em}
+body.analisis .chan-verdict{flex:1 1 280px;color:var(--orb-muted)}
+body.analisis .hora-ideal{display:flex!important;align-items:center;gap:14px;margin-top:16px!important;padding:13px 15px;border-radius:20px;background:linear-gradient(120deg,rgba(217,239,226,.72),rgba(220,234,250,.72) 52%,rgba(238,231,250,.68));border:1px solid var(--orb-line-soft);animation:horaIn .65s ease both}
+html[data-theme="dark"] body.analisis .hora-ideal{background:linear-gradient(120deg,rgba(35,66,55,.66),rgba(32,52,84,.7) 52%,rgba(58,48,92,.64))}
+@keyframes horaIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body.analisis .hora-thumb{flex:0 0 auto;width:46px;animation:horaFloat 5s ease-in-out infinite}
+@keyframes horaFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
+body.analisis .hora-thumb .vthumb,body.analisis .hora-thumb .vthumb-fb{width:46px!important;height:82px!important;object-fit:cover;border-radius:12px!important;box-shadow:0 12px 24px rgba(51,65,85,.22)}
+body.analisis .hora-copy{display:flex;flex-direction:column;gap:5px;line-height:1.55}
+body.analisis .hora-copy small{color:var(--orb-muted);font-size:12px}
+.compare-visual{margin:16px 0 18px;padding:15px;border-radius:22px;background:linear-gradient(135deg,rgba(217,239,226,.5),rgba(220,234,250,.55) 50%,rgba(243,201,220,.42));border:1px solid var(--orb-line-soft)}
+html[data-theme="dark"] .compare-visual{background:linear-gradient(135deg,rgba(35,66,55,.5),rgba(32,52,84,.56) 50%,rgba(107,64,89,.42))}
+.compare-head h3{margin:0 0 4px!important;font-size:16px!important}
+.compare-head p{margin:0 0 12px;color:var(--orb-muted);font-size:12.5px;line-height:1.5}
+.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px}
+.compare-item{display:flex;gap:11px;padding:11px;border-radius:18px;background:rgba(255,255,255,.62);border:1px solid color-mix(in srgb,var(--nc) 28%,transparent);box-shadow:0 10px 24px rgba(91,122,153,.1)}
+html[data-theme="dark"] .compare-item{background:rgba(15,28,48,.62)}
+.compare-cover{position:relative;flex:0 0 54px}
+.compare-cover .vthumb,.compare-cover .vthumb-fb,.compare-cover .vthumb-av-slot{width:54px!important;height:96px!important;object-fit:cover;border-radius:13px!important}
+.compare-cover span{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);padding:2px 7px;border-radius:999px;background:var(--nc);color:#fff;font-size:9px;font-weight:850;white-space:nowrap}
+.compare-body{min-width:0;flex:1;padding-bottom:5px}
+.compare-body>b{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#2f7d57}
+.compare-item.bad .compare-body>b{color:#b4556e}
+.compare-body h4{margin:4px 0 9px;font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.compare-bar{height:9px;border-radius:999px;background:rgba(91,122,153,.16);overflow:hidden}
+.compare-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--nc) 55%,#fff),var(--nc));transition:width .8s cubic-bezier(.22,1,.36,1)}
+.compare-item.bad .compare-bar i{background:linear-gradient(90deg,#e8b4c2,#c97b92)}
+.compare-body small{display:block;margin-top:6px;color:var(--orb-muted);font-weight:750;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.compare-grid{grid-template-columns:1fr}.compare-item{padding:10px}body.analisis .hora-ideal{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){body.analisis .hora-ideal,body.analisis .hora-thumb{animation:none!important}.compare-bar i,.day-heat-cell{transition:none!important}}
+
+.evo-svg{width:100%;height:100%;color:var(--orb-muted)}
+.evo-svg svg{width:100%;height:calc(100% - 34px);min-height:180px;display:block}
