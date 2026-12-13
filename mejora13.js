@@ -84,34 +84,25 @@ function livePhrase(){
 /* --- Monetización: selector de canal que actualiza resumen/metas/horas --- */
 function monetSelector(){
   if(!document.body.classList.contains('monet'))return;
-  if($('.m13-chanbar'))return;
   var goals=$$('.goal-card[data-chan]');if(!goals.length)return;
-  var bar=document.createElement('div');bar.className='m13-chanbar';
-  goals.forEach(function(g,i){
-    var name=(g.querySelector('.ghead b')||{}).textContent||g.getAttribute('data-chan');
-    var b=document.createElement('button');b.type='button';b.textContent=name;
-    b.style.setProperty('--c',getComputedStyle(g).getPropertyValue('--c')||'#888');
-    if(i===0)b.classList.add('on');
-    b.addEventListener('click',function(){
-      $$('button',bar).forEach(function(x){x.classList.remove('on');});
-      b.classList.add('on');
-      goals.forEach(function(x){x.classList.toggle('m13-sel',x===g);});
-      $$('table.monet tr').forEach(function(tr){
-        tr.classList.toggle('m13-sel',tr.textContent.indexOf(name)>=0);
-      });
-      var tile=$('#m2-monet .m2-monet-tile');
-      if(tile){
-        var hours=g.textContent.match(/horas 28d[^0-9]*([\d,]+)/i);
-        tile.innerHTML='<b>'+name+'</b><span>canal elegido: revisa sus metas y horas abajo'+(hours?' · '+hours[1]+' h de YouTube en 28 días':'')+'</span>';
+  if(!goals[0].classList.contains('m13-sel'))goals[0].classList.add('m13-sel');
+  if(window.__m13MonetWired)return;window.__m13MonetWired=true;
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest?e.target.closest('.monet-chan-nav .tab'):null;
+    if(!btn)return;
+    var name=btn.textContent.replace(/\s+/g,' ').trim();
+    goals.forEach(function(g){
+      var gn=(g.querySelector('.ghead b')||{}).textContent||'';
+      g.classList.toggle('m13-sel',gn.trim()===name);
+      if(gn.trim()===name){
+        $$('table.monet tr').forEach(function(tr){
+          tr.classList.toggle('m13-sel',tr.textContent.indexOf(name)>=0);});
+        var tile=$('#m2-monet .m2-monet-tile');
+        if(tile){var hours=g.textContent.match(/horas 28d[^0-9]*([\d,]+)/i);
+          tile.innerHTML='<b>'+name+'</b><span>canal elegido: revisa sus metas y horas abajo'+(hours?' · '+hours[1]+' h de YouTube en 28 días':'')+'</span>';}
       }
-      g.scrollIntoView({behavior:'smooth',block:'center'});
     });
-    bar.appendChild(b);
   });
-  var summary=$('#m2-monet');
-  if(summary)summary.appendChild(bar);
-  else{var w=$('.wrap');if(w)w.insertBefore(bar,w.children[2]||null);}
-  goals[0].classList.add('m13-sel');
 }
 function init(){
   statsHeat();statsNotes();filterByChannel();livePhrase();monetSelector();
