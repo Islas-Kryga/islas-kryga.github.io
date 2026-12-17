@@ -848,14 +848,21 @@ window.siteSetLang=function(l){if(prevSet)prevSet(l);setTimeout(applyLang,30);};
 document.addEventListener("DOMContentLoaded",function(){setTimeout(applyLang,60);});
 setTimeout(applyLang,300);
 
-/* ---------- Portadas diferidas (covers-data.js compartido) ---------- */
+/* ---------- Portadas diferidas por canal (covers-<slug>.js) ---------- */
 (function(){
   var imgs=[].slice.call(document.querySelectorAll("img[data-cover]"));
   if(!imgs.length)return;
   function load(img){
-    var apply=function(){var u=window.COVERS&&window.COVERS[img.getAttribute("data-cover")];if(u)img.src=u;};
-    if(window.COVERS)apply();
-    else if(window.__loadCovers)window.__loadCovers().then(apply).catch(function(){});
+    var key=img.getAttribute("data-cover");
+    var apply=function(){var u=window.COVERS&&window.COVERS[key];if(u)img.src=u;return !!u;};
+    if(apply())return;
+    if(!window.__loadCovers)return;
+    var panel=img.closest&&img.closest('[id^="panel-"]');
+    var slug=panel?panel.id.replace(/^panel-/,""):"comun";
+    window.__loadCovers(slug).then(function(){
+      /* Respaldo: si la portada no estaba en ese archivo, el comun. */
+      if(!apply()&&slug!=="comun")return window.__loadCovers("comun").then(apply);
+    }).catch(function(){});
   }
   if("IntersectionObserver" in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){

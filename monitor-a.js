@@ -1,9 +1,11 @@
-/* Velocidad 16 dic 2026: lo pesado sale de la ruta critica.
-   covers-data (670KB), detail-data (776KB), Chart.js y GSAP se cargan
-   al acercarse a pantalla / en idle / al primer uso, no al abrir. */
+/* Velocidad v2 17 dic 2026: lo pesado sale de la ruta critica y nada
+   precarga en idle compitiendo con la seccion que se esta abriendo.
+   Portadas por canal (covers-<slug>.js, no los 670KB completos),
+   detail-data solo al clic, Chart.js solo al acercarse un canvas,
+   GSAP en idle (solo En vivo, decorativo). */
 (function(){
 'use strict';
-var V='velocidad1-20261216',cache={};
+var V='velocidad2-20261217',cache={};
 function load(src){
   if(cache[src])return cache[src];
   cache[src]=new Promise(function(res,rej){
@@ -14,21 +16,28 @@ function load(src){
   return cache[src];
 }
 window.__loadScriptOnce=load;
-window.__loadCovers=function(){return window.COVERS?Promise.resolve():load('covers-data.js?v='+V);};
+/* Portadas por canal: una promesa cacheada por slug; si el archivo del
+   canal falla, respaldo al covers-data.js completo. */
+var coversLoaded={};
+window.__loadCovers=function(slug){
+  slug=slug||'comun';
+  if(!coversLoaded[slug]){
+    coversLoaded[slug]=load('covers-'+slug+'.js?v='+V).catch(function(){
+      return load('covers-data.js?v='+V);
+    });
+  }
+  return coversLoaded[slug];
+};
 window.__loadDetail=function(){return window.DETAIL?Promise.resolve():load('detail-data.js?v='+V);};
 window.__loadChart=function(){return window.Chart?Promise.resolve():load('https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js');};
 function idle(fn,timeout){
   if('requestIdleCallback' in window)requestIdleCallback(fn,{timeout:timeout||2500});
   else setTimeout(fn,timeout||1200);
 }
-function connOk(){
-  var c=navigator.connection;
-  return !c||(!c.saveData&&!/2g/.test(c.effectiveType||''));
-}
-/* Detalle de modales: solo Estadisticas/Analisis, en idle tras pintar.
-   Si el usuario toca antes, el click captura y espera la carga. */
+/* Detalle de modales: solo Estadisticas/Analisis y SOLO al clic (v2:
+   ya no se precarga en idle, competia con la apertura de la seccion).
+   El click captura y espera la carga. */
 if(document.body.classList.contains('stats')||document.body.classList.contains('analisis')){
-  idle(function(){window.__loadDetail().catch(function(){});},3000);
   document.addEventListener('click',function(e){
     if(window.DETAIL)return;
     var t=e.target.closest&&e.target.closest('[onclick*="open"]');
@@ -37,7 +46,7 @@ if(document.body.classList.contains('stats')||document.body.classList.contains('
     window.__loadDetail().then(function(){t.click();}).catch(function(){});
   },true);
 }
-/* Chart.js: al acercarse un canvas visible o en idle. */
+/* Chart.js: solo al acercarse un canvas visible (v2: sin carga en idle). */
 var canvases=[].slice.call(document.querySelectorAll('canvas'));
 if(canvases.length&&!window.Chart){
   var chartWanted=false;
@@ -59,8 +68,7 @@ if(canvases.length&&!window.Chart){
       if(es.some(function(x){return x.isIntersecting;})){io.disconnect();wantChart();}
     },{rootMargin:'400px'});
     canvases.forEach(function(c){io.observe(c);});
-  }
-  idle(wantChart,3500);
+  }else wantChart();
 }
 /* GSAP (solo En vivo, animacion decorativa): en idle. */
 if(document.body.classList.contains('envivo')){
@@ -86,15 +94,9 @@ document.addEventListener('touchstart',function(e){
   var a=e.target.closest&&e.target.closest('.pagenav a[href$=".html"]');
   if(a)prefetch(a.getAttribute('href'));
 },{passive:true});
-/* En idle y con buena conexion, calentar las otras secciones principales
-   (HTML comprimido ~40-70KB c/u) para que el cambio sea casi instantaneo. */
-if(connOk()){
-  idle(function(){
-    ['index.html','estadisticas.html','analisis.html','monetizacion.html'].forEach(function(p,i){
-      setTimeout(function(){prefetch(p);},i*700);
-    });
-  },4000);
-}
+/* v2: sin precarga idle de las otras secciones (competia con la
+   apertura); el cambio de seccion se calienta solo al hover/touch
+   (arriba) y con Speculation Rules en Chrome. */
 })();
 
 ;
