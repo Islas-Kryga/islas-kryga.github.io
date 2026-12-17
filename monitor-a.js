@@ -5,7 +5,7 @@
    GSAP en idle (solo En vivo, decorativo). */
 (function(){
 'use strict';
-var V='velocidad2-20261217',cache={};
+var V='velocidad3-20261217',cache={};
 function load(src){
   if(cache[src])return cache[src];
   cache[src]=new Promise(function(res,rej){

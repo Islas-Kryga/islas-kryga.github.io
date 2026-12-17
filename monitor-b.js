@@ -958,7 +958,7 @@ function filterByChannel(){
     tr.classList.toggle('m13-hide',tr.textContent.indexOf(name)<0);
   });
   var h=$('.sec-horas h2');
-  if(h)h.textContent='🕐 Hora ideal — '+name;
+  if(h&&h.textContent!=='🕐 Hora ideal — '+name)h.textContent='🕐 Hora ideal — '+name;
   $$('.heat table').forEach(function(tbl,ti){
     if(ti>0)return; /* canal × red: solo su fila; hora×día es general */
     $$('tr',tbl).forEach(function(tr,i){
@@ -966,7 +966,7 @@ function filterByChannel(){
       tr.classList.toggle('m13-hide',tr.textContent.indexOf(name)<0);
     });
   });
-  var hh=$('.heat h2');if(hh)hh.textContent='Mapa de calor — '+name;
+  var hh=$('.heat h2');if(hh&&hh.textContent!=='Mapa de calor — '+name)hh.textContent='Mapa de calor — '+name;
 }
 /* --- Estadísticas: fuera el mapa duplicado (vive en Análisis) --- */
 function statsHeat(){
@@ -1039,8 +1039,10 @@ function monetSelector(){
       var hm=row?row.textContent.match(/([\d,.]+)\s*h/):null;
       var hours=hm?hm[1]:null;
       var tiles=$$('#m2-monet .m2-monet-tile');
-      if(tiles[0])tiles[0].innerHTML='<b>'+name+'</b><span>canal elegido'+(hours?' · '+hours+' h de YouTube en 28 días':'')+'</span>';
-      if(tiles[1]&&hours)tiles[1].innerHTML='<b>'+hours+' h</b><span>horas de YouTube de '+name+' en 28 días</span>';
+      var t0='<b>'+name+'</b><span>canal elegido'+(hours?' · '+hours+' h de YouTube en 28 días':'')+'</span>';
+      if(tiles[0]&&tiles[0].innerHTML!==t0)tiles[0].innerHTML=t0;
+      var t1='<b>'+hours+' h</b><span>horas de YouTube de '+name+' en 28 días</span>';
+      if(tiles[1]&&hours&&tiles[1].innerHTML!==t1)tiles[1].innerHTML=t1;
     });
   }
   if(!window.__m13MonetWired){window.__m13MonetWired=true;
@@ -1059,8 +1061,24 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(init,80);});
 document.addEventListener('click',function(e){
   if(e.target.closest&&e.target.closest('.tabs .tab'))setTimeout(filterByChannel,60);
 });
-new MutationObserver(function(){statsHeat();filterByChannel();livePhrase();monetSelector();})
-  .observe(document.body,{childList:true,subtree:true});
+/* Velocidad v3 (17 dic): el observador sin freno se disparaba a si mismo
+   (escribir textContent/innerHTML genera mutaciones) y congelaba
+   Estadisticas/Analisis/Monetizacion («la pagina no responde»).
+   Ahora: debounce + solo la funcion de esta pagina + escrituras guardadas. */
+var _m13Timer=null,_m13Busy=false;
+new MutationObserver(function(){
+  if(_m13Busy)return;
+  clearTimeout(_m13Timer);
+  _m13Timer=setTimeout(function(){
+    _m13Busy=true;
+    try{
+      if(document.body.classList.contains('stats'))statsHeat();
+      else if(document.body.classList.contains('analisis'))filterByChannel();
+      else if(document.body.classList.contains('monet'))monetSelector();
+      else if(document.body.classList.contains('envivo'))livePhrase();
+    }finally{_m13Busy=false;}
+  },200);
+}).observe(document.body,{childList:true,subtree:true});
 setInterval(livePhrase,4200);
 })();
 
