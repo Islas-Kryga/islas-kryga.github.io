@@ -864,12 +864,31 @@ setTimeout(applyLang,300);
       if(!apply()&&slug!=="comun")return window.__loadCovers("comun").then(apply);
     }).catch(function(){});
   }
+  var io=null;
+  function observe(img){
+    if(io)io.observe(img);else load(img);
+  }
   if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    io=new IntersectionObserver(function(es){es.forEach(function(e){
       if(e.isIntersecting){load(e.target);io.unobserve(e.target);}});},
       {rootMargin:"250px"});
-    imgs.forEach(function(i){io.observe(i);});
+    imgs.forEach(observe);
   }else imgs.forEach(load);
+  /* v4: imagenes data-cover agregadas despues (ux.js clona los avatares
+     del selector de Monetizacion a los 220ms, cuando este cargador ya
+     corrio: quedaban con src="" para siempre). Observar agregados. */
+  if("MutationObserver" in window){
+    new MutationObserver(function(muts){
+      muts.forEach(function(m){
+        m.addedNodes.forEach(function(n){
+          if(n.nodeType!==1)return;
+          if(n.matches&&n.matches("img[data-cover]")&&!n.getAttribute("src"))observe(n);
+          if(n.querySelectorAll)n.querySelectorAll("img[data-cover]").forEach(function(img){
+            if(!img.getAttribute("src"))observe(img);});
+        });
+      });
+    }).observe(document.body,{childList:true,subtree:true});
+  }
 })();
 
 /* ---------- Órbita de redes alrededor del video ---------- */

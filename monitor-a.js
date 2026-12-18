@@ -5,7 +5,7 @@
    GSAP en idle (solo En vivo, decorativo). */
 (function(){
 'use strict';
-var V='velocidad3-20261217',cache={};
+var V='velocidad4-20261217',cache={};
 function load(src){
   if(cache[src])return cache[src];
   cache[src]=new Promise(function(res,rej){
@@ -34,10 +34,11 @@ function idle(fn,timeout){
   if('requestIdleCallback' in window)requestIdleCallback(fn,{timeout:timeout||2500});
   else setTimeout(fn,timeout||1200);
 }
-/* Detalle de modales: solo Estadisticas/Analisis y SOLO al clic (v2:
+/* Detalle de modales: Estadisticas/Analisis/Monetizacion (v4: monet
+   faltaba y openChan/openVideo tronaban) y SOLO al clic (v2:
    ya no se precarga en idle, competia con la apertura de la seccion).
    El click captura y espera la carga. */
-if(document.body.classList.contains('stats')||document.body.classList.contains('analisis')){
+if(document.body.classList.contains('stats')||document.body.classList.contains('analisis')||document.body.classList.contains('monet')){
   document.addEventListener('click',function(e){
     if(window.DETAIL)return;
     var t=e.target.closest&&e.target.closest('[onclick*="open"]');
@@ -66,7 +67,7 @@ if(canvases.length&&!window.Chart){
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){
       if(es.some(function(x){return x.isIntersecting;})){io.disconnect();wantChart();}
-    },{rootMargin:'400px'});
+    },{rootMargin:'0px'});
     canvases.forEach(function(c){io.observe(c);});
   }else wantChart();
 }
@@ -213,26 +214,79 @@ document.addEventListener('touchstart',function(e){
     node.parentNode.replaceChild(span, node);
   }
   function cleanTree(root) {
+    if (!root || root.nodeType !== 1) return;
+    if (root.closest && root.closest('.f2-ico,.f2-lab,.f2-dot')) return;
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
-        var p = n.parentNode && n.parentNode.nodeName;
-        return (p === 'SCRIPT' || p === 'STYLE') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+        var p = n.parentNode;
+        if (!p || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE') return NodeFilter.FILTER_REJECT;
+        if (p.closest && p.closest('.f2-ico,.f2-lab,.f2-dot')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
       }
     });
     var nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(cleanText);
   }
+  function cleanPanel(panel) {
+    if (!panel || panel.dataset.f2Clean) return;
+    panel.dataset.f2Clean = '1';
+    cleanTree(panel);
+  }
   function init() {
-    cleanTree(document.body);
+    /* v4: NO limpiar todo el DOM al abrir (Estadisticas/Analisis tienen
+       ~300 emojis en 8 paneles; reescribirlos disparaba la cascada de
+       observadores y Julio veia «los emojis cambian»). Solo lo visible:
+       header/nav, secciones fuera de panel y el panel activo. Cada
+       panel se limpia una vez, al activarse su pestana. */
+    var header = document.querySelector('header');
+    if (header) cleanTree(header);
+    var wrap = document.querySelector('.wrap');
+    if (wrap) {
+      [].slice.call(wrap.children).forEach(function (el) {
+        if (el.classList && el.classList.contains('panel')) {
+          if (el.classList.contains('on')) cleanPanel(el);
+        } else cleanTree(el);
+      });
+    } else {
+      var on = document.querySelector('.panel.on');
+      if (on) cleanPanel(on);
+    }
+    document.addEventListener('click', function (e) {
+      if (!(e.target.closest && e.target.closest('.tabs .tab'))) return;
+      setTimeout(function () { cleanPanel(document.querySelector('.panel.on')); }, 60);
+    });
     if ('MutationObserver' in window) {
+      var pending = [], timer = null;
       var mo = new MutationObserver(function (muts) {
         muts.forEach(function (m) {
           m.addedNodes.forEach(function (n) {
-            if (n.nodeType === 1) cleanTree(n);
-            else if (n.nodeType === 3) cleanText(n);
+            if (n.nodeType === 1) {
+              if (n.closest && n.closest('.f2-ico,.f2-lab,.f2-dot')) return;
+              if (n.classList && (n.classList.contains('f2-ico') ||
+                  n.classList.contains('f2-lab') || n.classList.contains('f2-dot'))) return;
+              pending.push(n);
+            } else if (n.nodeType === 3) {
+              var p = n.parentNode;
+              if (p && p.closest && p.closest('.f2-ico,.f2-lab,.f2-dot')) return;
+              pending.push(n);
+            }
           });
         });
+        if (!pending.length) return;
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          var nodes = pending; pending = [];
+          mo.disconnect(); /* no dispararse con lo que cleanTree inserta */
+          nodes.forEach(function (n) {
+            if (n.nodeType === 1) {
+              var panel = n.closest && n.closest('.panel');
+              if (panel && !panel.classList.contains('on')) return; /* oculto: al activarse */
+              cleanTree(n);
+            } else if (n.parentNode) cleanText(n);
+          });
+          mo.observe(document.body, { childList: true, subtree: true });
+        }, 150);
       });
       mo.observe(document.body, { childList: true, subtree: true });
     }
